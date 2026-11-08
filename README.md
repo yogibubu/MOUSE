@@ -107,6 +107,13 @@ records the distributable files, platform and installation/example results.
 `CITATION.cff` supplies software citation metadata. The manuscript and
 Supporting Information describe the scientific models and numerical checks.
 
+Those source/release records are historical. The current bundled source baseline
+and its selective comparison with main are in `SELECTIVE_SOURCE_RECORD.json`;
+see [source maintenance](tools/SOURCE_PROVENANCE.md). `DISTRIBUTION_STATUS.json`
+keeps current-source freeze qualification explicitly pending. Source installs
+use the bundled packages; `--offline` selects the historical wheel release.
+Wheel builds require the bundled sources to match the reviewed baseline.
+
 Repository: https://github.com/yogibubu/MOUSE
 
 Releases: https://github.com/yogibubu/MOUSE/releases

@@ -1,0 +1,224 @@
+{
+  "schema": "mouse.portable-wheel-evidence.v1",
+  "status": "PASS",
+  "date": "2026-11-08",
+  "scope": "These 19 local wheels only; macOS ARM64 Python 3.12; three bundled examples. No general release qualification.",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.13",
+    "model_identifier": "Mac15,14",
+    "chip": "Apple M3 Ultra"
+  },
+  "package_source_tree_sha256": "aad208734e987c5414e1ac058d41ef30d5858cc30eb4f7acd99b58a623c6efad",
+  "source_baseline_sha256": "4ce43756b11fef9d40fe84d193855cfcf625498577f2db4006ef26c29373468e",
+  "raw_qualification_sha256": "09c9f8a268995ca4d2a12fc9763a3093dfa24962d58c36cdc1e8baca180939e7",
+  "build_record_sha256": "d310099c97446373ac66a23b0c27c8bd8aecc6146c9a74d90a9f5b5f00fd5cef",
+  "checks": {
+    "venv": "PASS",
+    "install": "PASS",
+    "pip-check": "PASS",
+    "freeze": "PASS",
+    "metadata": "PASS",
+    "imports": "PASS",
+    "ground_state": "PASS",
+    "excited_state": "PASS",
+    "geometry": "PASS"
+  },
+  "wheels": [
+    {
+      "bytes": 61425,
+      "filename": "matrix_apoc-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-apoc",
+      "sha256": "85b9f07c65a135198725eda8230c74469bde2d4a154605a6bbc2b7a20497e543",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 450652,
+      "filename": "matrix_chem-0.1.0rc8-cp312-cp312-macosx_11_0_arm64.whl",
+      "name": "matrix-chem",
+      "sha256": "2b9e865d4c19f0b2dd37e7c58427bdcffb94515a3b593afebcceb98036f288d8",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 483879,
+      "filename": "matrix_core-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-core",
+      "sha256": "0d508326e1a0d6b667df45f8959b1c866ad7d18d6358be58902f57f2ef60f653",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 23927,
+      "filename": "matrix_engines-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-engines",
+      "sha256": "0b2829c99fe253479fcd55f262a96a8460407c4614b3c88350f569eecb71307a",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 51744,
+      "filename": "matrix_epoc-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-epoc",
+      "sha256": "1e8cdfd78f9357b3ef4ecd5dab3c152929c2721065921fdffd1d85cca46118d6",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 33340,
+      "filename": "matrix_fragments-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-fragments",
+      "sha256": "28775f0b0f33c884fddfc318256149ca1886665a9e8cb4b20d0ea4503153652c",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 106979,
+      "filename": "matrix_gaussian-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-gaussian",
+      "sha256": "6b5a7af6a2f6024a23ac0abefb6ffe7feb382ae0197b37149104bed9183b4d06",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 130902,
+      "filename": "matrix_gf-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-gf",
+      "sha256": "ed3bd094ba75bc902d05ff33e32e27cd6b472195440d411cbc289ac79537a373",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 1076806,
+      "filename": "matrix_gfn2-0.1.0rc8-cp312-cp312-macosx_11_0_arm64.whl",
+      "name": "matrix-gfn2",
+      "sha256": "1b44e848ad60f769c65ef3e5a70513996d9345f3337dfeb3dbec8b5b8a11152d",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 1023864,
+      "filename": "matrix_link-0.1.0rc8-cp312-cp312-macosx_11_0_arm64.whl",
+      "name": "matrix-link",
+      "sha256": "4a65d12eb1560a1fd174033be7881e96622a5b75e6e77dcd32fa68081442c166",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 29511,
+      "filename": "matrix_numerics-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-numerics",
+      "sha256": "67b2caa45f1c38e105f9408fd7c496ad150b7f7a819f9dec9558be7125889f5b",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 355284,
+      "filename": "matrix_oracle-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-oracle",
+      "sha256": "5743fbf13bc49bf05717dac87605a8eb4e426bd4b3c6195ec34ff9455d9c96b3",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 40261,
+      "filename": "matrix_pyscf-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-pyscf",
+      "sha256": "7c080b238989af6814b4577f8ecb934e0eb3e6e506bb4002b6bc15a3ab433363",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 90818,
+      "filename": "matrix_qm-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-qm",
+      "sha256": "cd9867f0b157c78e7c5b4b4e405ccd1f2179bfaa770fde08dd37158b493c31c8",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 729939,
+      "filename": "matrix_rovib-0.1.0rc8-cp312-cp312-macosx_11_0_arm64.whl",
+      "name": "matrix-rovib",
+      "sha256": "ad1c0c86bb97218e95643cf421445f0a43f6bd9e8970f195127acad5a17355f6",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 684846,
+      "filename": "matrix_smith-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-smith",
+      "sha256": "e26016514b8e0a5d46236593690030f9394e03d99951c29530ce82ad0c4d71a4",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 54858,
+      "filename": "matrix_switch-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-switch",
+      "sha256": "1b96cab70ca3f3ee39161f3736a41c6e626c36febd370abca7abe097c5ea4689",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 435856,
+      "filename": "matrix_zaff-0.1.0rc8-cp312-cp312-macosx_11_0_arm64.whl",
+      "name": "matrix-zaff",
+      "sha256": "6ee37259bb7229e333414e52936f8dfbe90d3db52d769f7c12f42ad3436c3faf",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 14592,
+      "filename": "mouse_platform-0.1.0-py3-none-any.whl",
+      "name": "mouse-platform",
+      "sha256": "e402691573f86ea6445aeea9f30b5b1d49ebac2cffd3c286d9c0e60076b89b22",
+      "version": "0.1.0"
+    }
+  ],
+  "native_modules": [
+    "matrix_chem._chem_native",
+    "matrix_gfn2._gfn2_native",
+    "matrix_link._optimizer_native",
+    "matrix_rovib._lock_native",
+    "matrix_zaff._zaff_native"
+  ],
+  "dependencies": {
+    "autograd": "1.9.1",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "filelock": "4.2.9",
+    "fonttools": "4.68.0",
+    "fsspec": "2026.9.0",
+    "Jinja2": "3.1.6",
+    "kiwisolver": "1.5.1",
+    "llvmlite": "0.45.1",
+    "MarkupSafe": "3.0.4",
+    "matplotlib": "3.11.2",
+    "matrix-apoc": "0.1.0rc8",
+    "matrix-chem": "0.1.0rc8",
+    "matrix-core": "0.1.0rc8",
+    "matrix-engines": "0.1.0rc8",
+    "matrix-epoc": "0.1.0rc8",
+    "matrix-fragments": "0.1.0rc8",
+    "matrix-gaussian": "0.1.0rc8",
+    "matrix-gf": "0.1.0rc8",
+    "matrix-gfn2": "0.1.0rc8",
+    "matrix-link": "0.1.0rc8",
+    "matrix-numerics": "0.1.0rc8",
+    "matrix-oracle": "0.1.0rc8",
+    "matrix-pyscf": "0.1.0rc8",
+    "matrix-qm": "0.1.0rc8",
+    "matrix-rovib": "0.1.0rc8",
+    "matrix-smith": "0.1.0rc8",
+    "matrix-switch": "0.1.0rc8",
+    "matrix-zaff": "0.1.0rc8",
+    "mouse-platform": "0.1.0",
+    "mpmath": "1.3.0",
+    "networkx": "3.7",
+    "numba": "0.62.1",
+    "numpy": "2.3.5",
+    "packaging": "26.3",
+    "pandas": "3.1.1",
+    "pillow": "13.0.0",
+    "pip": "25.0.1",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "4.0.0",
+    "scipy": "1.18.1",
+    "setuptools": "84.2.1",
+    "sympy": "1.14.0",
+    "threadpoolctl": "3.8.0",
+    "torch": "2.15.0",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6"
+  },
+  "limitations": [
+    "Only the recorded macOS arm64 CPython 3.12 target and three examples were qualified.",
+    "Internal wheels only; public third-party dependencies are not bundled for offline installation.",
+    "No general scientific certification, Linux/other-Python qualification, push or publication."
+  ]
+}

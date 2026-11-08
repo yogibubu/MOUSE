@@ -1,0 +1,14 @@
+{
+  "schema": "selective-distribution-status.v1",
+  "project": "MOUSE",
+  "kind": "source_bundle",
+  "standalone_source_present": true,
+  "current_source_freeze_qualified": false,
+  "historical_release_record": "RELEASE_RECORD.json",
+  "current_source_record": "SELECTIVE_SOURCE_RECORD.json",
+  "remaining_requirements": [
+    "Review each selected backport with both source hashes and compatibility evidence; retain MOUSE-specific features.",
+    "Run applicable scientific regressions on verified MAC-STUDIO or Oracle before qualifying any engine backport; the 16 narrow maintenance/installer regressions passed on MAC-STUDIO on 2026-11-08.",
+    "Rebuild and validate platform wheels in a clean environment before qualifying a release of the current source tree. Historical wheel results do not qualify current sources."
+  ]
+}

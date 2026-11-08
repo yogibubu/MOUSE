@@ -1,0 +1,393 @@
+{
+  "schema": "mouse.portable-wheel-evidence.v1",
+  "status": "PASS",
+  "date": "2026-11-08",
+  "scope": "These 19 local wheels only; verified target host/Python; three bundled examples. No general release qualification.",
+  "platform": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.11.15"
+  },
+  "compute_host_verified": true,
+  "package_source_tree_sha256": "aad208734e987c5414e1ac058d41ef30d5858cc30eb4f7acd99b58a623c6efad",
+  "source_baseline_sha256": "4ce43756b11fef9d40fe84d193855cfcf625498577f2db4006ef26c29373468e",
+  "root_tools_installer_examples": {
+    "CITATION.cff": "bd41cf712aa4b11ff5f14b317d67170d9b4efbff95bf8e5c712e7132a66bb611",
+    "DISTRIBUTION_STATUS.json": "3280dd76a04736e067ac3472e9857700b0d469d3f789be30d30a657c5445c090",
+    "LICENSE": "2adc7617435e534e45771b378d83bfd8959bb2862ca05e3428f43f8cf913cc3f",
+    "README.md": "44266794b2cf4caf948756dd92d0a3d5cde276c7b03f3eef0e98a02f54c1f0b2",
+    "RELEASE_RECORD.json": "80478297123fb08aa01331e2144799534e489f95d09a7d69bb23210a1ac9092b",
+    "SELECTIVE_SOURCE_RECORD.json": "4ce43756b11fef9d40fe84d193855cfcf625498577f2db4006ef26c29373468e",
+    "SOURCE_RECORD.json": "9a6125933d765824cbc5d0036cd7fa246acce30bbb8c33050488cbc86e617c35",
+    "VERSION": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
+    "examples/excited_state.py": "d2af6e43585ec72f6d232a1c2efb5151a99c2c1e10cd8dfb66532fd8bca82867",
+    "examples/geometry.py": "16f34f1aa1723e8a9cfd82813220c96f1904711c604837466e6620d56db9d4aa",
+    "examples/ground_state.py": "67c6327697f9942f34247a28dc2a09877c22789f912fae1a5a434f72dc4d58c3",
+    "install.py": "27b660f7e3a576da0aa77ab960bb11d62b0fee9639755c69cc1e1fab3929023a",
+    "pyproject.toml": "6136b9db3a1896ef4add737af6f50db14dc55538343521da263036d305ad0edb",
+    "tools/build_wheels.py": "30abd71d70a72cc826f9f6969683fe8ce8264c8cda72c9fd8e423220110d3b16",
+    "tools/qualify_wheels.py": "3aca15428c9c2a1cae69387c7d62a82e8c9f6b635cd219f07d96e7aaa56639b3",
+    "tools/source_provenance.py": "d3d8e68f60628582fbcc1b0e32674a855c9f4243d5da95c82860763d1375111b",
+    "tools/tests/test_qualify_wheels.py": "9cfe302c8d4c6c745cfbd12ce545201bceefc3f0c5245a78852164975f1f0dd8",
+    "tools/tests/test_source_install_selection.py": "a0364671899c2a15dcfc1c780cfeb944e7c87edfe501fee42682ee84d45879ad",
+    "tools/tests/test_source_provenance.py": "a63a58a1c02e8dc14b7e8ca6c2556daf831c3c8113c6f4c3346521d2b9d6d63b"
+  },
+  "root_tools_installer_examples_tree_sha256": "87bf2b1aa1d547dd77ce084b2c70b1514fe8e7c45a1afa72e406ee0d033246e7",
+  "raw_qualification_sha256": "b1306d09d159ed7f31dcea4e970f3e3e9842136f3a9314a6c02883bb31010218",
+  "build_record_sha256": "cc78793c343cefaf01fff44e0dfad77b851d4b2e6a3e0433340106e19d9fa881",
+  "checks": {
+    "venv": "PASS",
+    "install": "PASS",
+    "pip-check": "PASS",
+    "freeze": "PASS",
+    "metadata": "PASS",
+    "imports": "PASS",
+    "ground_state": "PASS",
+    "excited_state": "PASS",
+    "geometry": "PASS"
+  },
+  "wheels": [
+    {
+      "bytes": 61425,
+      "filename": "matrix_apoc-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-apoc",
+      "sha256": "c63d35681f56874cc99e1adcc4fa773548c1012e0c2dc70a040878d54f6cb229",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 459861,
+      "filename": "matrix_chem-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-chem",
+      "sha256": "4441426255c306b682069dde64633658be13c1cc88c0aea0a715364ec8e72397",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 483879,
+      "filename": "matrix_core-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-core",
+      "sha256": "48fd03394183c2b0fb5ba27503a63db838288648e63fd08185de22229b9999fb",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 23927,
+      "filename": "matrix_engines-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-engines",
+      "sha256": "759ce2fe8b012996bf3ecc6d86834db524f18d4ad8d2ebb6ec6a0002c1c9a8bf",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 51744,
+      "filename": "matrix_epoc-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-epoc",
+      "sha256": "3eb1568e3121b1b788867a273c8ca55bf1498db0b559be87665a1eb2bcba66ac",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 33340,
+      "filename": "matrix_fragments-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-fragments",
+      "sha256": "ce44bbb828951cd388f66efbc0bc4cca2866d8872666175f0daaf1b581a776ed",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 106979,
+      "filename": "matrix_gaussian-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-gaussian",
+      "sha256": "3e964de9591244a881bde7e2b8c89958696c2199bb292370ee30aee73ef0c0f8",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 130902,
+      "filename": "matrix_gf-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-gf",
+      "sha256": "b6c23dd1bde3da13190af98588b9d18c758ad1864d04b44dd3de36cfcd4e2a65",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 1120658,
+      "filename": "matrix_gfn2-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-gfn2",
+      "sha256": "2dc60327dc3018a568b3ab546584d76cdd79ac452910ca5fc96606c33a316a37",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 1031118,
+      "filename": "matrix_link-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-link",
+      "sha256": "46f85b3b9756d29c10edcb5ddc366e110ec7f89f171c7bb8cd82f69789fe8b39",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 29511,
+      "filename": "matrix_numerics-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-numerics",
+      "sha256": "a5ca56a01224adfa40f7a6e13920de98da2f0009fe6f0892ecda950327edc157",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 355284,
+      "filename": "matrix_oracle-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-oracle",
+      "sha256": "a8356dfad87f1fe59ba57caee36f28c177083579ae3545142789312c30d047c0",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 40261,
+      "filename": "matrix_pyscf-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-pyscf",
+      "sha256": "54dd171869b7c91f19828bcc70542b280a6fc3571f25c915d2654e332e4daf65",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 90818,
+      "filename": "matrix_qm-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-qm",
+      "sha256": "3b6dff9db30dba62a0aa438c4653e5631367b6912a4dbc6db6b8513570f7355e",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 731459,
+      "filename": "matrix_rovib-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-rovib",
+      "sha256": "cb262fb545b48ddd99cb20a3d5d2bc56e18232112359b46da65be3134ccdf5b3",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 684846,
+      "filename": "matrix_smith-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-smith",
+      "sha256": "7e90b73c0867d784c000ae772c80820edec9092ad2db8f868956446e9fa333f0",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 54858,
+      "filename": "matrix_switch-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-switch",
+      "sha256": "c2b688c6586b8bf00fcf0b3c8fc1447d1542593e139af5148765057dc8cff5ca",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 391292,
+      "filename": "matrix_zaff-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-zaff",
+      "sha256": "50f8c37cf9edcfde506661f52a9ef28e5e8d5656d9feeef7c3874ef93b044aeb",
+      "version": "0.1.0rc8"
+    },
+    {
+      "bytes": 14592,
+      "filename": "mouse_platform-0.1.0-py3-none-any.whl",
+      "name": "mouse-platform",
+      "sha256": "e512356a3768e6f94100d8762ea942e5fb1b9116dd9874b7a622345f546dad1c",
+      "version": "0.1.0"
+    }
+  ],
+  "external_dependency_freeze": [
+    "autograd==1.9.1",
+    "contourpy==1.3.3",
+    "cuda-bindings==13.5.0",
+    "cuda-pathfinder==1.8.6",
+    "cuda-toolkit==13.2.2",
+    "cycler==0.12.1",
+    "filelock==4.2.9",
+    "fonttools==4.68.0",
+    "fsspec==2026.9.0",
+    "Jinja2==3.1.6",
+    "kiwisolver==1.5.1",
+    "llvmlite==0.45.1",
+    "MarkupSafe==3.0.4",
+    "matplotlib==3.11.2",
+    "mpmath==1.3.0",
+    "networkx==3.6.1",
+    "numba==0.62.1",
+    "numpy==2.3.5",
+    "nvidia-cublas==13.4.1.3",
+    "nvidia-cuda-cccl==13.3.5.0.6",
+    "nvidia-cuda-cupti==13.2.86",
+    "nvidia-cuda-nvrtc==13.2.86",
+    "nvidia-cuda-runtime==13.2.86",
+    "nvidia-cudnn-cu13==9.26.0.51",
+    "nvidia-cufft==12.2.0.57",
+    "nvidia-cufile==1.17.1.22",
+    "nvidia-cusolver==12.2.0.11",
+    "nvidia-cusparse==12.7.10.12",
+    "nvidia-cusparselt-cu13==0.8.1",
+    "nvidia-nccl-cu13==2.30.7",
+    "nvidia-nvjitlink==13.5.37",
+    "nvidia-nvshmem-cu13==3.7.2",
+    "nvidia-nvtx==13.2.86",
+    "packaging==26.3",
+    "pandas==3.1.1",
+    "pillow==13.0.0",
+    "pip==24.0",
+    "pyparsing==3.3.3",
+    "python-dateutil==4.0.0",
+    "scipy==1.17.1",
+    "setuptools==79.0.1",
+    "sympy==1.14.0",
+    "threadpoolctl==3.8.0",
+    "torch==2.15.0",
+    "triton==3.9.0",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6"
+  ],
+  "examples": {
+    "ground_state": [
+      "finite energy",
+      "finite 3x3 gradient",
+      "finite 9x9 Hessian"
+    ],
+    "excited_state": [
+      "finite excitation energies",
+      "finite 4x3 gradient",
+      "finite 12-vector matvec"
+    ],
+    "geometry": [
+      "converged is true",
+      "finite energy"
+    ]
+  },
+  "synthetic_tests": 34,
+  "limitations": [
+    "Linux x86_64 CPython 3.11 target only; not all methods or manuscript accuracy.",
+    "Historical macOS evidence is retained with its original tool hashes.",
+    "No push or publication.",
+    "A duplicate packaging invocation replaced wheel ZIP archives after qualification; retained wheel payloads are independently byte-identical to the tested installed environment. See the separate equivalence record; historical tested hashes are not rewritten."
+  ],
+  "tested_wheel_archives_retained": false,
+  "retained_wheels": [
+    {
+      "filename": "matrix_apoc-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-apoc",
+      "version": "0.1.0rc8",
+      "bytes": 61425,
+      "sha256": "91c3a126f36f210d689b64f372d568495daea8b61aadfab363975c764f8c7739"
+    },
+    {
+      "filename": "matrix_chem-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-chem",
+      "version": "0.1.0rc8",
+      "bytes": 459861,
+      "sha256": "781849e43ffa58cfe8b48bce112d152dd1c52c83b958a5ab2de558572ff320e2"
+    },
+    {
+      "filename": "matrix_core-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-core",
+      "version": "0.1.0rc8",
+      "bytes": 483879,
+      "sha256": "4c83ed7b7494d06c600a00d45a27206438c616effedef25a1e6d4678ce3d8731"
+    },
+    {
+      "filename": "matrix_engines-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-engines",
+      "version": "0.1.0rc8",
+      "bytes": 23927,
+      "sha256": "e0f01d1f0b10ff5b990f85cfadbe9b5b5dee577c772c5fcbf97d3e65f766511b"
+    },
+    {
+      "filename": "matrix_epoc-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-epoc",
+      "version": "0.1.0rc8",
+      "bytes": 51744,
+      "sha256": "f29384823bd10b3ae6f0178ca988769c32befc0e67d868a6f6435b12eb353435"
+    },
+    {
+      "filename": "matrix_fragments-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-fragments",
+      "version": "0.1.0rc8",
+      "bytes": 33340,
+      "sha256": "d593d710739f18904f1da2acc54bd3996c3877619f29d06b252fe8890d1ded5d"
+    },
+    {
+      "filename": "matrix_gaussian-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-gaussian",
+      "version": "0.1.0rc8",
+      "bytes": 106979,
+      "sha256": "0baecf0d9783c3dd111865459b8c84baae529f06bae44bb3eeffa0d1560d2f62"
+    },
+    {
+      "filename": "matrix_gf-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-gf",
+      "version": "0.1.0rc8",
+      "bytes": 130902,
+      "sha256": "b07f8f669bc80ebfb8747dd3b824b1a41bc604933e4518207acb27313238a91c"
+    },
+    {
+      "filename": "matrix_gfn2-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-gfn2",
+      "version": "0.1.0rc8",
+      "bytes": 1120658,
+      "sha256": "8eaa705f3ebbfa87029fa62380e3f0d88dd643c0a95ab06c549bb2e108c67726"
+    },
+    {
+      "filename": "matrix_link-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-link",
+      "version": "0.1.0rc8",
+      "bytes": 1031118,
+      "sha256": "fccf7412cbd28ba424f17c012502defa2d491de9e70839f0f494251ff795ee7b"
+    },
+    {
+      "filename": "matrix_numerics-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-numerics",
+      "version": "0.1.0rc8",
+      "bytes": 29511,
+      "sha256": "19d0ce4cdb12791d624f4079c4a419e9b25b89c23569a0cc6366e845d7184e92"
+    },
+    {
+      "filename": "matrix_oracle-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-oracle",
+      "version": "0.1.0rc8",
+      "bytes": 355284,
+      "sha256": "7249f13f587d9109dc096323a8b32e79c3717861d4599cd50884ca57868afb3a"
+    },
+    {
+      "filename": "matrix_pyscf-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-pyscf",
+      "version": "0.1.0rc8",
+      "bytes": 40261,
+      "sha256": "cae848f400a615452eb24914ff88bda345c7ae616ab6ccba89b6e690e0e224f9"
+    },
+    {
+      "filename": "matrix_qm-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-qm",
+      "version": "0.1.0rc8",
+      "bytes": 90818,
+      "sha256": "6ef5f3f78c8ed262892f7962dd394c7543a2c5104e4f347f80b3ec9df5300e03"
+    },
+    {
+      "filename": "matrix_rovib-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-rovib",
+      "version": "0.1.0rc8",
+      "bytes": 731459,
+      "sha256": "7e2568535263db43ab4194b88ef5b8df57bd45d8f4d96a725d9f3fc967fe47ae"
+    },
+    {
+      "filename": "matrix_smith-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-smith",
+      "version": "0.1.0rc8",
+      "bytes": 684846,
+      "sha256": "5321cbd9dd0ea281e25a11e83ba33683b4594edd1c4ebccb31f613aabc263dd0"
+    },
+    {
+      "filename": "matrix_switch-0.1.0rc8-py3-none-any.whl",
+      "name": "matrix-switch",
+      "version": "0.1.0rc8",
+      "bytes": 54858,
+      "sha256": "ee6a97aceba618bc6b9e09818213e2524752d658920a2d1d0ac9b87811e35da3"
+    },
+    {
+      "filename": "matrix_zaff-0.1.0rc8-cp311-cp311-linux_x86_64.whl",
+      "name": "matrix-zaff",
+      "version": "0.1.0rc8",
+      "bytes": 391292,
+      "sha256": "ebb582eff0af5816f732fc9e40f9ec43f590c1e2ed81a0235cd0783028f20b91"
+    },
+    {
+      "filename": "mouse_platform-0.1.0-py3-none-any.whl",
+      "name": "mouse-platform",
+      "version": "0.1.0",
+      "bytes": 14592,
+      "sha256": "81c89945fe7f8e91ccd4846e468597ababe152dd713604620fac70cc04291547"
+    }
+  ],
+  "retained_payload_equivalence": "retained-payload-equivalence.json"
+}

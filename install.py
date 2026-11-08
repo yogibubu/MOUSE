@@ -13,9 +13,9 @@ def main():
  if a.offline:
   if not wheels.is_dir():p.error('Offline installation requires the platform-specific wheel release')
   command+=['--no-index','--find-links',str(wheels),'mouse-platform==0.1.0']
- elif (wheels/'mouse_platform-0.1.0-py3-none-any.whl').exists():
-  command+=['--find-links',str(wheels),'mouse-platform==0.1.0']
  else:
+  # The bundled working tree can contain qualified features newer than the
+  # historical wheel release. Only --offline explicitly selects those wheels.
   command += [str(c.parent) for c in components]+[str(root)]
  subprocess.run(command,check=True)
 if __name__=='__main__':main()
