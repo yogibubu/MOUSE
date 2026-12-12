@@ -5,23 +5,28 @@
     "computer": "Mac Studio di Vincenzo"
   },
   "runtime": "/Users/vincenzobarone/MOUSE-xtb680-20261208",
-  "protocol": "3 fresh-process replicates per backend/thread/case; first call retained; 5 restart calls with identical displacements; alternating backend order; competing electronic jobs excluded; all competing numerical work excluded; background CPU recorded",
+  "protocol": "3 fresh-process replicates per backend/thread/case; first call retained; 5 restart calls with identical displacements; completed unmodified reference records retained with their archived execution manifest; competing electronic jobs excluded; all competing numerical work excluded; background CPU recorded",
   "source_sha256": {
-    "timing_worker.py": "c322db58a2dd30c86006e12e61f085c8584c4245b4d98ba020b32656c52d4446",
+    "audit_finite_temperature.py": "48e3ae83df7ef1774f14330e42bc0a86a9367c40059892fa4023a92e03f912b6",
+    "audit_zero_temperature.py": "56a9843e4ad03d870f3427db6695c8438557ae2a2c5f9de433bebc549c3a388c",
+    "timing_worker.py": "ba5115d88a5644e000ad8e6854741dcd79331ae569171c782b53c3846ce1c971",
     "verify_route_boundary.py": "db9ab9ff7987615c91d7450c402c49766302e01357e8968b9ed406bdd10b5511",
     "threshold_boundaries_fixed.py": "75f6342305dacc98edf8e189f574e39840cf478d33bba505295d8da4b4da8508",
     "benchmark_nested_md_water_clusters.py": "1d7890a00f0e4c7d25a0d869386768e3fad8851506194dc959078a22a39bbb52",
+    "audit_tblite_fields.py": "c74aec8f5a88f11b0b6903106f9a891b9a2dcf695fbdc06fb5cdf9f29994e15e",
     "threshold_ground_fixed.py": "c8b2371e4416efd171bb195dc615709abfed7aa37c9ee21be83122ce18ac1702",
+    "qualify_matched_domains.py": "165007c82727bc192e5850a5e8f16c762281e3cc9bec884d8474f18badd7c46c",
     "verify_refined_gradient.py": "300198a22fc3375f422e87d6d6997eb8fa6d1b359a40f73d12afbb7455afb3db",
     "threshold_sparse.py": "8b403b08b2232f41514037d821c35c856401d27e12012fd186f7c225d671aef4",
     "verify_sparse_fix.py": "dd1c60aca1147668020cff6622844938fdff8ffa31950cdb5ed47e2c41f6709d",
     "common.py": "3a442ce00ca43672660e3ecfd8b671af36dcff8077510868515a787eec0c4c25",
+    "probe_interaction_domains.py": "36b8b62ac84b97f5ff6a06c8d6e16e96d49236ed1d2198ebab197fc01a1f293b",
     "benchmark_extended_glycine.py": "5e00978d76d933713cf1a1b57eade935f7ec874644d248aa0b504b49390fa15d",
     "derivative_timing_worker.py": "bb942c3604d42b9a03bd7e72d89ff8281040e6408a6cbc58eb0cb3df1fc233b6",
     "run_timing_campaigns.py": "64eb80651af25bb3686625816232df3139b67351a17c60b1cd56bc1f6006ee29",
     "derivative_timing_campaign.py": "cab1e279e0f677a04186a185d5ba19b74474dac9864900ff06d4b3ff2160a825",
     "threshold_excited.py": "c37593b09c959584a46cc3a44415c6a9a98f593dcedcbf210bc9f994b35c7834",
-    "timing_campaign.py": "ece2f8b3ed21737094344779316e4580ff882f82dc40b696cca9cedaac226fe4",
+    "timing_campaign.py": "688befca67e388f171f9296c2be333fb86e549892eb6ccde3bdeb44fe016ae37",
     "threshold_boundaries.py": "528abd9a98a85da24b658433a2bf4e80b1553c2b5001e152dabdd17e8d09ed29",
     "benchmark_independent_water.py": "772cf4798ce6a1f6f60d0ae08b61fa6a7c34729322ac56256881be7d4a107431",
     "probe_sparse_refinement.py": "b129a087a8f59cf80cb44b5c7b36a5198ccd508aed9ac5f8e56c4a29438bc65c",
@@ -241,7 +246,7 @@
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/tda_source_character.py": "1a28d4200ac781e59d635e8ce281d37e98026255ee562295cdcf28c221d37311",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/population.py": "70817692805a2353f78a8c5be3cd8f8482a9dab273d6fd00e26cce58fad26281",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/_nosi_davidson.py": "8a769d25f99bd63bc64ca9247862d83d2d4574982e67602dc8f33cc370e1dcec",
-      "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/interface.py": "e6c17cbf495bce77145e03659cf48d2555ef9f5d87fdb9824e3b021cf8b7423b",
+      "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/interface.py": "51fee0a58a22d4e19e6bb35a1803f334b164e1083cdc239cff89901e2337f31b",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/stda_sparse.py": "8959151e87d37e48d1209033ae42a9e03248ec1c9f51bf7bb0cd1c8bb57f7b3d",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/locality.py": "49b575d34ac51c098404031249383f107e8d6002da7587fde769af3fda95aabf",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/nn_xtb_mace.py": "6f1c1d1486e7e7dec49c9413df2513bac3a0ed7e9fb5a650e57847bc6fa13347",
@@ -285,7 +290,7 @@
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/deltascf_analytic_hessian.py": "2e7659fa7962cb3fab1fa901f6bc3fd403826fc67776f4bc1fd7c01c92dbd74f",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/hybrid_scf.py": "2a9a04fb2278ea07b42de7f4020acc6091c8e8db7d44b678593d427841f110cb",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/qualification.py": "d934d0659281152c0dd28d70ce8a266e4469af1e254a29c5cbbfe4a0869d7284",
-      "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/calculator.py": "35a3730fce05aef12e682bff1e63662ed8dca257305d6786341281a9dd850c30",
+      "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/calculator.py": "31e65bbecd2075917810709f55998140741bcceab8e797a85bfcb9299fc084c1",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/sparse_observables.py": "e7ef2d67bca7551a108e0a891f03d1a10ef297cdaca79f17dd12ea582f6152c6",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/restricted_ground.py": "bc519fa141cc4ea389025914595c357305e36ad864fdd9bd4ac3d4d5bd6cac43",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/water_role_gaussian.py": "03522fa53debf0a850f1041c10c6562ef38d63d6a8d6414227d0104d2cf66741",
@@ -329,8 +334,9 @@
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/hybrid_region_orbitals.py": "7be3c737dc0e5bec28693d2b40c5fe4a54907b670e6865219ab0a129ef8079cf",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/_nosi_surface_response.py": "9b341422db8394223c168bc6a97d2ce8c308d60907b30180dcd5ddc16ceea6e4",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/molecular_basis.py": "884ba4fe8816235e13746ea362fd9196d74c4b89e74693ddf2b1c9122276ecce",
-      "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/dispersion.py": "4cef73c77a0a51f5547e42ac352b39b610023d04b7c33f0bf5ee399ba53b1184",
+      "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/dispersion.py": "4d10450f5de6b32773c29ae38f8b318bf438a917994a959c339de68b22c61475",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/tda_extent_correction.py": "5fb8d671d4102d5189af5654775e0568ea7d516f69f2bb9cb383ba32ccd80c73",
+      "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/_interaction_domains.py": "8dad36f3b70a77085d523df1f8189b647761dda6888ed70f6f844e5c77282114",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/sf_tda_local.py": "35a3639e572ef865a792dafaa43c73840660a828a894526c546fbdc733b51fad",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/_quadrature_xc.py": "25aad6ef8e65b26a45692ea5aa39df398af0c16741a1ac4582a2a921421801fb",
       "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/imported_tda.py": "99bb4e249919f17b85a7920cd576675ac359cb882908e2d95a660536588f5117",
@@ -358,5 +364,10 @@
       "tblite": "0.7.0",
       "threadpoolctl": "3.6.0"
     }
-  }
+  },
+  "retained_records_by_backend": {
+    "MOUSE": 0,
+    "TBLITE": 144
+  },
+  "original_reference_execution_manifest": "before_domain_match/original_mixed_timing_manifest.json"
 }

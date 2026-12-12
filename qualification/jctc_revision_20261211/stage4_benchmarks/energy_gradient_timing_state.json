@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "completed_mouse_records": 144,
+  "completed_tblite_energy_gradient_records": 144,
+  "host": {
+    "hostname": "Mac-2.homenet.telecomitalia.it",
+    "model": "Mac15,14",
+    "computer": "Mac Studio di Vincenzo"
+  },
+  "pid": 43289,
+  "updated_utc": "2026-12-12T18:42:50.866646+00:00"
+}

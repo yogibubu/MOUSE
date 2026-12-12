@@ -1,21 +1,31 @@
-# Controlled timing campaigns
+# Controlled timing campaigns — completed 12 December 2026
 
-The 60 derivative measurements and 288 ground-state measurements have finished
-on MAC-STUDIO. Retained MOUSE measurements and derivative measurements were not
-restarted when the tblite temperature-unit error was corrected. The original
-144 tblite measurements are invalid; their source and invalidation record are
-preserved separately. tblite receives k_B T in hartree for the intended 300 K.
+The accepted comparison contains 144 MOUSE and 144 tblite energy-gradient-only
+records, plus the 60 earlier derivative records. Hardware: Apple M3 Ultra,
+32 CPU cores, 512 GiB RAM; operating system: macOS 27.0.1 (26A434).
 
-The derivative measurements are included in the manuscript. Their numerical
-results agree across thread counts to roundoff. Additional threads do not
-accelerate the small derivative examples.
+The library workload now retains complete finite-molecule AES interactions
+and matches the tblite 50-bohr pair and 25-bohr ATM domains. The domain fix is
+commit 4039f08e06f397e99089b8d6276fe3dca974ae22. Twelve strict comparisons give
+maximum energy/gradient differences 5.525e-9 Eh and 2.264e-8 Eh/bohr; two
+independent directional finite-difference controls give a fine-step error
+below 6.705e-11 Eh/bohr. All accepted SCF calculations converge.
 
-The new ground-state measurements are not yet included as qualified timing
-comparisons in the manuscript. At nominal accuracy=1, the largest cross-code
-differences occur for Gly64: about 2.55e-4 hartree in energy and 1.08e-4
-hartree/bohr in a gradient component. Tightening SCC thresholds, selecting
-diagonalization instead of the automatic density route, and removing finite
-temperature do not remove the energy difference in the diagnostic controls.
-These facts are retained without attributing them to a cause that has not
-been established. No strict numerical-equivalence claim is made for those
-measurements. Raw data and executable/source fingerprints remain available.
+The reference temperature is k_B*300 K in hartree. A public tblite TOML
+configuration disables unrequested bond orders and molecular multipoles;
+reference_postprocessing_validation.json proves unchanged energy and gradient.
+Nominal accuracy=1 timing results are distinguished from strict accuracy=1e-4
+controls; their maximum gradient difference is 1.073e-4 Eh/bohr.
+
+Only MOUSE records in timings/ and tblite records in tblite_eg_timings/ form
+the final comparison. Earlier tblite default-property records, invalid
+high-temperature records, contended runs and pre-domain MOUSE records are
+history, not final benchmark results. Three fresh processes per setting
+and five prescribed updates are retained. The final epochs are serial;
+no interleaved-order claim is made. First-evaluation, import/setup, update
+and complete-process times have different measurement boundaries.
+
+final_timing_summary.json identifies each accepted raw record by SHA-256;
+final_timing_validation.json preserves source identity and qualification.
+Relative performance depends on molecule, initialization, reuse and thread
+setting. The paper and SI give hardware and OS rather than machine names.

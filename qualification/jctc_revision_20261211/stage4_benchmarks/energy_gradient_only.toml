@@ -1,0 +1,5 @@
+# Evita che tblite aggiunga automaticamente ordini di legame e multipoli.
+# Il contenitore esiste, ma non richiede alcuna proprieta' aggiuntiva.
+[post-processing.molecular-multipole]
+dipole = false
+quadrupole = false

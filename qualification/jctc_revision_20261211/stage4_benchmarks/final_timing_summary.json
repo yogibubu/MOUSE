@@ -1,0 +1,1931 @@
+{
+  "status": "complete",
+  "valid_ground_records": 288,
+  "expected_ground_records": 288,
+  "derivative_records": 60,
+  "expected_derivative_records": 60,
+  "invalid_records": [],
+  "execution_source_checks": {
+    "timings/timing_worker.py": true,
+    "timings/timing_campaign.py": true,
+    "timings/common.py": true,
+    "tblite_eg_timings/tblite_eg_worker.py": true,
+    "tblite_eg_timings/tblite_eg_campaign.py": true,
+    "tblite_eg_timings/common.py": true
+  },
+  "hardware": {
+    "cpu": "Apple M3 Ultra",
+    "physical_cores": 32,
+    "performance_cores": 24,
+    "efficiency_cores": 8,
+    "memory_gib": 512,
+    "os": "macOS 27.0.1",
+    "os_build": "26A434"
+  },
+  "protocol": "Apple M3 Ultra, 32 CPU cores, 512 GiB RAM, macOS 27.0.1; three fresh-process replicas; 1, 2, 4, 8 threads; 300 K; nominal accuracy=1; common ATM 25-bohr and D4-pair 50-bohr ranges; complete molecular AES; five identical displaced restart calls. Initialization plus first evaluation includes imports and calculator setup, measured from the first Python instruction. Whole-process wall time also retains interpreter startup, five updates and output serialization. The reference and MOUSE workloads both exclude unrequested bond-order and molecular-multipole postprocessing. Each backend was measured serially without numerical contention, retaining its execution manifest. No interleaved-order claim is made.",
+  "ground_timings": [
+    {
+      "case": "chlorophyll_149",
+      "threads": 1,
+      "atoms": 149,
+      "MOUSE": {
+        "first_scc_seconds": 0.37879537511616945,
+        "fresh_process_wall_seconds": 1.4199942499399185,
+        "cold_inprocess_total_seconds": 0.8049487499520183,
+        "warm_update_seconds": 0.11428095772862434
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.27222095895558596,
+        "fresh_process_wall_seconds": 1.0562110841274261,
+        "cold_inprocess_total_seconds": 0.4679964170791209,
+        "warm_update_seconds": 0.09880483336746693
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.7186491093564722,
+        "fresh_process_wall_seconds": 0.743813634577827,
+        "cold_inprocess_total_seconds": 0.5813990233626891,
+        "warm_update_seconds": 0.8645782756046937
+      }
+    },
+    {
+      "case": "chlorophyll_149",
+      "threads": 2,
+      "atoms": 149,
+      "MOUSE": {
+        "first_scc_seconds": 0.3655913327820599,
+        "fresh_process_wall_seconds": 1.3623318332247436,
+        "cold_inprocess_total_seconds": 0.7906023748219013,
+        "warm_update_seconds": 0.10581537522375584
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.2938095419667661,
+        "fresh_process_wall_seconds": 1.1217469577677548,
+        "cold_inprocess_total_seconds": 0.48951774975284934,
+        "warm_update_seconds": 0.1064752503298223
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.8036556548836865,
+        "fresh_process_wall_seconds": 0.8234021480012649,
+        "cold_inprocess_total_seconds": 0.6191706037603578,
+        "warm_update_seconds": 1.0062360985317218
+      }
+    },
+    {
+      "case": "chlorophyll_149",
+      "threads": 4,
+      "atoms": 149,
+      "MOUSE": {
+        "first_scc_seconds": 0.36905941693112254,
+        "fresh_process_wall_seconds": 1.3652084171772003,
+        "cold_inprocess_total_seconds": 0.8224312919192016,
+        "warm_update_seconds": 0.10118487477302551
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.2964835003949702,
+        "fresh_process_wall_seconds": 1.1007810002192855,
+        "cold_inprocess_total_seconds": 0.49547925032675266,
+        "warm_update_seconds": 0.10077887494117022
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.803348964403482,
+        "fresh_process_wall_seconds": 0.8063098545021695,
+        "cold_inprocess_total_seconds": 0.6024567099952104,
+        "warm_update_seconds": 0.9959875442573208
+      }
+    },
+    {
+      "case": "chlorophyll_149",
+      "threads": 8,
+      "atoms": 149,
+      "MOUSE": {
+        "first_scc_seconds": 0.35661637503653765,
+        "fresh_process_wall_seconds": 1.3093633749522269,
+        "cold_inprocess_total_seconds": 0.7835887912660837,
+        "warm_update_seconds": 0.09501108294352889
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.38411437533795834,
+        "fresh_process_wall_seconds": 1.2733144578523934,
+        "cold_inprocess_total_seconds": 0.5802427921444178,
+        "warm_update_seconds": 0.1154815829358995
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.0771080696970332,
+        "fresh_process_wall_seconds": 0.9724683630308899,
+        "cold_inprocess_total_seconds": 0.7404939920170251,
+        "warm_update_seconds": 1.2154538118941085
+      }
+    },
+    {
+      "case": "formaldehyde",
+      "threads": 1,
+      "atoms": 4,
+      "MOUSE": {
+        "first_scc_seconds": 0.0021996251307427883,
+        "fresh_process_wall_seconds": 0.4815928330644965,
+        "cold_inprocess_total_seconds": 0.42232995806261897,
+        "warm_update_seconds": 0.00013204198330640793
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.0003289170563220978,
+        "fresh_process_wall_seconds": 0.24695041729137301,
+        "cold_inprocess_total_seconds": 0.19684875011444092,
+        "warm_update_seconds": 0.0001067090779542923
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.14953323260633336,
+        "fresh_process_wall_seconds": 0.512778430941269,
+        "cold_inprocess_total_seconds": 0.4661017916357572,
+        "warm_update_seconds": 0.8081450708497027
+      }
+    },
+    {
+      "case": "formaldehyde",
+      "threads": 2,
+      "atoms": 4,
+      "MOUSE": {
+        "first_scc_seconds": 0.0023510828614234924,
+        "fresh_process_wall_seconds": 0.4828624580986798,
+        "cold_inprocess_total_seconds": 0.42332554096356034,
+        "warm_update_seconds": 0.00013304175809025764
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.0009508752264082432,
+        "fresh_process_wall_seconds": 0.2481679581105709,
+        "cold_inprocess_total_seconds": 0.1973244589753449,
+        "warm_update_seconds": 0.00024970807135105133
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.4044413925217948,
+        "fresh_process_wall_seconds": 0.513951652169766,
+        "cold_inprocess_total_seconds": 0.46612934935652867,
+        "warm_update_seconds": 1.8769149997374914
+      }
+    },
+    {
+      "case": "formaldehyde",
+      "threads": 4,
+      "atoms": 4,
+      "MOUSE": {
+        "first_scc_seconds": 0.0022928747348487377,
+        "fresh_process_wall_seconds": 0.4835950001142919,
+        "cold_inprocess_total_seconds": 0.42338541708886623,
+        "warm_update_seconds": 0.0001316252164542675
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.001356957945972681,
+        "fresh_process_wall_seconds": 0.24856162536889315,
+        "cold_inprocess_total_seconds": 0.19794933404773474,
+        "warm_update_seconds": 0.00032720761373639107
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.5918151241970052,
+        "fresh_process_wall_seconds": 0.5139871696567346,
+        "cold_inprocess_total_seconds": 0.46753932955179295,
+        "warm_update_seconds": 2.4859037086565983
+      }
+    },
+    {
+      "case": "formaldehyde",
+      "threads": 8,
+      "atoms": 4,
+      "MOUSE": {
+        "first_scc_seconds": 0.0023773331195116043,
+        "fresh_process_wall_seconds": 0.481971750035882,
+        "cold_inprocess_total_seconds": 0.42305612470954657,
+        "warm_update_seconds": 0.0001315828412771225
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.0024019586853682995,
+        "fresh_process_wall_seconds": 0.2520563332363963,
+        "cold_inprocess_total_seconds": 0.19882545806467533,
+        "warm_update_seconds": 0.0005535841919481754
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.010358483484954,
+        "fresh_process_wall_seconds": 0.5229691018563456,
+        "cold_inprocess_total_seconds": 0.46997418652473344,
+        "warm_update_seconds": 4.207115354670668
+      }
+    },
+    {
+      "case": "glycine_04",
+      "threads": 1,
+      "atoms": 31,
+      "MOUSE": {
+        "first_scc_seconds": 0.01766220899298787,
+        "fresh_process_wall_seconds": 0.5237574581988156,
+        "cold_inprocess_total_seconds": 0.43977183336392045,
+        "warm_update_seconds": 0.005249707959592342
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.0097054997459054,
+        "fresh_process_wall_seconds": 0.2784747499972582,
+        "cold_inprocess_total_seconds": 0.20694933272898197,
+        "warm_update_seconds": 0.004483791999518871
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.5495065622742099,
+        "fresh_process_wall_seconds": 0.5316864621936336,
+        "cold_inprocess_total_seconds": 0.47058341855588337,
+        "warm_update_seconds": 0.8541031299324036
+      }
+    },
+    {
+      "case": "glycine_04",
+      "threads": 2,
+      "atoms": 31,
+      "MOUSE": {
+        "first_scc_seconds": 0.017842000350356102,
+        "fresh_process_wall_seconds": 0.5540789579972625,
+        "cold_inprocess_total_seconds": 0.4671395421028137,
+        "warm_update_seconds": 0.005090708844363689
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.016446415800601244,
+        "fresh_process_wall_seconds": 0.29065337497740984,
+        "cold_inprocess_total_seconds": 0.21291583310812712,
+        "warm_update_seconds": 0.0057225837372243404
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.9217809369829429,
+        "fresh_process_wall_seconds": 0.5245703176095813,
+        "cold_inprocess_total_seconds": 0.4557863634272819,
+        "warm_update_seconds": 1.1241231648044943
+      }
+    },
+    {
+      "case": "glycine_04",
+      "threads": 4,
+      "atoms": 31,
+      "MOUSE": {
+        "first_scc_seconds": 0.016928541008383036,
+        "fresh_process_wall_seconds": 0.5207604584284127,
+        "cold_inprocess_total_seconds": 0.4385300842113793,
+        "warm_update_seconds": 0.004819625057280064
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.021150915883481503,
+        "fresh_process_wall_seconds": 0.29962662467733026,
+        "cold_inprocess_total_seconds": 0.21741924993693829,
+        "warm_update_seconds": 0.00648800004273653
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.2494234366096606,
+        "fresh_process_wall_seconds": 0.5753636241537317,
+        "cold_inprocess_total_seconds": 0.4957909565724078,
+        "warm_update_seconds": 1.346162816739526
+      }
+    },
+    {
+      "case": "glycine_04",
+      "threads": 8,
+      "atoms": 31,
+      "MOUSE": {
+        "first_scc_seconds": 0.016768082976341248,
+        "fresh_process_wall_seconds": 0.5201690001413226,
+        "cold_inprocess_total_seconds": 0.43840112490579486,
+        "warm_update_seconds": 0.004737665876746178
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.03366404213011265,
+        "fresh_process_wall_seconds": 0.32174245873466134,
+        "cold_inprocess_total_seconds": 0.22969395807012916,
+        "warm_update_seconds": 0.008433250244706869
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 2.0076261655915335,
+        "fresh_process_wall_seconds": 0.6185344736946039,
+        "cold_inprocess_total_seconds": 0.5239356037680939,
+        "warm_update_seconds": 1.7800432668964012
+      }
+    },
+    {
+      "case": "glycine_16",
+      "threads": 1,
+      "atoms": 115,
+      "MOUSE": {
+        "first_scc_seconds": 0.1811282909475267,
+        "fresh_process_wall_seconds": 0.8650478329509497,
+        "cold_inprocess_total_seconds": 0.6055002501234412,
+        "warm_update_seconds": 0.040241791401058435
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.13023074995726347,
+        "fresh_process_wall_seconds": 0.5874257083050907,
+        "cold_inprocess_total_seconds": 0.32677991734817624,
+        "warm_update_seconds": 0.04164845775812864
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.7189972879222475,
+        "fresh_process_wall_seconds": 0.6790673138862128,
+        "cold_inprocess_total_seconds": 0.5396858503056882,
+        "warm_update_seconds": 1.0349553612822815
+      }
+    },
+    {
+      "case": "glycine_16",
+      "threads": 2,
+      "atoms": 115,
+      "MOUSE": {
+        "first_scc_seconds": 0.1819060412235558,
+        "fresh_process_wall_seconds": 0.8648355826735497,
+        "cold_inprocess_total_seconds": 0.6065522921271622,
+        "warm_update_seconds": 0.03926570899784565
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.145474832970649,
+        "fresh_process_wall_seconds": 0.6164062498137355,
+        "cold_inprocess_total_seconds": 0.34180545806884766,
+        "warm_update_seconds": 0.044288957957178354
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.7997251327781126,
+        "fresh_process_wall_seconds": 0.7127438580963324,
+        "cold_inprocess_total_seconds": 0.5635218306902201,
+        "warm_update_seconds": 1.1279296640131549
+      }
+    },
+    {
+      "case": "glycine_16",
+      "threads": 4,
+      "atoms": 115,
+      "MOUSE": {
+        "first_scc_seconds": 0.18201633309945464,
+        "fresh_process_wall_seconds": 0.8580453339964151,
+        "cold_inprocess_total_seconds": 0.6074112500064075,
+        "warm_update_seconds": 0.03795395791530609
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.158547124825418,
+        "fresh_process_wall_seconds": 0.641747291199863,
+        "cold_inprocess_total_seconds": 0.35472199972718954,
+        "warm_update_seconds": 0.046640375163406134
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.8710598775703664,
+        "fresh_process_wall_seconds": 0.7479176982536264,
+        "cold_inprocess_total_seconds": 0.5839898416821349,
+        "warm_update_seconds": 1.2288672308559676
+      }
+    },
+    {
+      "case": "glycine_16",
+      "threads": 8,
+      "atoms": 115,
+      "MOUSE": {
+        "first_scc_seconds": 0.1794254998676479,
+        "fresh_process_wall_seconds": 0.8513993336819112,
+        "cold_inprocess_total_seconds": 0.6044361251406372,
+        "warm_update_seconds": 0.03728666715323925
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.2170710419304669,
+        "fresh_process_wall_seconds": 0.7566605829633772,
+        "cold_inprocess_total_seconds": 0.41353804199025035,
+        "warm_update_seconds": 0.05756208300590515
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.2098115490305894,
+        "fresh_process_wall_seconds": 0.8887258340820724,
+        "cold_inprocess_total_seconds": 0.6841716184551848,
+        "warm_update_seconds": 1.543771202970188
+      }
+    },
+    {
+      "case": "glycine_32",
+      "threads": 1,
+      "atoms": 227,
+      "MOUSE": {
+        "first_scc_seconds": 0.854870832990855,
+        "fresh_process_wall_seconds": 2.1066741249524057,
+        "cold_inprocess_total_seconds": 1.2844185838475823,
+        "warm_update_seconds": 0.15062116691842675
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.6699423328973353,
+        "fresh_process_wall_seconds": 1.8276183339767158,
+        "cold_inprocess_total_seconds": 0.8665086249820888,
+        "warm_update_seconds": 0.18236704170703888
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.783676676104941,
+        "fresh_process_wall_seconds": 0.867537277042317,
+        "cold_inprocess_total_seconds": 0.6746310244020219,
+        "warm_update_seconds": 1.2107663579967152
+      }
+    },
+    {
+      "case": "glycine_32",
+      "threads": 2,
+      "atoms": 227,
+      "MOUSE": {
+        "first_scc_seconds": 0.8204490840435028,
+        "fresh_process_wall_seconds": 2.0526325409300625,
+        "cold_inprocess_total_seconds": 1.2514809588901699,
+        "warm_update_seconds": 0.14297708310186863
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.5790949161164463,
+        "fresh_process_wall_seconds": 1.5996198751963675,
+        "cold_inprocess_total_seconds": 0.7752265413291752,
+        "warm_update_seconds": 0.15330199990421534
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.7058267568079104,
+        "fresh_process_wall_seconds": 0.7793016252541569,
+        "cold_inprocess_total_seconds": 0.6194473322364061,
+        "warm_update_seconds": 1.0722137882403882
+      }
+    },
+    {
+      "case": "glycine_32",
+      "threads": 4,
+      "atoms": 227,
+      "MOUSE": {
+        "first_scc_seconds": 0.8050131248310208,
+        "fresh_process_wall_seconds": 1.9935532910749316,
+        "cold_inprocess_total_seconds": 1.2325208340771496,
+        "warm_update_seconds": 0.13655354222282767
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.520793791860342,
+        "fresh_process_wall_seconds": 1.481958291027695,
+        "cold_inprocess_total_seconds": 0.7174991248175502,
+        "warm_update_seconds": 0.1410635421052575
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.6469382619937546,
+        "fresh_process_wall_seconds": 0.7433753076290313,
+        "cold_inprocess_total_seconds": 0.5821395508943084,
+        "warm_update_seconds": 1.0330273371822931
+      }
+    },
+    {
+      "case": "glycine_32",
+      "threads": 8,
+      "atoms": 227,
+      "MOUSE": {
+        "first_scc_seconds": 0.8086150418967009,
+        "fresh_process_wall_seconds": 1.9841417917050421,
+        "cold_inprocess_total_seconds": 1.2366969590075314,
+        "warm_update_seconds": 0.13494691718369722
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.6346563748084009,
+        "fresh_process_wall_seconds": 1.6984865004196763,
+        "cold_inprocess_total_seconds": 0.831243374850601,
+        "warm_update_seconds": 0.1621936671435833
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.7848683760813308,
+        "fresh_process_wall_seconds": 0.8560308076370428,
+        "cold_inprocess_total_seconds": 0.6721479896883443,
+        "warm_update_seconds": 1.2019071686002007
+      }
+    },
+    {
+      "case": "glycine_64",
+      "threads": 1,
+      "atoms": 451,
+      "MOUSE": {
+        "first_scc_seconds": 3.872851083986461,
+        "fresh_process_wall_seconds": 7.8106170003302395,
+        "cold_inprocess_total_seconds": 4.310302459169179,
+        "warm_update_seconds": 0.6798198749311268
+      },
+      "TBLITE": {
+        "first_scc_seconds": 4.156825166195631,
+        "fresh_process_wall_seconds": 9.071377125103027,
+        "cold_inprocess_total_seconds": 4.353253624867648,
+        "warm_update_seconds": 0.9317329996265471
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.073324296765076,
+        "fresh_process_wall_seconds": 1.1614162011425577,
+        "cold_inprocess_total_seconds": 1.009964768390464,
+        "warm_update_seconds": 1.3705586346985543
+      }
+    },
+    {
+      "case": "glycine_64",
+      "threads": 2,
+      "atoms": 451,
+      "MOUSE": {
+        "first_scc_seconds": 3.0982215418480337,
+        "fresh_process_wall_seconds": 6.467402332928032,
+        "cold_inprocess_total_seconds": 3.5346740828827024,
+        "warm_update_seconds": 0.5587507500313222
+      },
+      "TBLITE": {
+        "first_scc_seconds": 2.827888332773,
+        "fresh_process_wall_seconds": 6.41930462513119,
+        "cold_inprocess_total_seconds": 3.0249933330342174,
+        "warm_update_seconds": 0.6659205001778901
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.9127456815390339,
+        "fresh_process_wall_seconds": 0.9925630561822391,
+        "cold_inprocess_total_seconds": 0.8558054468680136,
+        "warm_update_seconds": 1.1918024273623975
+      }
+    },
+    {
+      "case": "glycine_64",
+      "threads": 4,
+      "atoms": 451,
+      "MOUSE": {
+        "first_scc_seconds": 3.0917387497611344,
+        "fresh_process_wall_seconds": 6.3997579156421125,
+        "cold_inprocess_total_seconds": 3.5279443748295307,
+        "warm_update_seconds": 0.5543877091258764
+      },
+      "TBLITE": {
+        "first_scc_seconds": 2.035592125263065,
+        "fresh_process_wall_seconds": 4.981509250123054,
+        "cold_inprocess_total_seconds": 2.253582500386983,
+        "warm_update_seconds": 0.5263940407894552
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.6583971965355525,
+        "fresh_process_wall_seconds": 0.7783902634734645,
+        "cold_inprocess_total_seconds": 0.6387806215045201,
+        "warm_update_seconds": 0.9495052507917972
+      }
+    },
+    {
+      "case": "glycine_64",
+      "threads": 8,
+      "atoms": 451,
+      "MOUSE": {
+        "first_scc_seconds": 3.090674040839076,
+        "fresh_process_wall_seconds": 6.3647695411928,
+        "cold_inprocess_total_seconds": 3.527728790882975,
+        "warm_update_seconds": 0.5483033340424299
+      },
+      "TBLITE": {
+        "first_scc_seconds": 2.1578412503004074,
+        "fresh_process_wall_seconds": 5.07088804198429,
+        "cold_inprocess_total_seconds": 2.3557883333414793,
+        "warm_update_seconds": 0.5302496673539281
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.6981782037793228,
+        "fresh_process_wall_seconds": 0.7967119640649192,
+        "cold_inprocess_total_seconds": 0.6677917926768503,
+        "warm_update_seconds": 0.9670735784964153
+      }
+    },
+    {
+      "case": "pyrazine",
+      "threads": 1,
+      "atoms": 10,
+      "MOUSE": {
+        "first_scc_seconds": 0.0034009581431746483,
+        "fresh_process_wall_seconds": 0.48566658422350883,
+        "cold_inprocess_total_seconds": 0.4243712080642581,
+        "warm_update_seconds": 0.0004443749785423279
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.0012958748266100883,
+        "fresh_process_wall_seconds": 0.25010875007137656,
+        "cold_inprocess_total_seconds": 0.19766979198902845,
+        "warm_update_seconds": 0.0006986670196056366
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.3810322773924071,
+        "fresh_process_wall_seconds": 0.5149803552394988,
+        "cold_inprocess_total_seconds": 0.4657945407999908,
+        "warm_update_seconds": 1.572246533541237
+      }
+    },
+    {
+      "case": "pyrazine",
+      "threads": 2,
+      "atoms": 10,
+      "MOUSE": {
+        "first_scc_seconds": 0.003396708983927965,
+        "fresh_process_wall_seconds": 0.4854150419123471,
+        "cold_inprocess_total_seconds": 0.4240498752333224,
+        "warm_update_seconds": 0.00045079179108142853
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.0028723329305648804,
+        "fresh_process_wall_seconds": 0.2541265836916864,
+        "cold_inprocess_total_seconds": 0.19963762490078807,
+        "warm_update_seconds": 0.0010551251471042633
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.8456223197676785,
+        "fresh_process_wall_seconds": 0.5235243281512789,
+        "cold_inprocess_total_seconds": 0.4707880760274783,
+        "warm_update_seconds": 2.3406041724341677
+      }
+    },
+    {
+      "case": "pyrazine",
+      "threads": 4,
+      "atoms": 10,
+      "MOUSE": {
+        "first_scc_seconds": 0.003398540895432234,
+        "fresh_process_wall_seconds": 0.48578112525865436,
+        "cold_inprocess_total_seconds": 0.42471233382821083,
+        "warm_update_seconds": 0.0004787500947713852
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.003943957854062319,
+        "fresh_process_wall_seconds": 0.2584215416572988,
+        "cold_inprocess_total_seconds": 0.202439958229661,
+        "warm_update_seconds": 0.0013387077488005161
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.1604856246876847,
+        "fresh_process_wall_seconds": 0.5319711454818302,
+        "cold_inprocess_total_seconds": 0.47665194086768536,
+        "warm_update_seconds": 2.796255840826061
+      }
+    },
+    {
+      "case": "pyrazine",
+      "threads": 8,
+      "atoms": 10,
+      "MOUSE": {
+        "first_scc_seconds": 0.0035127094015479088,
+        "fresh_process_wall_seconds": 0.4863572083413601,
+        "cold_inprocess_total_seconds": 0.4247019998729229,
+        "warm_update_seconds": 0.00046074995771050453
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.00658624991774559,
+        "fresh_process_wall_seconds": 0.26211779192090034,
+        "cold_inprocess_total_seconds": 0.20285183284431696,
+        "warm_update_seconds": 0.002013124991208315
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.8749771657294785,
+        "fresh_process_wall_seconds": 0.5389409006906862,
+        "cold_inprocess_total_seconds": 0.47763333562124316,
+        "warm_update_seconds": 4.369235324972485
+      }
+    },
+    {
+      "case": "water_0048",
+      "threads": 1,
+      "atoms": 48,
+      "MOUSE": {
+        "first_scc_seconds": 0.016319999936968088,
+        "fresh_process_wall_seconds": 0.5287983329035342,
+        "cold_inprocess_total_seconds": 0.43802537489682436,
+        "warm_update_seconds": 0.006049207877367735
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.014013417065143585,
+        "fresh_process_wall_seconds": 0.3013452501036227,
+        "cold_inprocess_total_seconds": 0.2105627078562975,
+        "warm_update_seconds": 0.008329333271831274
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.8586652646609619,
+        "fresh_process_wall_seconds": 0.5698680032688292,
+        "cold_inprocess_total_seconds": 0.48070892675086446,
+        "warm_update_seconds": 1.376929581638996
+      }
+    },
+    {
+      "case": "water_0048",
+      "threads": 2,
+      "atoms": 48,
+      "MOUSE": {
+        "first_scc_seconds": 0.015540834050625563,
+        "fresh_process_wall_seconds": 0.5249502500519156,
+        "cold_inprocess_total_seconds": 0.4373551248572767,
+        "warm_update_seconds": 0.00551866739988327
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.02037862502038479,
+        "fresh_process_wall_seconds": 0.31366350036114454,
+        "cold_inprocess_total_seconds": 0.21628383407369256,
+        "warm_update_seconds": 0.009614541195333004
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.3112954526121132,
+        "fresh_process_wall_seconds": 0.5975109076148156,
+        "cold_inprocess_total_seconds": 0.49452680849292224,
+        "warm_update_seconds": 1.7421852955908104
+      }
+    },
+    {
+      "case": "water_0048",
+      "threads": 4,
+      "atoms": 48,
+      "MOUSE": {
+        "first_scc_seconds": 0.01517425011843443,
+        "fresh_process_wall_seconds": 0.5240368749946356,
+        "cold_inprocess_total_seconds": 0.4375077919103205,
+        "warm_update_seconds": 0.005133333150297403
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.024454208090901375,
+        "fresh_process_wall_seconds": 0.3232874171808362,
+        "cold_inprocess_total_seconds": 0.22100929217413068,
+        "warm_update_seconds": 0.01055441563948989
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.611559576258282,
+        "fresh_process_wall_seconds": 0.6169173060276447,
+        "cold_inprocess_total_seconds": 0.5051550995449076,
+        "warm_update_seconds": 2.056055068017242
+      }
+    },
+    {
+      "case": "water_0048",
+      "threads": 8,
+      "atoms": 48,
+      "MOUSE": {
+        "first_scc_seconds": 0.015104416757822037,
+        "fresh_process_wall_seconds": 0.5242042923346162,
+        "cold_inprocess_total_seconds": 0.4371504168957472,
+        "warm_update_seconds": 0.005116124637424946
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.03501354204490781,
+        "fresh_process_wall_seconds": 0.34523975010961294,
+        "cold_inprocess_total_seconds": 0.2315117921680212,
+        "warm_update_seconds": 0.012747209053486586
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 2.318099573541994,
+        "fresh_process_wall_seconds": 0.6585977168787384,
+        "cold_inprocess_total_seconds": 0.5295929804025161,
+        "warm_update_seconds": 2.491575158321891
+      }
+    },
+    {
+      "case": "water_0192",
+      "threads": 1,
+      "atoms": 192,
+      "MOUSE": {
+        "first_scc_seconds": 0.26656533405184746,
+        "fresh_process_wall_seconds": 1.3299855003133416,
+        "cold_inprocess_total_seconds": 0.6919786250218749,
+        "warm_update_seconds": 0.11381491599604487
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.32971166679635644,
+        "fresh_process_wall_seconds": 1.6400411669164896,
+        "cold_inprocess_total_seconds": 0.5275024590082467,
+        "warm_update_seconds": 0.21144916722550988
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.236888764884285,
+        "fresh_process_wall_seconds": 1.2331271029120991,
+        "cold_inprocess_total_seconds": 0.7623103372471529,
+        "warm_update_seconds": 1.857833530649514
+      }
+    },
+    {
+      "case": "water_0192",
+      "threads": 2,
+      "atoms": 192,
+      "MOUSE": {
+        "first_scc_seconds": 0.255690332967788,
+        "fresh_process_wall_seconds": 1.2854116670787334,
+        "cold_inprocess_total_seconds": 0.6809550416655838,
+        "warm_update_seconds": 0.10666533326730132
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.3347300002351403,
+        "fresh_process_wall_seconds": 1.616896209307015,
+        "cold_inprocess_total_seconds": 0.5306850830093026,
+        "warm_update_seconds": 0.2067990000359714
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.3091226263814588,
+        "fresh_process_wall_seconds": 1.2578820083231574,
+        "cold_inprocess_total_seconds": 0.7793246991919937,
+        "warm_update_seconds": 1.9387648610981882
+      }
+    },
+    {
+      "case": "water_0192",
+      "threads": 4,
+      "atoms": 192,
+      "MOUSE": {
+        "first_scc_seconds": 0.24739483278244734,
+        "fresh_process_wall_seconds": 1.253443082794547,
+        "cold_inprocess_total_seconds": 0.6741806245408952,
+        "warm_update_seconds": 0.10096675017848611
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.33959066588431597,
+        "fresh_process_wall_seconds": 1.6259311246685684,
+        "cold_inprocess_total_seconds": 0.5357160829007626,
+        "warm_update_seconds": 0.20679433271288872
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.3726667694104318,
+        "fresh_process_wall_seconds": 1.297171883579716,
+        "cold_inprocess_total_seconds": 0.794618034692966,
+        "warm_update_seconds": 2.0481429019684567
+      }
+    },
+    {
+      "case": "water_0192",
+      "threads": 8,
+      "atoms": 192,
+      "MOUSE": {
+        "first_scc_seconds": 0.247318415902555,
+        "fresh_process_wall_seconds": 1.2431076252833009,
+        "cold_inprocess_total_seconds": 0.672224915586412,
+        "warm_update_seconds": 0.09852129220962524
+      },
+      "TBLITE": {
+        "first_scc_seconds": 0.39785525016486645,
+        "fresh_process_wall_seconds": 1.7566711250692606,
+        "cold_inprocess_total_seconds": 0.5949780000373721,
+        "warm_update_seconds": 0.22085404209792614
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.6086762027524222,
+        "fresh_process_wall_seconds": 1.4131287503517003,
+        "cold_inprocess_total_seconds": 0.8850876934817956,
+        "warm_update_seconds": 2.241688442616157
+      }
+    },
+    {
+      "case": "water_0384",
+      "threads": 1,
+      "atoms": 384,
+      "MOUSE": {
+        "first_scc_seconds": 1.6948108752258122,
+        "fresh_process_wall_seconds": 4.654292833991349,
+        "cold_inprocess_total_seconds": 2.12544724997133,
+        "warm_update_seconds": 0.45151570811867714
+      },
+      "TBLITE": {
+        "first_scc_seconds": 1.71599645819515,
+        "fresh_process_wall_seconds": 6.9748394172638655,
+        "cold_inprocess_total_seconds": 1.912730208132416,
+        "warm_update_seconds": 0.991353124845773
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.0125002637633624,
+        "fresh_process_wall_seconds": 1.4985819900125412,
+        "cold_inprocess_total_seconds": 0.8999189267850409,
+        "warm_update_seconds": 2.195611596718146
+      }
+    },
+    {
+      "case": "water_0384",
+      "threads": 2,
+      "atoms": 384,
+      "MOUSE": {
+        "first_scc_seconds": 1.584946250077337,
+        "fresh_process_wall_seconds": 4.458955958019942,
+        "cold_inprocess_total_seconds": 2.0163883338682353,
+        "warm_update_seconds": 0.4201761670410633
+      },
+      "TBLITE": {
+        "first_scc_seconds": 1.5003090002574027,
+        "fresh_process_wall_seconds": 6.377360790967941,
+        "cold_inprocess_total_seconds": 1.6979576251469553,
+        "warm_update_seconds": 0.9226411660201848
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.9465992933099122,
+        "fresh_process_wall_seconds": 1.4302363268463167,
+        "cold_inprocess_total_seconds": 0.8420786793036026,
+        "warm_update_seconds": 2.195843644625413
+      }
+    },
+    {
+      "case": "water_0384",
+      "threads": 4,
+      "atoms": 384,
+      "MOUSE": {
+        "first_scc_seconds": 1.5616196659393609,
+        "fresh_process_wall_seconds": 4.302573207765818,
+        "cold_inprocess_total_seconds": 1.993589290883392,
+        "warm_update_seconds": 0.4074466251768172
+      },
+      "TBLITE": {
+        "first_scc_seconds": 1.3859144169837236,
+        "fresh_process_wall_seconds": 6.118847291916609,
+        "cold_inprocess_total_seconds": 1.5830098330043256,
+        "warm_update_seconds": 0.8942988342605531
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.8874852483047175,
+        "fresh_process_wall_seconds": 1.4221367066741721,
+        "cold_inprocess_total_seconds": 0.7940501287017188,
+        "warm_update_seconds": 2.1948858549815196
+      }
+    },
+    {
+      "case": "water_0384",
+      "threads": 8,
+      "atoms": 384,
+      "MOUSE": {
+        "first_scc_seconds": 1.5649333749897778,
+        "fresh_process_wall_seconds": 4.270288915839046,
+        "cold_inprocess_total_seconds": 1.9960807501338422,
+        "warm_update_seconds": 0.40033229207620025
+      },
+      "TBLITE": {
+        "first_scc_seconds": 1.4894845839589834,
+        "fresh_process_wall_seconds": 6.340407041832805,
+        "cold_inprocess_total_seconds": 1.6857972918078303,
+        "warm_update_seconds": 0.9179887077771127
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.951787857402372,
+        "fresh_process_wall_seconds": 1.48477238116499,
+        "cold_inprocess_total_seconds": 0.8445536543022086,
+        "warm_update_seconds": 2.2930668495819977
+      }
+    },
+    {
+      "case": "water_0768",
+      "threads": 1,
+      "atoms": 768,
+      "MOUSE": {
+        "first_scc_seconds": 8.41650633374229,
+        "fresh_process_wall_seconds": 18.764609458856285,
+        "cold_inprocess_total_seconds": 8.857361999806017,
+        "warm_update_seconds": 1.826659708749503
+      },
+      "TBLITE": {
+        "first_scc_seconds": 9.194940375164151,
+        "fresh_process_wall_seconds": 30.7554513332434,
+        "cold_inprocess_total_seconds": 9.395569124724716,
+        "warm_update_seconds": 4.24537454219535
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.0924889747068889,
+        "fresh_process_wall_seconds": 1.639013665628294,
+        "cold_inprocess_total_seconds": 1.0607638171422242,
+        "warm_update_seconds": 2.3241190035891544
+      }
+    },
+    {
+      "case": "water_0768",
+      "threads": 2,
+      "atoms": 768,
+      "MOUSE": {
+        "first_scc_seconds": 6.901086084078997,
+        "fresh_process_wall_seconds": 16.015739041846246,
+        "cold_inprocess_total_seconds": 7.342830250039697,
+        "warm_update_seconds": 1.6167922499589622
+      },
+      "TBLITE": {
+        "first_scc_seconds": 6.824798333924264,
+        "fresh_process_wall_seconds": 25.390535375103354,
+        "cold_inprocess_total_seconds": 7.022439334075898,
+        "warm_update_seconds": 3.621018083766103
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.9889455443352994,
+        "fresh_process_wall_seconds": 1.5853489688338736,
+        "cold_inprocess_total_seconds": 0.9563668360763118,
+        "warm_update_seconds": 2.239631024862973
+      }
+    },
+    {
+      "case": "water_0768",
+      "threads": 4,
+      "atoms": 768,
+      "MOUSE": {
+        "first_scc_seconds": 6.873405832797289,
+        "fresh_process_wall_seconds": 15.897220916114748,
+        "cold_inprocess_total_seconds": 7.32091658283025,
+        "warm_update_seconds": 1.5845994581468403
+      },
+      "TBLITE": {
+        "first_scc_seconds": 5.6238078330643475,
+        "fresh_process_wall_seconds": 22.661906166933477,
+        "cold_inprocess_total_seconds": 5.824278499931097,
+        "warm_update_seconds": 3.339652417227626
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.8181981349376559,
+        "fresh_process_wall_seconds": 1.4255262782415938,
+        "cold_inprocess_total_seconds": 0.7955668438554239,
+        "warm_update_seconds": 2.1075688244480957
+      }
+    },
+    {
+      "case": "water_0768",
+      "threads": 8,
+      "atoms": 768,
+      "MOUSE": {
+        "first_scc_seconds": 6.854975750204176,
+        "fresh_process_wall_seconds": 15.688626749906689,
+        "cold_inprocess_total_seconds": 7.29585179220885,
+        "warm_update_seconds": 1.561742250341922
+      },
+      "TBLITE": {
+        "first_scc_seconds": 5.50517062516883,
+        "fresh_process_wall_seconds": 22.3545891251415,
+        "cold_inprocess_total_seconds": 5.705955875106156,
+        "warm_update_seconds": 3.308693249709904
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.8030911889082698,
+        "fresh_process_wall_seconds": 1.4248913867030752,
+        "cold_inprocess_total_seconds": 0.7820822074811711,
+        "warm_update_seconds": 2.118591111296061
+      }
+    },
+    {
+      "case": "water_1098",
+      "threads": 1,
+      "atoms": 1098,
+      "MOUSE": {
+        "first_scc_seconds": 18.369845625013113,
+        "fresh_process_wall_seconds": 38.55281116673723,
+        "cold_inprocess_total_seconds": 18.833977083209902,
+        "warm_update_seconds": 3.6480260002426803
+      },
+      "TBLITE": {
+        "first_scc_seconds": 22.65942749986425,
+        "fresh_process_wall_seconds": 68.26690791593865,
+        "cold_inprocess_total_seconds": 22.86157837510109,
+        "warm_update_seconds": 9.060418291948736
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.2335121351814886,
+        "fresh_process_wall_seconds": 1.7707374858007314,
+        "cold_inprocess_total_seconds": 1.213847626239373,
+        "warm_update_seconds": 2.4836495933269123
+      }
+    },
+    {
+      "case": "water_1098",
+      "threads": 2,
+      "atoms": 1098,
+      "MOUSE": {
+        "first_scc_seconds": 14.336408000439405,
+        "fresh_process_wall_seconds": 31.560357792302966,
+        "cold_inprocess_total_seconds": 14.786865666043013,
+        "warm_update_seconds": 3.1440320829860866
+      },
+      "TBLITE": {
+        "first_scc_seconds": 15.577358749695122,
+        "fresh_process_wall_seconds": 52.717809916939586,
+        "cold_inprocess_total_seconds": 15.777214041911066,
+        "warm_update_seconds": 7.34029750013724
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 1.0865593912518172,
+        "fresh_process_wall_seconds": 1.6703806168444821,
+        "cold_inprocess_total_seconds": 1.0669748679831668,
+        "warm_update_seconds": 2.3346763984563714
+      }
+    },
+    {
+      "case": "water_1098",
+      "threads": 4,
+      "atoms": 1098,
+      "MOUSE": {
+        "first_scc_seconds": 14.309795374982059,
+        "fresh_process_wall_seconds": 31.244476957712322,
+        "cold_inprocess_total_seconds": 14.767928500194103,
+        "warm_update_seconds": 3.064335416071117
+      },
+      "TBLITE": {
+        "first_scc_seconds": 11.913708874955773,
+        "fresh_process_wall_seconds": 44.72433629119769,
+        "cold_inprocess_total_seconds": 12.116146374959499,
+        "warm_update_seconds": 6.480089624878019
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.832556201033078,
+        "fresh_process_wall_seconds": 1.4314317487768995,
+        "cold_inprocess_total_seconds": 0.8204364190143696,
+        "warm_update_seconds": 2.11468026342441
+      }
+    },
+    {
+      "case": "water_1098",
+      "threads": 8,
+      "atoms": 1098,
+      "MOUSE": {
+        "first_scc_seconds": 14.35725041711703,
+        "fresh_process_wall_seconds": 30.99365175003186,
+        "cold_inprocess_total_seconds": 14.817136375233531,
+        "warm_update_seconds": 3.022709082812071
+      },
+      "TBLITE": {
+        "first_scc_seconds": 11.45214254129678,
+        "fresh_process_wall_seconds": 43.385677749756724,
+        "cold_inprocess_total_seconds": 11.655160583090037,
+        "warm_update_seconds": 6.2902956660836935
+      },
+      "tblite_over_mouse": {
+        "first_scc_seconds": 0.7976556937143956,
+        "fresh_process_wall_seconds": 1.3998246511791606,
+        "cold_inprocess_total_seconds": 0.7866000749356228,
+        "warm_update_seconds": 2.0810125929259917
+      }
+    }
+  ],
+  "derivative_timings": [
+    {
+      "case": "sf:formaldehyde:vacuum",
+      "threads": 1,
+      "ground_plus_excited_gradient_seconds": 0.096947249956429,
+      "hvp_setup_and_first_action_seconds": 0.10789225017651916
+    },
+    {
+      "case": "sf:formaldehyde:vacuum",
+      "threads": 2,
+      "ground_plus_excited_gradient_seconds": 0.09746704204007983,
+      "hvp_setup_and_first_action_seconds": 0.10671075014397502
+    },
+    {
+      "case": "sf:formaldehyde:vacuum",
+      "threads": 4,
+      "ground_plus_excited_gradient_seconds": 0.100876291282475,
+      "hvp_setup_and_first_action_seconds": 0.10878341691568494
+    },
+    {
+      "case": "sf:formaldehyde:vacuum",
+      "threads": 8,
+      "ground_plus_excited_gradient_seconds": 0.10246629174798727,
+      "hvp_setup_and_first_action_seconds": 0.11048545921221375
+    },
+    {
+      "case": "sf:formaldehyde:water",
+      "threads": 1,
+      "ground_plus_excited_gradient_seconds": 1.0666267909109592,
+      "hvp_setup_and_first_action_seconds": 0.16748829185962677
+    },
+    {
+      "case": "sf:formaldehyde:water",
+      "threads": 2,
+      "ground_plus_excited_gradient_seconds": 1.0696857911534607,
+      "hvp_setup_and_first_action_seconds": 0.17199004208669066
+    },
+    {
+      "case": "sf:formaldehyde:water",
+      "threads": 4,
+      "ground_plus_excited_gradient_seconds": 1.0727758328430355,
+      "hvp_setup_and_first_action_seconds": 0.1738017499446869
+    },
+    {
+      "case": "sf:formaldehyde:water",
+      "threads": 8,
+      "ground_plus_excited_gradient_seconds": 1.0737722078338265,
+      "hvp_setup_and_first_action_seconds": 0.1760311252437532
+    },
+    {
+      "case": "tda:formaldehyde:vacuum",
+      "threads": 1,
+      "ground_plus_excited_gradient_seconds": 0.08686933433637023,
+      "hvp_setup_and_first_action_seconds": 0.08920275000855327
+    },
+    {
+      "case": "tda:formaldehyde:vacuum",
+      "threads": 2,
+      "ground_plus_excited_gradient_seconds": 0.08734812494367361,
+      "hvp_setup_and_first_action_seconds": 0.08751241723075509
+    },
+    {
+      "case": "tda:formaldehyde:vacuum",
+      "threads": 4,
+      "ground_plus_excited_gradient_seconds": 0.08996124984696507,
+      "hvp_setup_and_first_action_seconds": 0.0894342502579093
+    },
+    {
+      "case": "tda:formaldehyde:vacuum",
+      "threads": 8,
+      "ground_plus_excited_gradient_seconds": 0.09163887519389391,
+      "hvp_setup_and_first_action_seconds": 0.09150712518021464
+    },
+    {
+      "case": "tda:formaldehyde:water",
+      "threads": 1,
+      "ground_plus_excited_gradient_seconds": 1.0586123331449926,
+      "hvp_setup_and_first_action_seconds": 0.14256366714835167
+    },
+    {
+      "case": "tda:formaldehyde:water",
+      "threads": 2,
+      "ground_plus_excited_gradient_seconds": 1.0621478334069252,
+      "hvp_setup_and_first_action_seconds": 0.1465821247547865
+    },
+    {
+      "case": "tda:formaldehyde:water",
+      "threads": 4,
+      "ground_plus_excited_gradient_seconds": 1.0674256249330938,
+      "hvp_setup_and_first_action_seconds": 0.14856345811858773
+    },
+    {
+      "case": "tda:formaldehyde:water",
+      "threads": 8,
+      "ground_plus_excited_gradient_seconds": 1.0700894170440733,
+      "hvp_setup_and_first_action_seconds": 0.1516688340343535
+    },
+    {
+      "case": "tda:pyrazine:vacuum",
+      "threads": 1,
+      "ground_plus_excited_gradient_seconds": 0.7804762497544289,
+      "hvp_setup_and_first_action_seconds": 0.8302054996602237
+    },
+    {
+      "case": "tda:pyrazine:vacuum",
+      "threads": 2,
+      "ground_plus_excited_gradient_seconds": 0.7903228746727109,
+      "hvp_setup_and_first_action_seconds": 0.8447215831838548
+    },
+    {
+      "case": "tda:pyrazine:vacuum",
+      "threads": 4,
+      "ground_plus_excited_gradient_seconds": 0.8145930832251906,
+      "hvp_setup_and_first_action_seconds": 0.8656349168159068
+    },
+    {
+      "case": "tda:pyrazine:vacuum",
+      "threads": 8,
+      "ground_plus_excited_gradient_seconds": 0.8222882905974984,
+      "hvp_setup_and_first_action_seconds": 0.8751192921772599
+    }
+  ],
+  "cross_backend_numerics": [
+    {
+      "case": "chlorophyll_149",
+      "threads": 1,
+      "max_energy_difference_hartree": 6.866821422590874e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.2996444001956466e-05
+    },
+    {
+      "case": "chlorophyll_149",
+      "threads": 2,
+      "max_energy_difference_hartree": 6.866821422590874e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.2996444002091774e-05
+    },
+    {
+      "case": "chlorophyll_149",
+      "threads": 4,
+      "max_energy_difference_hartree": 6.866832791274646e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.299644399896038e-05
+    },
+    {
+      "case": "chlorophyll_149",
+      "threads": 8,
+      "max_energy_difference_hartree": 6.866824264761817e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.299644399922059e-05
+    },
+    {
+      "case": "formaldehyde",
+      "threads": 1,
+      "max_energy_difference_hartree": 9.138654277762726e-10,
+      "max_gradient_difference_hartree_per_bohr": 1.6581455931190259e-06
+    },
+    {
+      "case": "formaldehyde",
+      "threads": 2,
+      "max_energy_difference_hartree": 9.138654277762726e-10,
+      "max_gradient_difference_hartree_per_bohr": 1.6581455931190259e-06
+    },
+    {
+      "case": "formaldehyde",
+      "threads": 4,
+      "max_energy_difference_hartree": 9.138654277762726e-10,
+      "max_gradient_difference_hartree_per_bohr": 1.6581455931190259e-06
+    },
+    {
+      "case": "formaldehyde",
+      "threads": 8,
+      "max_energy_difference_hartree": 9.138654277762726e-10,
+      "max_gradient_difference_hartree_per_bohr": 1.6581455931190259e-06
+    },
+    {
+      "case": "glycine_04",
+      "threads": 1,
+      "max_energy_difference_hartree": 1.0895959690060408e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.1556533298019293e-05
+    },
+    {
+      "case": "glycine_04",
+      "threads": 2,
+      "max_energy_difference_hartree": 1.0895959690060408e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.1556533296000074e-05
+    },
+    {
+      "case": "glycine_04",
+      "threads": 4,
+      "max_energy_difference_hartree": 1.0895959690060408e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.1556533298074804e-05
+    },
+    {
+      "case": "glycine_04",
+      "threads": 8,
+      "max_energy_difference_hartree": 1.0895959690060408e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.1556533298074804e-05
+    },
+    {
+      "case": "glycine_16",
+      "threads": 1,
+      "max_energy_difference_hartree": 1.5307477951864712e-08,
+      "max_gradient_difference_hartree_per_bohr": 3.326087622474577e-05
+    },
+    {
+      "case": "glycine_16",
+      "threads": 2,
+      "max_energy_difference_hartree": 1.5307477951864712e-08,
+      "max_gradient_difference_hartree_per_bohr": 3.3260876213379864e-05
+    },
+    {
+      "case": "glycine_16",
+      "threads": 4,
+      "max_energy_difference_hartree": 1.5307477951864712e-08,
+      "max_gradient_difference_hartree_per_bohr": 3.326087622005508e-05
+    },
+    {
+      "case": "glycine_16",
+      "threads": 8,
+      "max_energy_difference_hartree": 1.5307534795283573e-08,
+      "max_gradient_difference_hartree_per_bohr": 3.326087621309884e-05
+    },
+    {
+      "case": "glycine_32",
+      "threads": 1,
+      "max_energy_difference_hartree": 5.0588710109877866e-08,
+      "max_gradient_difference_hartree_per_bohr": 8.874659415000763e-05
+    },
+    {
+      "case": "glycine_32",
+      "threads": 2,
+      "max_energy_difference_hartree": 5.0588539579621283e-08,
+      "max_gradient_difference_hartree_per_bohr": 8.874659414971967e-05
+    },
+    {
+      "case": "glycine_32",
+      "threads": 4,
+      "max_energy_difference_hartree": 5.0588710109877866e-08,
+      "max_gradient_difference_hartree_per_bohr": 8.874659414996947e-05
+    },
+    {
+      "case": "glycine_32",
+      "threads": 8,
+      "max_energy_difference_hartree": 5.058842589278356e-08,
+      "max_gradient_difference_hartree_per_bohr": 8.874659415318911e-05
+    },
+    {
+      "case": "glycine_64",
+      "threads": 1,
+      "max_energy_difference_hartree": 6.152197329356568e-08,
+      "max_gradient_difference_hartree_per_bohr": 0.00010729626899750981
+    },
+    {
+      "case": "glycine_64",
+      "threads": 2,
+      "max_energy_difference_hartree": 6.15210637988639e-08,
+      "max_gradient_difference_hartree_per_bohr": 0.00010729626899602836
+    },
+    {
+      "case": "glycine_64",
+      "threads": 4,
+      "max_energy_difference_hartree": 6.152151854621479e-08,
+      "max_gradient_difference_hartree_per_bohr": 0.00010729626898460347
+    },
+    {
+      "case": "glycine_64",
+      "threads": 8,
+      "max_energy_difference_hartree": 6.152095011202618e-08,
+      "max_gradient_difference_hartree_per_bohr": 0.00010729626898504409
+    },
+    {
+      "case": "pyrazine",
+      "threads": 1,
+      "max_energy_difference_hartree": 9.48464418115691e-10,
+      "max_gradient_difference_hartree_per_bohr": 2.6116019753712048e-06
+    },
+    {
+      "case": "pyrazine",
+      "threads": 2,
+      "max_energy_difference_hartree": 9.48464418115691e-10,
+      "max_gradient_difference_hartree_per_bohr": 2.6116019753712048e-06
+    },
+    {
+      "case": "pyrazine",
+      "threads": 4,
+      "max_energy_difference_hartree": 9.48464418115691e-10,
+      "max_gradient_difference_hartree_per_bohr": 2.6116019753712048e-06
+    },
+    {
+      "case": "pyrazine",
+      "threads": 8,
+      "max_energy_difference_hartree": 9.48464418115691e-10,
+      "max_gradient_difference_hartree_per_bohr": 2.6116019753712048e-06
+    },
+    {
+      "case": "water_0048",
+      "threads": 1,
+      "max_energy_difference_hartree": 7.262030976562528e-10,
+      "max_gradient_difference_hartree_per_bohr": 1.594774811562727e-06
+    },
+    {
+      "case": "water_0048",
+      "threads": 2,
+      "max_energy_difference_hartree": 7.262030976562528e-10,
+      "max_gradient_difference_hartree_per_bohr": 1.5947748115349714e-06
+    },
+    {
+      "case": "water_0048",
+      "threads": 4,
+      "max_energy_difference_hartree": 7.262030976562528e-10,
+      "max_gradient_difference_hartree_per_bohr": 1.5947748115349714e-06
+    },
+    {
+      "case": "water_0048",
+      "threads": 8,
+      "max_energy_difference_hartree": 7.262030976562528e-10,
+      "max_gradient_difference_hartree_per_bohr": 1.5947748115349714e-06
+    },
+    {
+      "case": "water_0192",
+      "threads": 1,
+      "max_energy_difference_hartree": 5.623405741062015e-09,
+      "max_gradient_difference_hartree_per_bohr": 2.4727108596488134e-06
+    },
+    {
+      "case": "water_0192",
+      "threads": 2,
+      "max_energy_difference_hartree": 5.6236331147374585e-09,
+      "max_gradient_difference_hartree_per_bohr": 2.4727108589635977e-06
+    },
+    {
+      "case": "water_0192",
+      "threads": 4,
+      "max_energy_difference_hartree": 5.6236331147374585e-09,
+      "max_gradient_difference_hartree_per_bohr": 2.4727108597060593e-06
+    },
+    {
+      "case": "water_0192",
+      "threads": 8,
+      "max_energy_difference_hartree": 5.62374680157518e-09,
+      "max_gradient_difference_hartree_per_bohr": 2.472710858961863e-06
+    },
+    {
+      "case": "water_0384",
+      "threads": 1,
+      "max_energy_difference_hartree": 1.5627165339537896e-08,
+      "max_gradient_difference_hartree_per_bohr": 1.7446040448815259e-06
+    },
+    {
+      "case": "water_0384",
+      "threads": 2,
+      "max_energy_difference_hartree": 1.5626937965862453e-08,
+      "max_gradient_difference_hartree_per_bohr": 1.7446040414537123e-06
+    },
+    {
+      "case": "water_0384",
+      "threads": 4,
+      "max_energy_difference_hartree": 1.562682427902473e-08,
+      "max_gradient_difference_hartree_per_bohr": 1.7446040420435183e-06
+    },
+    {
+      "case": "water_0384",
+      "threads": 8,
+      "max_energy_difference_hartree": 1.5627279026375618e-08,
+      "max_gradient_difference_hartree_per_bohr": 1.7446040434174193e-06
+    },
+    {
+      "case": "water_0768",
+      "threads": 1,
+      "max_energy_difference_hartree": 3.1724539439892396e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.371226229501422e-06
+    },
+    {
+      "case": "water_0768",
+      "threads": 2,
+      "max_energy_difference_hartree": 3.172181095578708e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.3712262257197247e-06
+    },
+    {
+      "case": "water_0768",
+      "threads": 4,
+      "max_energy_difference_hartree": 3.172135620843619e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.3712262269930118e-06
+    },
+    {
+      "case": "water_0768",
+      "threads": 8,
+      "max_energy_difference_hartree": 3.172044671373442e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.3712262270311757e-06
+    },
+    {
+      "case": "water_1098",
+      "threads": 1,
+      "max_energy_difference_hartree": 5.3000348998466507e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.17017985001261e-06
+    },
+    {
+      "case": "water_1098",
+      "threads": 2,
+      "max_energy_difference_hartree": 5.3000348998466507e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.170179880162104e-06
+    },
+    {
+      "case": "water_1098",
+      "threads": 4,
+      "max_energy_difference_hartree": 5.2998757382738404e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.170179880883749e-06
+    },
+    {
+      "case": "water_1098",
+      "threads": 8,
+      "max_energy_difference_hartree": 5.299625627230853e-08,
+      "max_gradient_difference_hartree_per_bohr": 2.170179898154656e-06
+    }
+  ],
+  "derivative_thread_invariance": [
+    {
+      "case": "sf:formaldehyde:vacuum",
+      "energy_hartree": 0.0,
+      "gradient_hartree_per_bohr": 2.7755575615628914e-17,
+      "hessian_action_hartree_per_bohr2": 1.1102230246251565e-16
+    },
+    {
+      "case": "sf:formaldehyde:water",
+      "energy_hartree": 0.0,
+      "gradient_hartree_per_bohr": 6.938893903907228e-17,
+      "hessian_action_hartree_per_bohr2": 2.220446049250313e-16
+    },
+    {
+      "case": "tda:formaldehyde:vacuum",
+      "energy_hartree": 0.0,
+      "gradient_hartree_per_bohr": 5.551115123125783e-17,
+      "hessian_action_hartree_per_bohr2": 1.1102230246251565e-16
+    },
+    {
+      "case": "tda:formaldehyde:water",
+      "energy_hartree": 0.0,
+      "gradient_hartree_per_bohr": 5.551115123125783e-17,
+      "hessian_action_hartree_per_bohr2": 1.1102230246251565e-16
+    },
+    {
+      "case": "tda:pyrazine:vacuum",
+      "energy_hartree": 0.0,
+      "gradient_hartree_per_bohr": 6.938893903907228e-17,
+      "hessian_action_hartree_per_bohr2": 5.551115123125783e-17
+    }
+  ],
+  "raw_record_sha256": {
+    "timings/water_1098_8t_1_MOUSE.json": "a7db8fe9a96d7e432d420bf5c2ad2549937aa4b37cd7022f10c516ac49fe459d",
+    "timings/water_0768_2t_2_MOUSE.json": "03a22959a89f543a2ac9aa881b07db3b05ac296717f14806c44c0630a745a785",
+    "timings/glycine_32_2t_2_MOUSE.json": "d0eb9a316bfc89eb6c8c593e93e05fbcd1c43d69163c7d64472d11d398425a5f",
+    "timings/glycine_16_2t_2_MOUSE.json": "adb7b4bd9daf7336143e8c0acbcc6acc3d3f6332c3a08052665a2ea6c5972809",
+    "timings/water_1098_4t_0_MOUSE.json": "a373bf7930d6e1e8e0fd6f7a0a51f0d070b13f1fe976cf5082dd190db39861d1",
+    "timings/chlorophyll_149_2t_0_MOUSE.json": "50d79e891339f39aaa4a1ba274506979bb61b6d098995a62c64cd794113063ac",
+    "timings/water_0384_2t_1_MOUSE.json": "3154d216f989ffcabf5df752a1f9e5e26cd67bd98ee986c5df9e32d7517bd0c9",
+    "timings/glycine_04_4t_0_MOUSE.json": "e47c2dbf946e34ab6ef98a8028adf6b95e57a041998efc7e776958b4cd1b8923",
+    "timings/water_0048_1t_1_MOUSE.json": "860275b9ef54d869cc2d129420467fffd6d0067a488ec57c347263f7da3bf64f",
+    "timings/glycine_64_4t_1_MOUSE.json": "231d546634a1ac355439673d55c2a6e1de95132e9c4b5ca109bacfdc43efcda5",
+    "timings/formaldehyde_2t_0_MOUSE.json": "caf037af03f7b8b1fcb818f537f2224fa7625f7d481b0a5b7c334fccc0c4f790",
+    "timings/glycine_04_8t_1_MOUSE.json": "2e2d63eeab58f1bd8225653bee3929e87adeab097f0a7363f8334f853a672e75",
+    "timings/glycine_64_1t_2_MOUSE.json": "dcb5f28b1c40712d3adc4f8373c43c9f9e2f037ca3835f80583ea6699c8745fd",
+    "timings/water_0048_4t_2_MOUSE.json": "75d98e326a72fae312b62ffbb18db2491a3a2440a59c802a5484765067bccf0f",
+    "timings/glycine_64_8t_0_MOUSE.json": "08e0edbf18ee2e23207fcb02117c7e2f4893f487a11e29bd8130cd07d21ec292",
+    "timings/water_0048_2t_1_MOUSE.json": "f477004af6297c58e90ce32b1fe2ad0821bfbc33b8be3ac2fdb3abe08a59f90d",
+    "timings/pyrazine_8t_1_MOUSE.json": "0701427fee9c15acd9bfa9dac2c59586ab0ec9733ff6f065dd098b58ffb00c07",
+    "timings/water_0192_8t_1_MOUSE.json": "cacc5aa40543779fdf97179102d643b90f85165792005a326fd8b71983d9f79f",
+    "timings/formaldehyde_1t_0_MOUSE.json": "65bc591177079b835a526b3d948aa4edd452788c216eadf4ccdf692460ce7230",
+    "timings/formaldehyde_8t_2_MOUSE.json": "5600e6ba400f39c9421aa6152da50d3afae60ca80e7d2f8d5b568a5a7793c585",
+    "timings/glycine_64_2t_2_MOUSE.json": "a8c0b74860a232bf45ff003525c491e380eb573d39f9479ee705576319ec3bb1",
+    "timings/pyrazine_4t_0_MOUSE.json": "ac6bbb98630d50fc0090e7a929a7276724a520e33fcea2748877264bfc0c0fe0",
+    "timings/water_0192_4t_0_MOUSE.json": "d9440d2500d84a9554d7d44bda447d40592527bb1df851c529f0b1401599645a",
+    "timings/water_0768_1t_2_MOUSE.json": "a12b2fdf295fe69fafdddf9d3f9d4b1054f837fc378bdacd81dbaa330c3d857c",
+    "timings/water_0768_8t_0_MOUSE.json": "d7d3c0c4c4b2ecb4caf99de21215b0640b2ae40ee46f3a1ab66e3119ce9378dc",
+    "timings/water_0384_4t_2_MOUSE.json": "5ef1d6eec290561fe41a2843a457b74b00a34bc34161c9765b377e8a6c398ccd",
+    "timings/glycine_16_4t_1_MOUSE.json": "7acb176ed3aa9e4886dcc51773ce94fb1e4a75821f46a9b7d0148bd59f8adeba",
+    "timings/glycine_32_8t_0_MOUSE.json": "2662fd083632cdcf9fc2276c8575797c811dc8a33be14a274dde084104aa827e",
+    "timings/glycine_32_1t_2_MOUSE.json": "876d576db49a47beea0b18570e6c5b3a30e8557304a3802c7810af448b750673",
+    "timings/water_0384_1t_1_MOUSE.json": "0e8b140a235c3627a0250d3a1c0d1855a19a8892eab0ba825b2d749998317d72",
+    "timings/water_0768_4t_1_MOUSE.json": "1ce8211cb3a675f3370708c4e93375969a7f39ec3459b8105f3178e5935b973b",
+    "timings/chlorophyll_149_8t_2_MOUSE.json": "1bbfbd5d1c79ac77d7dbac5a8c2084864ce18da25b43b84964ed498c8a797c7d",
+    "timings/chlorophyll_149_1t_0_MOUSE.json": "c4bea6250357eb248a928700ce5b4ff6a49a97f3d05006e59dda5c0bd94e0b0d",
+    "timings/glycine_16_1t_2_MOUSE.json": "f1bb73ef0390a322cebe6133e681c5ae10a3df959ad0d6cd449e4d8d4d6a5617",
+    "timings/glycine_16_8t_0_MOUSE.json": "64f1cfe415a831d70d74a74e93b888a6f8df6ec851da0d6f0eb22af8029be12d",
+    "timings/glycine_32_4t_1_MOUSE.json": "584d85a903e3f76526d7afa73605f125c9e4eb42feeb6df90988566e0108c79a",
+    "timings/glycine_16_2t_0_MOUSE.json": "b6841877e89a3ce23265e322343cc732bb41f54469612d7e995984e8fccd4344",
+    "timings/water_1098_4t_2_MOUSE.json": "ee2f9fef295f9ea766ea6e97cb552d31df93090c6a68c5d222447e2be2dd6e46",
+    "timings/chlorophyll_149_2t_2_MOUSE.json": "45d5ef7fb833d2730855fef1e741c8c065ead689cf6ab209f45cde6d7a6cbd87",
+    "timings/water_1098_1t_1_MOUSE.json": "e0e2e66468cf7251c393d4d1de882fafaa6e29023bf204c656f48018a8519c91",
+    "timings/water_0768_2t_0_MOUSE.json": "a35020546985d4635be12adfb5913417f48d0940ca1df94bcd53bf1182cbc6c1",
+    "timings/glycine_32_2t_0_MOUSE.json": "b9f6d5929fcebf1c8908e7a73f5c7a90c014669e169fc534676b25f0545429c1",
+    "timings/glycine_04_1t_1_MOUSE.json": "584c7bca98db885f457aa13564b02f4bd6807e7c6aca0a9644f66c0c6aaf8899",
+    "timings/glycine_64_8t_2_MOUSE.json": "8a0388d20d42a7a7adf75f446c97c46ae5e1d0620c0cd66c822aed14413a231f",
+    "timings/water_0048_4t_0_MOUSE.json": "2e7f093f4bff6563affc351275367ea22ab5b677c6bbf1cc93b3351f1629a9f9",
+    "timings/glycine_64_1t_0_MOUSE.json": "e456ca0c01455bc227490f2dfdd607e280f9898ddb1272d0ca4b6a4dba8d2b52",
+    "timings/pyrazine_2t_1_MOUSE.json": "2c23b164dead932244d0a47ff4acfd98f50dc5a5752bdafdad698bbb16ce1184",
+    "timings/glycine_04_4t_2_MOUSE.json": "3eb7bb382802100c20b0f8980a6b46f90d6f3c48bc22fd934399e7f0ef7079f4",
+    "timings/water_0048_8t_1_MOUSE.json": "b2f185a5324738d415200de390a4c244f7014a7c381c1c54fd2c4c64ea9ca38f",
+    "timings/formaldehyde_2t_2_MOUSE.json": "40c60efec16e5f1000762ef50ef8b1b9b69c5f04271de4e48e288b49494e84f0",
+    "timings/water_0192_2t_1_MOUSE.json": "8169ded09ea78abb47818a395592e4903d4c00be765e33ddfa43d005fff4f5e9",
+    "timings/glycine_64_2t_0_MOUSE.json": "9fe798adc71680b1466f49fd63a4122b651e29e71141a86924682a2646f59a3c",
+    "timings/pyrazine_4t_2_MOUSE.json": "e3f62df9e7e4e753463b5bd4ef5620a2ae93e8f64b57a906dfca958a276644f8",
+    "timings/glycine_04_2t_1_MOUSE.json": "53d1c11bb1e3a594ae237eb1de8ac53d43119cb432217e9e2f0764ae5657b0c0",
+    "timings/formaldehyde_4t_1_MOUSE.json": "dd433268e86aa266d7d07d17bbc95a3d462b2fd5b2024c436a776c93bd60d908",
+    "timings/water_0192_4t_2_MOUSE.json": "458cc7404ac8d3ca85a888c3ecbf25be7135c4b16c94679518780cf4d923cb16",
+    "timings/pyrazine_1t_1_MOUSE.json": "9af4a1ef1aed26c28dd76084e18904a3818bc47ce55e077cb1e259e027e355d5",
+    "timings/water_0192_1t_1_MOUSE.json": "f631aa38d96d8a1369cec6433eb807e82ea3198c3f854a506cab9f060e67bb78",
+    "timings/formaldehyde_8t_0_MOUSE.json": "56c47e38b46b01d779f19ee8ba8d97eee93d2a6b2a439498984b29224ca1ddbf",
+    "timings/formaldehyde_1t_2_MOUSE.json": "c4426ff41ae87cde986831b7525cea0ed4f88f8caa79d2a8ae9eff2b6fd9c50a",
+    "timings/water_0384_8t_1_MOUSE.json": "fb38b7f3c4f7b643347193df0b3794ef9328211a6188fbae7347b30b7ff7b424",
+    "timings/chlorophyll_149_1t_2_MOUSE.json": "02798faebc2d4174718d3b1ae127d69220212737d53f2a3dc0361d383c0c49a7",
+    "timings/chlorophyll_149_8t_0_MOUSE.json": "e6f6c0252f90b066dfb91a428bad3a0225e45a171b0ab0648aee461567c7676a",
+    "timings/glycine_16_8t_2_MOUSE.json": "9f6f295bf718021a70ca176a1ef8ac8f72ab8091b952db664ca6ca963b746f06",
+    "timings/glycine_16_1t_0_MOUSE.json": "0f296783b5cad6fa814422dbb0ddda6430261e18ebc85090002f8075cb02dc55",
+    "timings/chlorophyll_149_4t_1_MOUSE.json": "97e6cb4ea3236482bc9d7b295c66eab6108d0de4cdb99521afad5f08591fc24c",
+    "timings/water_0384_4t_0_MOUSE.json": "754ee4c77a728785b5e3afe8cc9a8909482c03b7e6662689b489d4913f567410",
+    "timings/water_0768_8t_2_MOUSE.json": "6ab3b5835949dc691efa3c80962a52d1e1fd244e306e0c9762a14a6be0b74352",
+    "timings/water_0768_1t_0_MOUSE.json": "fe0232d58eee4ba9a072356749d781405f58e515816f50649ae029608af18d9b",
+    "timings/water_1098_2t_1_MOUSE.json": "74898442783764fc8b3a49fed05501f89851bf02b2bb6b481975aed65c7f2163",
+    "timings/glycine_32_1t_0_MOUSE.json": "b76a7bf0a7104d5624620f269d41454a96edd76d47b4359f0b34bf61e0966d8c",
+    "timings/glycine_32_8t_2_MOUSE.json": "06c3565dccb3fa35c0b845c7a374837c7a9a882c122b30ecaa2d9eda114f6287",
+    "timings/water_0192_8t_0_MOUSE.json": "8a078ad819a0189786d8bb17a571637a4ec100edbf1b558e4b0fcc2ed0984d6b",
+    "timings/water_0192_1t_2_MOUSE.json": "f84d02f4401f19e28a152d7111cb58a5c38b66ae0cb16736681298cf18c72379",
+    "timings/formaldehyde_1t_1_MOUSE.json": "f0534eaf061eb9f6f76a468f7d61738f1bf8cfe28a9c2a7ef160b5326cd45a19",
+    "timings/water_0048_2t_0_MOUSE.json": "0cf8bfb01a228d74fce1c1c435206645a105dc2bdc36d674331e3025a44d9dd3",
+    "timings/pyrazine_8t_0_MOUSE.json": "4884b9977b2a84238c6a20ef0c1402739d08642577d7d3df97cd82d5dfca0610",
+    "timings/pyrazine_1t_2_MOUSE.json": "3e5f95917793e366e43353145687e3581e0cbd5a050117836a255d3e110f5985",
+    "timings/formaldehyde_4t_2_MOUSE.json": "86220125e7e09d2c30be07448d7cabcabf116f8270bc6c4388408d18efa8318c",
+    "timings/water_0192_4t_1_MOUSE.json": "3d03d2bc8d6182794d1361aa6e2bbbc54a14626472164cfa42cd188b3e216d64",
+    "timings/pyrazine_4t_1_MOUSE.json": "2cc83407c90b55d47ed43c613320593768b0bda6707d353fcf7459eb90a2669c",
+    "timings/glycine_04_2t_2_MOUSE.json": "a7e43a71d5f49cbcaa8ce6258a1751f75ae8c5392f3fdf59bf20c7d20ca1df52",
+    "timings/glycine_32_8t_1_MOUSE.json": "c99f8c5ef0364e1fdaec05f2bb585b01f3f97777dcfa14dbd64fadcadfe97d91",
+    "timings/chlorophyll_149_4t_2_MOUSE.json": "749e6baf8f5e4dbbe837572f9b375c9c5421230a6697510a0a74ab58d21e225d",
+    "timings/water_0768_8t_1_MOUSE.json": "d9db62801ff072d711a3f535c757b6479cbddfa1386322bb5c394ac99e0c06fb",
+    "timings/glycine_16_4t_0_MOUSE.json": "8cae0fb69da9a7bfbc85a69240391ae341bd0cec328832bd8db861dddbb19f8d",
+    "timings/water_1098_2t_2_MOUSE.json": "38781c28d3dcf079648cea8697122495c0a97c126367ed44e743c486315495a2",
+    "timings/glycine_32_4t_0_MOUSE.json": "0f369266024e4790b8e96f1fa4cb07f20c5236e4dfdefdf44a7081f7d3432993",
+    "timings/water_0384_1t_0_MOUSE.json": "b57d85afa390608c0076f6e067e6f3c7bd0d8a06d091cb204712f2c6447ee188",
+    "timings/water_0384_8t_2_MOUSE.json": "0b129389929d435b728478ee0bb5c276e8519382a7b334fc046fe3060a0af143",
+    "timings/water_0768_4t_0_MOUSE.json": "dbf73fd03fc527267cb4a0fd36a3dba09cc17029ba3aecf66a8b64c3d297bc51",
+    "timings/chlorophyll_149_1t_1_MOUSE.json": "b70ddf4a12201b868b21286d9a8e7afb705bd41dad6164151226327645653551",
+    "timings/glycine_16_8t_1_MOUSE.json": "8b333d389c80a5f501c9a9e34833292882c20e2b5c8d52226870fe6dbc8d59c9",
+    "timings/water_1098_1t_2_MOUSE.json": "cf9d8cc6c16070c77f0ccd7476d92fb8f623ce1adfb3904b28cf7897a1c7cce0",
+    "timings/water_1098_8t_0_MOUSE.json": "ca1816e1e102f0ec4fadf294022db93add06dac4cdf22d88ec7010d4aa46ae0f",
+    "timings/water_1098_4t_1_MOUSE.json": "08d7dfab0e7095273a4e5d39523d1901f9737bd80bd12ceb8ce5f5fce005e913",
+    "timings/chlorophyll_149_2t_1_MOUSE.json": "6ec9b6bcf21294782d694ecf27aabaadb29f2223700eca9f6ec0f741fd6abb29",
+    "timings/water_0384_2t_0_MOUSE.json": "a5b17c8d5797560e958c12697088b295df9a924d3390b81330db76dd51c6be06",
+    "timings/formaldehyde_2t_1_MOUSE.json": "fa3f9e345eaaeaea9cff753339d03ae52b47c6fdff571ee9fdab075bc0c27b49",
+    "timings/water_0192_2t_2_MOUSE.json": "3f7142793b4c7b430fa9077472ccf4e3975fe86d90a908ca389aad900b60cab4",
+    "timings/pyrazine_2t_2_MOUSE.json": "ad2881869655fb65535b21fdcb47b65178facb364dbe275661a5d0032f428899",
+    "timings/glycine_04_4t_1_MOUSE.json": "97d3aea9307145c2d83872227e46b5776468eb3af6460d7064cb065e0a3bc175",
+    "timings/water_0048_1t_0_MOUSE.json": "fc245c5399af7c7b59a0084ae20108ea8c2695f07090554fcd725fb85b0fb63f",
+    "timings/glycine_64_4t_0_MOUSE.json": "bd50728a6d9f7583fae9587a10bf1fcefe088927e0fa4e65cac4645944ccca4f",
+    "timings/water_0048_8t_2_MOUSE.json": "6f448f17a014c81b23ca4571173c6e95dc19607f074335724cf29d51ccb9d20d",
+    "timings/glycine_04_8t_0_MOUSE.json": "296801014590086993acb9825058b04c6867438be1666e39c7cc2bebe6f4a429",
+    "timings/glycine_04_1t_2_MOUSE.json": "b429c726f381f7b0d86e2c5ad9cad139a7be3c9ca0f6d248d32e14c6f6e3cf82",
+    "timings/glycine_64_8t_1_MOUSE.json": "0ff843a1c3f720d817b23111752a62d8d45358b1037c81468f3b1b48101c2e65",
+    "timings/formaldehyde_4t_0_MOUSE.json": "ce7802224b39ef02c59187e9b7a6396d4e3e5a4497092c99f5bdfaad023f86d9",
+    "timings/glycine_64_2t_1_MOUSE.json": "125f59c73b7a705f9db8a1d703be04900be9f8b27d9c240a97bf3c2efd853cad",
+    "timings/glycine_04_2t_0_MOUSE.json": "543a4cdb8d5777a0185333ddfdbdb76030786b11de39017dd0d5e75170898832",
+    "timings/water_0192_1t_0_MOUSE.json": "946cadb2d0adde61296326e171ebf181d504af025083d10a66f992706642cbfe",
+    "timings/water_0192_8t_2_MOUSE.json": "097a55e9fe23b02815bb7ed23aed1ddf948fb750a668279cc895078e903011e2",
+    "timings/formaldehyde_8t_1_MOUSE.json": "4f8da95da164e4ed14f0d32b8e780d1fda347ec4f69581f8e55bcb25799755fb",
+    "timings/water_0048_2t_2_MOUSE.json": "269ba0f6575450e11096e0f4dfcacbbbe592de093cfbd59175f08487b42586a2",
+    "timings/pyrazine_1t_0_MOUSE.json": "fc479b03f8678491bb4e0ddc7b0d2d0e15edb886ee4b3874c50cae5e1830e9bf",
+    "timings/pyrazine_8t_2_MOUSE.json": "8b2ef5cbcd9280dc789ba4053a35c5f16b21d1bd1c31979466a4767570df750b",
+    "timings/glycine_32_4t_2_MOUSE.json": "1ffba40fb7839357821e7a5bc7fe7f192bb01f47845320d7d2fa1c0d13ca22f9",
+    "timings/water_0768_4t_2_MOUSE.json": "f0deddc446a0848802fe5fad9b455267cafe3e8f57c617756dfdaa4f1fe1bb7a",
+    "timings/water_0384_8t_0_MOUSE.json": "1487b3ed25b9143ae3debd9beee78d1bab88695bec0ced70f69599b208cca437",
+    "timings/water_0384_1t_2_MOUSE.json": "18a3cafd4aa2f53ec54ead5c1db074e1d060ce63c60ab7d9091224bce20fc235",
+    "timings/chlorophyll_149_8t_1_MOUSE.json": "3c86c891c1273cbf972496335f61bd601e72b8a74d19071546133ef55fb99d26",
+    "timings/glycine_16_1t_1_MOUSE.json": "d01fc5f04501f773f436acaf201a3a11c8d7a6692386b34880003dd809fccace",
+    "timings/glycine_32_1t_1_MOUSE.json": "5bdb0c1d5663810e17a685dbfc57886292a7b19a6d4389ac44551cf4b358d389",
+    "timings/chlorophyll_149_4t_0_MOUSE.json": "5a8690221093ed9269997291c22183f341fc3ff7661b98e16ae0556b01ffacef",
+    "timings/water_0384_4t_1_MOUSE.json": "ba55cfed751e04db120e5121407abf24c8f2f41821ba1f6dc0ce6b9028ecb24a",
+    "timings/water_0768_1t_1_MOUSE.json": "bd5674d96229098d87b9ee5926fd64a649a77b944f3ed797bcf71c9bd8d41557",
+    "timings/glycine_16_4t_2_MOUSE.json": "d02a81fa7e367d9588df2563094793ca31d35bfb2123a514d3030423d0d69a95",
+    "timings/water_1098_2t_0_MOUSE.json": "c4346772c40305b26fffc45d04e010acc4bb9778e61034a8ad309c64284e32d7",
+    "timings/glycine_16_2t_1_MOUSE.json": "5fee0ae098382cd9f730b8c999b29a7977f9e1149cd4a0b5b2b9eb62a070239b",
+    "timings/water_0384_2t_2_MOUSE.json": "861d1c2029ff2c20ce3a055726811481dd1fd4c75615fb0f32d782337a03d340",
+    "timings/glycine_32_2t_1_MOUSE.json": "d9faca7a42a02d555e2b3f48bc22504dd00b0c6d69dc03cc9ad925028e6709a4",
+    "timings/water_1098_8t_2_MOUSE.json": "1a05b01304008cbc00b09ee494ac4962a8fc615200891767cbab0a1a638ae3a9",
+    "timings/water_1098_1t_0_MOUSE.json": "b3de9318e737993bbd28e91def09ccaafd1608f7fd973622b15a64f2973c0a6a",
+    "timings/water_0768_2t_1_MOUSE.json": "2d43a91d00a26bb312ea0d2848f1e955cc4ffb92d1f77611a7a8d51de5aaadb6",
+    "timings/glycine_04_1t_0_MOUSE.json": "5ece3c86aafab3d72f5b553d168424afd70fa2ac77dc3b1424f38fce17e3fa52",
+    "timings/glycine_04_8t_2_MOUSE.json": "fcf25d53d97f6c9d98feba4e699329410902c7389b06091a5b852babad1324f8",
+    "timings/water_0048_4t_1_MOUSE.json": "875643a0122dae6647d77c794bea71785df720c1905dc4afefab08eefbb94fd9",
+    "timings/glycine_64_1t_1_MOUSE.json": "f8c47b340e8da2e1868c71934bd37316c961b18b3386ed618aca0fed4a657d29",
+    "timings/water_0192_2t_0_MOUSE.json": "3cd26f383c2b09af9dc8da896772e91aad58b0d04bcfb4d7a9075e9ac74d4142",
+    "timings/pyrazine_2t_0_MOUSE.json": "a326416d3e511c7072d3069b9c616152ce770d8d0480cd42ba619112ca2ddaff",
+    "timings/water_0048_8t_0_MOUSE.json": "792b1961b37e8c2afa73e19754bc4e8ea1f9323c1ee50e90b0d1951432cddca8",
+    "timings/glycine_64_4t_2_MOUSE.json": "f99303ae55c82b943e3ef48d92027a5ba919a5416df173c9991a6c2f74ace907",
+    "timings/water_0048_1t_2_MOUSE.json": "77fd1931be703de324fb215e5c3a646af582b2a89226e3e84fd6f3d1dcd9bf0e",
+    "tblite_eg_timings/water_0048_8t_0_TBLITE.json": "3629d7f88111e1a1a4d8dd5ea71cd9370ea336a64513387026b47c4978de8580",
+    "tblite_eg_timings/glycine_04_1t_2_TBLITE.json": "30227da67a5949c2724ee5f15c2a9ee0da3042cb32a552992cb66a74f92ba648",
+    "tblite_eg_timings/glycine_32_1t_0_TBLITE.json": "91c2920aea6f58e5342e6b7e42b7e78bc125ec7c0efc280fbc61774bf9ad030a",
+    "tblite_eg_timings/chlorophyll_149_4t_2_TBLITE.json": "1c3dd434184c4e47559ff021e516c5fa20a2111bb2dda13cdfaaeabd47ff7d7b",
+    "tblite_eg_timings/formaldehyde_4t_1_TBLITE.json": "a271f020601e7ab9a9d64aad8bb24010dab6a8c19df6308d62d033b913b5f697",
+    "tblite_eg_timings/water_1098_8t_2_TBLITE.json": "7ba94da8374e4ad302026b040cda8b24438ebf067d630ab9abe19b56129aedf0",
+    "tblite_eg_timings/glycine_64_1t_1_TBLITE.json": "d22aa10f452b25f292d393449c738d8266affc40fa417cdc8759f2c703abb9d3",
+    "tblite_eg_timings/water_0192_2t_0_TBLITE.json": "e7414028475f2dea4a8ea18037a4d159d23984979fe76d23a5ce080d72b44c31",
+    "tblite_eg_timings/water_1098_2t_1_TBLITE.json": "dcda8513e49c24becd15a982e41861f5bf87c52c03aa3c76c0925a71a5d621dd",
+    "tblite_eg_timings/formaldehyde_1t_2_TBLITE.json": "c1de4cb99fa2d9bd78bda1a5a5712f860ecb9b4266c3fb33a884461bfebb28b5",
+    "tblite_eg_timings/pyrazine_1t_0_TBLITE.json": "edaa814f5240dfa227b1a3c36827f946b7936d185c40df7e3236f61d79957779",
+    "tblite_eg_timings/glycine_64_4t_2_TBLITE.json": "623f30e05250a1786a52894e3116491d50db6141b56fce9289d78f341950f8b9",
+    "tblite_eg_timings/water_0384_1t_0_TBLITE.json": "6b52d4a58bf98ae7f80056472f928cf85321d7a783c1497179cd8125f45af32a",
+    "tblite_eg_timings/water_0768_8t_2_TBLITE.json": "b4fc65bc6ba5910b8e17ca4cbc894bb564206c13c6ac0419046260c5ba8b41a5",
+    "tblite_eg_timings/glycine_04_4t_1_TBLITE.json": "fd8667e09c6500d3dce59ded4a4cde9fca44732c0c442f73aa330096c5d5ea44",
+    "tblite_eg_timings/glycine_16_4t_0_TBLITE.json": "3e903611abf0605192d8d6ab4adb0aaca2650dfae9a57fe88ca74e390a690634",
+    "tblite_eg_timings/chlorophyll_149_1t_1_TBLITE.json": "bf595d54207ccea885b1ee6e58d8536310ce5ad056e5e6b049ce084bc1cdea23",
+    "tblite_eg_timings/water_0768_2t_1_TBLITE.json": "9457351e0ff995b65813295dd35d7afa3da0e0313c595252c2b18dc0ecb82188",
+    "tblite_eg_timings/formaldehyde_2t_1_TBLITE.json": "da9f388a0723fa008e4a53a89714aa8b7959c9d0d412c5de55c17e4865520fac",
+    "tblite_eg_timings/water_0384_8t_0_TBLITE.json": "a9a493dd3a0421f4b219ea2c34d47666159f08e53cb9064e22d4d426a5028176",
+    "tblite_eg_timings/formaldehyde_8t_2_TBLITE.json": "42334c97c63e8ba51e5cacd4bbb352fcd93e184049f79f53b2ff590f587c5d9f",
+    "tblite_eg_timings/water_0192_4t_0_TBLITE.json": "5f4b99cbdf5946d39e6f65113b503a8775af4d72daf7c28d76315d8b45c501dd",
+    "tblite_eg_timings/pyrazine_8t_0_TBLITE.json": "95a7948d7c30b83534b9fd91f486a09e58026a05acb1b55cfbeab72fcf561eea",
+    "tblite_eg_timings/water_1098_4t_1_TBLITE.json": "4d84a3064d7ad76b3b81911ed093219f62fa440d809d8c0f6ab9f16952e67387",
+    "tblite_eg_timings/chlorophyll_149_8t_1_TBLITE.json": "fa3909b24a439dd69417c8e17f713c394f3ffa06fa66747e0ede5f638a8e75ac",
+    "tblite_eg_timings/water_0768_1t_2_TBLITE.json": "4bcff2afdcba35a626d53b0d8bc4316f13411f01071788c5c334c95356524726",
+    "tblite_eg_timings/chlorophyll_149_2t_2_TBLITE.json": "ffdeb75f6edfb57766e1bcfa30a0f2681720f2c2f7b32c45b581b9cb5b5aabf7",
+    "tblite_eg_timings/glycine_04_2t_1_TBLITE.json": "f09b2d459c2be07ec54f87a11c74212baf3e657c0a2200c6a2207845e4224199",
+    "tblite_eg_timings/water_0048_1t_0_TBLITE.json": "78c8bd782dda023c3b6f9ed220b35255ae60e9006c911436510519e701c98fc9",
+    "tblite_eg_timings/glycine_16_2t_0_TBLITE.json": "f3b813fcac1316e51d49d76fb577dd4f4e348531fe194b87490299e08c33e89e",
+    "tblite_eg_timings/water_0768_4t_1_TBLITE.json": "896ca5e27d83263d5ced0f87ba5ee2a5991de977bf1f7becc46818b8e3929465",
+    "tblite_eg_timings/glycine_04_8t_2_TBLITE.json": "5f1fbd70a29c025c424fbcc8f218a20727a6c88eaa054f49205688f16d741f46",
+    "tblite_eg_timings/glycine_32_8t_0_TBLITE.json": "d4b3c7848a7350528a2a1c180db5a283fca98ee15acd0bda41f8ce533b39e188",
+    "tblite_eg_timings/glycine_64_8t_1_TBLITE.json": "9cd7656172cb7b5bf2f4db62a5f5b6dcd0e6de8387210bb8b7fbe8ebb70dfb5e",
+    "tblite_eg_timings/glycine_64_2t_2_TBLITE.json": "dfbe4920c7550980baf446c1daa238dab7e0e8fd1112f34435ccceb9c09de227",
+    "tblite_eg_timings/water_1098_1t_2_TBLITE.json": "2c25b452b3b3ce227ccff08f86b154b09d1da360d292dd097d2336c3f1ae1b7b",
+    "tblite_eg_timings/water_0192_1t_0_TBLITE.json": "b4818f09c3522306d5188930c613ec03664ba4a1d8ef5d02c7cd89473ceff0e9",
+    "tblite_eg_timings/glycine_64_2t_1_TBLITE.json": "9864e9d26b2f960d30b31f2804c576d908990570ef44afec28e1436a5c553d00",
+    "tblite_eg_timings/water_1098_1t_1_TBLITE.json": "f629276962453162e8936986c4124c0f5a4eff94195e769466af66be6deaca53",
+    "tblite_eg_timings/glycine_64_8t_2_TBLITE.json": "be3c6cc60fa8760495e22a1c039b9be9b215809431ba88ff1d6f335625d55ed3",
+    "tblite_eg_timings/water_0768_4t_2_TBLITE.json": "16491f1e5b0eaa14779f8f256c0a2726e67f053b64d127138b685c81a4417984",
+    "tblite_eg_timings/glycine_04_8t_1_TBLITE.json": "6d956dfc3857ec13c03e8196ffd9b7298a3afb2d9846bf47b051dd71821a2c7c",
+    "tblite_eg_timings/glycine_16_8t_0_TBLITE.json": "66c44982a396078efff02b8bc0cd106bd46f3f78187ee1cab46f399488c5f15a",
+    "tblite_eg_timings/glycine_04_2t_2_TBLITE.json": "b2c56fb38b61ceda5dede47a966777710e39c427b7ff765ba79cfbdb83711b05",
+    "tblite_eg_timings/glycine_32_2t_0_TBLITE.json": "f8a772c469324668f2163c9e4fcf927623c0ddef02a095aac64ea79a2aeef615",
+    "tblite_eg_timings/water_0048_4t_0_TBLITE.json": "aee1b3b43789113e01028f002fe8139aab2cb6f8e6b331c7c7eaf894a90a82ac",
+    "tblite_eg_timings/water_0768_1t_1_TBLITE.json": "f1792683b37c64c9090e6b917151f5dd88978052428ac3ceab01984f72190c3e",
+    "tblite_eg_timings/chlorophyll_149_2t_1_TBLITE.json": "bf054e8e1ac89ad8e1bb6d6bbe68cdd5f6bd1ecb2dcddcbb7f33848ce38996c5",
+    "tblite_eg_timings/chlorophyll_149_8t_2_TBLITE.json": "3e957d1b0112f07e4a6c31c353351f06ea9a1ad47fe34f3234bffb1e69e5a07d",
+    "tblite_eg_timings/water_0384_2t_0_TBLITE.json": "2c5e6c93cf3c8f84eca849aa63efeeb1f1545f6e88c22a326f5d2e87e62f80a5",
+    "tblite_eg_timings/formaldehyde_8t_1_TBLITE.json": "aaf81c0d36551b68b22a88db750a721053c270386dac392dc34d35ffd82adbba",
+    "tblite_eg_timings/water_1098_4t_2_TBLITE.json": "c0db0620e2b077b3c9dc262b13a92028c78d4c87faa5cd62d94e901ec31b6426",
+    "tblite_eg_timings/formaldehyde_2t_2_TBLITE.json": "b8e7d6927c279f27712526ef9b573f97b452d91d49ea065829a83a13f693448c",
+    "tblite_eg_timings/pyrazine_2t_0_TBLITE.json": "f33bc78e62e1305c0db45332ecbdc0680d5c255158666b46635378bd4d3df61f",
+    "tblite_eg_timings/chlorophyll_149_1t_2_TBLITE.json": "b015e942626e86bfbe732eba995260aa641d8e8ebacbd79895049c5c493fea4c",
+    "tblite_eg_timings/water_0768_2t_2_TBLITE.json": "92b597b64df04f4b3c44dd58875b9ff2bea2aad93f7f332b33b6be7c84dda6c2",
+    "tblite_eg_timings/water_0768_8t_1_TBLITE.json": "22c719f9357052f7df7abd377bcf0f73656c61bd2b2d52c65f1b241b5c4135d8",
+    "tblite_eg_timings/glycine_04_4t_2_TBLITE.json": "9613520d619c98ba9e9086b67e39c0b258bf51b2883c26716ead2515f20e105c",
+    "tblite_eg_timings/glycine_32_4t_0_TBLITE.json": "056fde55095930971533a4889b07b35da7dff7fc607e218523f303ea2f048f87",
+    "tblite_eg_timings/glycine_64_4t_1_TBLITE.json": "ad368461342c2bd4ee5871a4cf83d3c1ebf9189e07e425aa967ae1ba7738d242",
+    "tblite_eg_timings/formaldehyde_1t_1_TBLITE.json": "63b9dd580c8c35e791a8a1c5947895b876d23102fe843fd01af575128b602b51",
+    "tblite_eg_timings/glycine_64_1t_2_TBLITE.json": "59582d27e89f6943b84b5e9a9928b3b8f8834b299ba28f04655130e66572f92c",
+    "tblite_eg_timings/water_0384_4t_0_TBLITE.json": "7039f5d0f7bb44b9fb91a89665e39a9f56d5b9d1b7cc1b74f5b720bfbe34296f",
+    "tblite_eg_timings/water_1098_2t_2_TBLITE.json": "a9cec807d1bc4c70d05dae19dda07529a43111e58dd7756babf6bbeff1b4234b",
+    "tblite_eg_timings/water_0192_8t_0_TBLITE.json": "9b3b7000210deb799b597b85c79acce3299216c48dc13fc79c707e5063181ee8",
+    "tblite_eg_timings/formaldehyde_4t_2_TBLITE.json": "daa077c2455b561db0d363781bad42fbaff7227df23f98c947b2bf640fbfd182",
+    "tblite_eg_timings/pyrazine_4t_0_TBLITE.json": "424fa98f6499f4aa5540167d7b91c2cf356dede70aeb318ccc487f7491573bfe",
+    "tblite_eg_timings/water_1098_8t_1_TBLITE.json": "973e5cdfa5c775f8fb111e3357d3ff806b903bef8d0cadc9986ffdda091767f2",
+    "tblite_eg_timings/water_0048_2t_0_TBLITE.json": "6420fec98edab581bdab5d61453b99a81dffc9b6a15f0c1eb7e4cb926ce300dd",
+    "tblite_eg_timings/glycine_16_1t_0_TBLITE.json": "8545a739f037bf6b9166c29065ec2f06469a719a6ae1d7fd006ffe28d97cd970",
+    "tblite_eg_timings/chlorophyll_149_4t_1_TBLITE.json": "246e372dc702933e07429dbe031c2158e4bfb190ca97bb6a63aa384c38dccc92",
+    "tblite_eg_timings/glycine_04_1t_1_TBLITE.json": "02581f47fe6f3245b5985cbe4851f696fab620fe7759b2fd1416c40f49d9dc32",
+    "tblite_eg_timings/glycine_64_8t_0_TBLITE.json": "48079a7eb8f1c2bb57712dfbf4f733bf916797209624fc87b64969445ebe9370",
+    "tblite_eg_timings/water_0192_1t_2_TBLITE.json": "3edecdf4e49aded5df0bd5c367a48fafbeed5931d6362982b9e01e503416a6cd",
+    "tblite_eg_timings/glycine_04_2t_0_TBLITE.json": "1a41e105c18df8d45b36b0c3d719f440623002ad5afb2b087f1a1f232326e118",
+    "tblite_eg_timings/glycine_32_2t_2_TBLITE.json": "76fb3c2455ec5068adaeebbb902373be2227de0d63967780ed1c74d64fad1e49",
+    "tblite_eg_timings/glycine_16_8t_2_TBLITE.json": "6f9f48eab28b73d97f42a769151a6157d790029ab8f035386a0802ab11c907a6",
+    "tblite_eg_timings/glycine_32_8t_1_TBLITE.json": "bb6c5161d8933389f8091354d4bfeb019be4a210b3bceecc84d176eb334bb5ae",
+    "tblite_eg_timings/water_0768_4t_0_TBLITE.json": "197dc46f1fa8a15ce9ea6584a4f2641edae4626e6709614b20e3aedd981d4c35",
+    "tblite_eg_timings/glycine_16_2t_1_TBLITE.json": "a2e75d3cf66ec372de5af7cfde4598409fd9ed6b54b9581cd2f9946f6cbd8ec5",
+    "tblite_eg_timings/water_0048_1t_1_TBLITE.json": "759d7794b127580c83cd825bcdadcb135b20dcbc4be64d9534e765bcfa09994f",
+    "tblite_eg_timings/chlorophyll_149_8t_0_TBLITE.json": "104c346a8ecb4e3c7c3f3eb0520a34aad06e0dedb5f89adf1f9485c80a983d1e",
+    "tblite_eg_timings/water_0048_4t_2_TBLITE.json": "89f60ae91a2f80ff8b5833159105a48a6f3dc7b98fc5555b0c034f16ba36a1a7",
+    "tblite_eg_timings/pyrazine_2t_2_TBLITE.json": "e479eda5c6a6340681631c5ff69c2e24d01d425426719e315263d096fcb70bf4",
+    "tblite_eg_timings/formaldehyde_2t_0_TBLITE.json": "80de9b9dc441b1212b0fc976d0b4abba9285c296aa1367e01fa3e333915d9b86",
+    "tblite_eg_timings/water_0384_8t_1_TBLITE.json": "96751c205139b5b03c786c189d92e88a570a5f8f110ca9ae1122f5c050678382",
+    "tblite_eg_timings/pyrazine_8t_1_TBLITE.json": "1f9fcca0777e3726ca5789cc31ad1170e66a64feca067a572bb888cdbf48469a",
+    "tblite_eg_timings/water_1098_4t_0_TBLITE.json": "fd6e91dc21adb7bff0c875a003cf3aa4c6fcb2983fbdc730dc610d4899854318",
+    "tblite_eg_timings/water_0192_4t_1_TBLITE.json": "f6f64856f1fcd43f8e984f941bad79396cb878ebfcc158e5122b72fdb06b92ff",
+    "tblite_eg_timings/water_0384_2t_2_TBLITE.json": "1f21f4814429cd931bbae674049128c76311e01bae6109f55f2d4dd7fa6821e1",
+    "tblite_eg_timings/glycine_04_4t_0_TBLITE.json": "4c6d5066d10f6a9b75c6d6b9e143b4acec179220fa27f5f98358b07a8b52cfce",
+    "tblite_eg_timings/glycine_32_4t_2_TBLITE.json": "e3069f3ab93f3c06dbe7e8118d01891bcda6282313e2660bb8b5619c248822fe",
+    "tblite_eg_timings/water_0768_2t_0_TBLITE.json": "3b34278c06a6097b42bba33b34575efa4e90179b27ab9d57e9ddd82bfee4ddad",
+    "tblite_eg_timings/chlorophyll_149_1t_0_TBLITE.json": "02d242f9bfbc824eaf5e9e04f50a2fa3acdabb558f292c75d923b8ff1d0bcd3e",
+    "tblite_eg_timings/glycine_16_4t_1_TBLITE.json": "753d7c7f80d4ae65766f78571ee914e86f03b06552f9b006057c5e7e89ab46d1",
+    "tblite_eg_timings/pyrazine_1t_1_TBLITE.json": "40dc827758e07a884989d19a3b4f38b95bbe1d71acef801316e258986899e4b5",
+    "tblite_eg_timings/water_0384_1t_1_TBLITE.json": "787555ae31367e9f29662aa2e19a412988106280faaafca14cb04a40eada81ca",
+    "tblite_eg_timings/pyrazine_4t_2_TBLITE.json": "04fb968bb54703105d511e92004756303c7a69498585167c45443414c48581db",
+    "tblite_eg_timings/water_0192_8t_2_TBLITE.json": "24466c4604e80143810fc88bc17062047868e7c1ab21ec086dede4bb5446b213",
+    "tblite_eg_timings/formaldehyde_4t_0_TBLITE.json": "08dc13cb9d12ad2f8563f94c758935e8f802da1218d8f24c633fe6613dae735a",
+    "tblite_eg_timings/water_1098_2t_0_TBLITE.json": "7270fffd690a13cd54eaba47d4998e4e4e881354db7f64c858bb77d79ed3824b",
+    "tblite_eg_timings/water_0192_2t_1_TBLITE.json": "0455cc215412cc7eda2e8e272427c498ead9f365fd301bf6f262a9b3bb0a2087",
+    "tblite_eg_timings/water_0384_4t_2_TBLITE.json": "ee578ec841ebde17bf24f328db4e164b6990df1b38a327023b220e78be9df270",
+    "tblite_eg_timings/glycine_64_1t_0_TBLITE.json": "8d21cf72b4b0cab411d654ee629bc03d48b68f8f5fae83cae38cfd4459c2a280",
+    "tblite_eg_timings/glycine_32_1t_1_TBLITE.json": "0647cfe5f86a3684d3103806b131039f754912a83cb1ab6fce0b171a41a263f7",
+    "tblite_eg_timings/water_0048_8t_1_TBLITE.json": "fe01f4fb8eceb22afeade409aa698648d3327b8c35c191a42b793a04f28fc50a",
+    "tblite_eg_timings/water_0048_2t_2_TBLITE.json": "81fde0c9a1afeb245ce875574f2e795787c754d080ab40f9950072e9086a5e4a",
+    "tblite_eg_timings/glycine_16_1t_2_TBLITE.json": "8a7390c573826b702be8c92748c48f3d9ea4dfa8189260c0fe15f1c9966b658b",
+    "tblite_eg_timings/chlorophyll_149_4t_0_TBLITE.json": "29344e5a6e5e5ace839f81dac1410420a9c736203d8cf6b843ac2756569921de",
+    "tblite_eg_timings/glycine_16_1t_1_TBLITE.json": "f005453ec6d919b1865379cdec2309797a43f9e7d042266ff72ace5c880d090f",
+    "tblite_eg_timings/water_0048_2t_1_TBLITE.json": "8f9150fc2275731952b9ed7ef87c20a371f80995bd4b86bc38669fc9bda25cb5",
+    "tblite_eg_timings/glycine_04_1t_0_TBLITE.json": "5695dadaa92400efaeff788a9001d3124338acc8e67d87acafb7a76d33fb2fb4",
+    "tblite_eg_timings/glycine_32_1t_2_TBLITE.json": "2cdc5808ed9120cdca57f21a246a53a8ed67498cfe785453d0fe1853c2f0a29f",
+    "tblite_eg_timings/water_0048_8t_2_TBLITE.json": "664d2d287a8ef57bf0d0eea5fbb1fba6510752c7151579a203ef0d1241cfeea0",
+    "tblite_eg_timings/water_0384_4t_1_TBLITE.json": "df8d71f01af18a5668e11cba8365a6954830dbb52188aeb3cd757d2686bb7b2b",
+    "tblite_eg_timings/water_0192_2t_2_TBLITE.json": "d1049b5f1b3dd5f9861e52aab2649449ed90161379d7623ad630f0e47ea5fe5f",
+    "tblite_eg_timings/pyrazine_4t_1_TBLITE.json": "df08d721f62b3391feb831b7954d6595c12c8e5528794e5144b12db0c8c0e90f",
+    "tblite_eg_timings/water_1098_8t_0_TBLITE.json": "eb8d601589be12826178d16ffc033168986f88eca2e919321a00cb880d00b24c",
+    "tblite_eg_timings/water_0192_8t_1_TBLITE.json": "784a45ef5812b1adf6989e61b36a4b026e3070393fa96b74dadd2f53f482ef36",
+    "tblite_eg_timings/water_0384_1t_2_TBLITE.json": "db30b074a4adcf124298089e04e1808a9228a2cab39ea77e5e088617a37ccc78",
+    "tblite_eg_timings/glycine_64_4t_0_TBLITE.json": "571f82374bd4dedc761c8b99ca5ed28106a58e1179d3a2204073fbc0ac8524aa",
+    "tblite_eg_timings/pyrazine_1t_2_TBLITE.json": "54cf4afaa3f6ca494447be0d7d72059e0fcec21beb1c8ecf8ab9d2a996727a71",
+    "tblite_eg_timings/formaldehyde_1t_0_TBLITE.json": "37d0dcefdb96a595efc3b9b6575a51546f705b953a8e3a6c0f3cfdabac8964a7",
+    "tblite_eg_timings/glycine_16_4t_2_TBLITE.json": "6912bbe6070ac813a8cd41c499c8f39ded576908afeb728232c15c98c505f504",
+    "tblite_eg_timings/glycine_32_4t_1_TBLITE.json": "d6307c81022b830ec126fe623d19b40a9361697289e8c0a3db0473d2bc989035",
+    "tblite_eg_timings/water_0768_8t_0_TBLITE.json": "5135d23bb3d05d6f55ff772bd2466e9bc06fad483ac20c8666de4499c5f473d1",
+    "tblite_eg_timings/pyrazine_8t_2_TBLITE.json": "7fd85a245abd3d0966029d2f6e10db0ab4b810588fb90265808021397092e3f1",
+    "tblite_eg_timings/water_0384_2t_1_TBLITE.json": "4436d8dd4bc0d12920c8df8fa51e5b69495402e764d6527d4cc392e4fc995efd",
+    "tblite_eg_timings/formaldehyde_8t_0_TBLITE.json": "a96e98e078df2462faa91eb5d8b3aec3eb27f5487e0affba4e528cd90764c296",
+    "tblite_eg_timings/water_0192_4t_2_TBLITE.json": "8f3383a4549c24a7bb1753fde651e6019226488c2c7c5b8340c6ea09c77d5ae1",
+    "tblite_eg_timings/pyrazine_2t_1_TBLITE.json": "507080c11698b8a80d52b66c3fcc7377292555eb89e089164719022b52e3c304",
+    "tblite_eg_timings/water_0384_8t_2_TBLITE.json": "33040c493ac7c53bbc2c57d49f243ec2260b64684bc3b926f2d37aa11916249f",
+    "tblite_eg_timings/chlorophyll_149_2t_0_TBLITE.json": "2dca0de85202aa0edd187c8caf899784d06a28fae7e5235d9a6cd359efdfbe3f",
+    "tblite_eg_timings/water_0768_1t_0_TBLITE.json": "2576b6a736ec8e622055acce659bdddef30dbc9a85d3157d41496afe170c322a",
+    "tblite_eg_timings/water_0048_4t_1_TBLITE.json": "5a2b383f6f5b18f34e9493f9f3d8493b1179e04dd78d955041b6b9684c73e27a",
+    "tblite_eg_timings/glycine_04_8t_0_TBLITE.json": "03000850caea268919d5afa78cd38a2e23cf3782f0ff97558c1529e07ec0d479",
+    "tblite_eg_timings/glycine_32_8t_2_TBLITE.json": "62fba87cb9f580657ec06d7064d6238c257c5c8394d2bb83fe91959a0b27a4d0",
+    "tblite_eg_timings/water_0048_1t_2_TBLITE.json": "f538ad3447d07d34fcd980204f4cc0858c1894ca0efc3a035fbeecc328e2639c",
+    "tblite_eg_timings/glycine_16_2t_2_TBLITE.json": "5098075876585ccd82524a02a37bbca77f6038d47bd166bf18fb64447b66a0c8",
+    "tblite_eg_timings/glycine_32_2t_1_TBLITE.json": "e451499566fc7391a84e4c3d457c9d8b8e9d47e8a9ce0b20cd8f6f3907b3a0a8",
+    "tblite_eg_timings/glycine_16_8t_1_TBLITE.json": "3ce5dca49296eed5e1c98a0217d2e99920d786d4aa425b8968bdcd80d1d8a952",
+    "tblite_eg_timings/water_1098_1t_0_TBLITE.json": "06330f1fadb6fe58d8cd0a15d3094b0721ebc29768c0436b7f0cdf778de4b1ae",
+    "tblite_eg_timings/glycine_64_2t_0_TBLITE.json": "6f6a618736020b0776a5237cc39beab85a7d56b77a8190ca38e31ce87de89352",
+    "tblite_eg_timings/water_0192_1t_1_TBLITE.json": "5819b2f3eb98850021cc0aa2f7f9bf692e1dd05eca340b874aa06a9112cf1b21",
+    "derivative_timings/sf_formaldehyde_vacuum_1t_2_NATIVE_DERIVATIVES.json": "7f55eab7cabffd3ecfcd46928f8c0dc1001284d28c14058b5f07523c42fe78ce",
+    "derivative_timings/tda_formaldehyde_water_1t_0_NATIVE_DERIVATIVES.json": "1a015d868a75bdcd21bc33477ded254d11dd3cdce4f7e6bc62706300aba2e381",
+    "derivative_timings/sf_formaldehyde_water_2t_0_NATIVE_DERIVATIVES.json": "dfe3ff472116238385ca8c51e56aabae611129950e95ff9bf133cd2ddfb4be4d",
+    "derivative_timings/tda_pyrazine_vacuum_8t_2_NATIVE_DERIVATIVES.json": "0374b7fa849831b82c8a23ca8aeb1d1531e8d43cef83bd4eb6e84be1d91566c2",
+    "derivative_timings/tda_formaldehyde_vacuum_1t_1_NATIVE_DERIVATIVES.json": "fed2c537ce334ee8deae1e69fe231e2307570a99626e64ff80a9095f5c2c1364",
+    "derivative_timings/tda_pyrazine_vacuum_4t_2_NATIVE_DERIVATIVES.json": "fa13c72fa03442a928460f8c40b4a9391b19a9bbdec3f83a61697be381179df7",
+    "derivative_timings/tda_formaldehyde_water_2t_1_NATIVE_DERIVATIVES.json": "7813d18913c3b2602faf0533e56426ea364641df0af6376322921aab5e287600",
+    "derivative_timings/sf_formaldehyde_water_1t_1_NATIVE_DERIVATIVES.json": "98db5b7c692fcf70be52d9877e7e83435ddafbc452aa2134f56832551745ac20",
+    "derivative_timings/tda_formaldehyde_vacuum_2t_0_NATIVE_DERIVATIVES.json": "42daa1196973ed94474ca86b5997fe9b6d808fa9a16532b3817d5f2e5d8ff8b9",
+    "derivative_timings/tda_pyrazine_vacuum_2t_1_NATIVE_DERIVATIVES.json": "79f32e4843a4fa5ea40636b8ff86b74c6c589b27102178d246d257276c85f37f",
+    "derivative_timings/tda_pyrazine_vacuum_1t_0_NATIVE_DERIVATIVES.json": "fc6977f0801738d7001c9f5635846692352eb9a674d649392d842a7a37e3eb70",
+    "derivative_timings/sf_formaldehyde_vacuum_4t_0_NATIVE_DERIVATIVES.json": "7c0e4c9cc7708aa47109dbe9de6fe4c0e4ccd82b47e2edfd32d479c5f5552b21",
+    "derivative_timings/tda_formaldehyde_water_8t_2_NATIVE_DERIVATIVES.json": "a3debafe96c5605c1eb1e40792acc04d80b902d734c5649423f7630223608b52",
+    "derivative_timings/tda_formaldehyde_water_4t_2_NATIVE_DERIVATIVES.json": "2502bca10063f96ba0563b6212c0172d343bd91d8dde33ec3a9e3468051d6a5b",
+    "derivative_timings/sf_formaldehyde_vacuum_8t_0_NATIVE_DERIVATIVES.json": "66d12b689dca2f0adacf662579a760dec74cd87fcd7646dcbb96c9f70d48ce44",
+    "derivative_timings/tda_formaldehyde_vacuum_8t_0_NATIVE_DERIVATIVES.json": "90386d37bcb6a50948e2341c5dbe0f0a2d0466723b123b7bd7da647869f34c8a",
+    "derivative_timings/tda_formaldehyde_vacuum_4t_0_NATIVE_DERIVATIVES.json": "6611f4ff17cc2774249ea197be8bff902939b45ffb87190085743dac927590d3",
+    "derivative_timings/tda_formaldehyde_water_4t_1_NATIVE_DERIVATIVES.json": "69685cba6bdfe0ff3ed3cb291465e32a44e87cd2759b1be0c241fe985fecf797",
+    "derivative_timings/tda_formaldehyde_water_8t_1_NATIVE_DERIVATIVES.json": "0703ee3cd7215f0647997a72ff8705894c80e1b1baa6864199313766d6147256",
+    "derivative_timings/tda_pyrazine_vacuum_2t_2_NATIVE_DERIVATIVES.json": "3a455a3d5cd8bb8d702d9befe1839b749cb7f6a7aa676e7264aa59f225032f4e",
+    "derivative_timings/sf_formaldehyde_water_8t_0_NATIVE_DERIVATIVES.json": "251e7b353a3c4b1ea3bb6ebaff12910ad0d6059eaf04de6311977c89e308f4f1",
+    "derivative_timings/sf_formaldehyde_water_4t_0_NATIVE_DERIVATIVES.json": "e67f62318984ca0ea89e7706f28697b288310052945a2004f355666886b7fc60",
+    "derivative_timings/sf_formaldehyde_vacuum_2t_0_NATIVE_DERIVATIVES.json": "639fd9c70d32f757ea096db5adfab4a8e19c847465d6213b744253ad40f73fb5",
+    "derivative_timings/sf_formaldehyde_water_1t_2_NATIVE_DERIVATIVES.json": "8cf905c18291c5734837de70887a0e81fe8a5b5dd3a82720c73436dbfcadadf6",
+    "derivative_timings/tda_formaldehyde_water_2t_2_NATIVE_DERIVATIVES.json": "61293928068f85f8aa47105565ba27ddadaa6c169c2b04a7dd6f1122ca93f1ba",
+    "derivative_timings/sf_formaldehyde_vacuum_1t_1_NATIVE_DERIVATIVES.json": "893e06fba83a4089d4d86c304177dd8d2f2a655ff9defd0ab4ce4e6f85f82791",
+    "derivative_timings/tda_pyrazine_vacuum_4t_1_NATIVE_DERIVATIVES.json": "f65df60c6bf9c6616b98188cdb83c90ae14ed3a4d2d19a61a747d6ca18b1350b",
+    "derivative_timings/tda_formaldehyde_vacuum_1t_2_NATIVE_DERIVATIVES.json": "3be5444f8d558abcfceaa8cd98eb23fbf40a2b4efbaa3d8ff5a7c302520db7d5",
+    "derivative_timings/tda_pyrazine_vacuum_8t_1_NATIVE_DERIVATIVES.json": "f56dcec44a814a3f54c258a82ef46f00e86faa06dadc28e060edef4964593884",
+    "derivative_timings/sf_formaldehyde_vacuum_8t_1_NATIVE_DERIVATIVES.json": "a172e22d74da41bd337449765824f29de19a1750360adeb350c122db10b226db",
+    "derivative_timings/sf_formaldehyde_vacuum_4t_1_NATIVE_DERIVATIVES.json": "bc577b8949870f6c47c319558ec7453d9bc86b7652b4eca2e296b0969c49eb67",
+    "derivative_timings/tda_formaldehyde_vacuum_8t_2_NATIVE_DERIVATIVES.json": "8ae0fb813616bc6e86f7db5d1767471829821dd8b16e792a15c2849cd1f8bf75",
+    "derivative_timings/tda_pyrazine_vacuum_1t_1_NATIVE_DERIVATIVES.json": "43cef4797206019057b7c636e2e96c064c0ade67c5658a1bc2fbe337a376dae5",
+    "derivative_timings/tda_formaldehyde_vacuum_4t_2_NATIVE_DERIVATIVES.json": "057ca5599f2dac12b3c31f476c1ae9aeeac67e515b1047005b16c9cf8d0558f7",
+    "derivative_timings/sf_formaldehyde_water_8t_2_NATIVE_DERIVATIVES.json": "ce79220d6e170508030be126f2b699f903415f773d80fb588c104d97eda24fdb",
+    "derivative_timings/sf_formaldehyde_water_4t_2_NATIVE_DERIVATIVES.json": "7172f673241cd57c5849dd51a25e19047f747c1449dedcfc0f96b82d9afb376b",
+    "derivative_timings/tda_pyrazine_vacuum_2t_0_NATIVE_DERIVATIVES.json": "44bd1363a671658f523a19876ab16aa7d1f1ae246847e1b8ebceafd3f4661510",
+    "derivative_timings/tda_formaldehyde_vacuum_2t_1_NATIVE_DERIVATIVES.json": "4e44ed841ac8b475210215b2f965098b3b43ba8192ef30f5575b9a1fa7440d90",
+    "derivative_timings/sf_formaldehyde_vacuum_2t_2_NATIVE_DERIVATIVES.json": "2f509841843d8382a14faaa460f2248ed815e27094d23897974e234d8d4ee048",
+    "derivative_timings/tda_formaldehyde_water_2t_0_NATIVE_DERIVATIVES.json": "a041e8274329b250424d4c15b31efbb5c79b4882e829caedbc51a95f79d724fb",
+    "derivative_timings/sf_formaldehyde_water_1t_0_NATIVE_DERIVATIVES.json": "6135e8acf7766b2650eb075f6d4199631c568d7f4e91bc3f3c0b7d99a1ed818c",
+    "derivative_timings/tda_formaldehyde_vacuum_1t_0_NATIVE_DERIVATIVES.json": "fd661b354ef4716a32ee9070cee3f9973d69d52c07b9420a774d8a092860b3f2",
+    "derivative_timings/tda_formaldehyde_water_1t_1_NATIVE_DERIVATIVES.json": "370f65c35d3dbae16e4b1092d85a1f9ebfb5a897810413e7d0cabc1ebe30cf8a",
+    "derivative_timings/sf_formaldehyde_water_2t_1_NATIVE_DERIVATIVES.json": "bcdae5af607ffd4ccff09fcb832820890b3e81d1559ebb5c0c30c8303b88d86d",
+    "derivative_timings/tda_pyrazine_vacuum_8t_0_NATIVE_DERIVATIVES.json": "0ad6ec5c1bd052ce2df4ebcc4e400362c1385f4f4a6385b6ea8af8051aae026b",
+    "derivative_timings/tda_pyrazine_vacuum_4t_0_NATIVE_DERIVATIVES.json": "22e567718d7abe382e94407542b3d28effd537c0595c03979b69da56c46e56a2",
+    "derivative_timings/sf_formaldehyde_vacuum_1t_0_NATIVE_DERIVATIVES.json": "7cbce0c3e593ff30986406861f5613433727c8898477da961f12d9a603200618",
+    "derivative_timings/sf_formaldehyde_water_2t_2_NATIVE_DERIVATIVES.json": "56509a7f9e7a56d4afc3190a24fa8ef69b33ae47a7491e5205b8214ec09c4013",
+    "derivative_timings/tda_formaldehyde_water_1t_2_NATIVE_DERIVATIVES.json": "7ddefa52c94783e833378a42774bf8fa65f48c81653ba7a0fcbdfb577aa4d049",
+    "derivative_timings/tda_formaldehyde_vacuum_2t_2_NATIVE_DERIVATIVES.json": "bc02750edc6c584604762ee36c6a5ebbc02eae383cdba8c102d4d0da79c0900a",
+    "derivative_timings/sf_formaldehyde_vacuum_2t_1_NATIVE_DERIVATIVES.json": "c7bad1cc36de69e53028efb2c205e4844640ffc18944867bcb114490820401c3",
+    "derivative_timings/sf_formaldehyde_water_4t_1_NATIVE_DERIVATIVES.json": "ce90cb50fbb315b2b467767b3b66ce28fbe6787cc766b928a204a82e12255653",
+    "derivative_timings/sf_formaldehyde_water_8t_1_NATIVE_DERIVATIVES.json": "3f44d22629a096f337b1c7c3fcd48820d69eb3725326046036e61d691b598918",
+    "derivative_timings/tda_formaldehyde_water_8t_0_NATIVE_DERIVATIVES.json": "f2f180741ad494322d91db8af81d7d69c58f36cac1477cba2222cedfd421f512",
+    "derivative_timings/sf_formaldehyde_vacuum_4t_2_NATIVE_DERIVATIVES.json": "fedc751280feabaf8f3941f7d09156fd2e47d7f50e461403f1c94df4fff5db6b",
+    "derivative_timings/sf_formaldehyde_vacuum_8t_2_NATIVE_DERIVATIVES.json": "2a75012f99365453462259de80ab3fff00e11f9e51c1dc162c063bc894b94223",
+    "derivative_timings/tda_formaldehyde_water_4t_0_NATIVE_DERIVATIVES.json": "50ad2af54b8f980b6ac32af32ab66bd6a54b98aba96263be9797478db84ff9ea",
+    "derivative_timings/tda_formaldehyde_vacuum_4t_1_NATIVE_DERIVATIVES.json": "a043de7f3694f2d91267914c8cc499d592aaa4e3c75cc282614998e533d38828",
+    "derivative_timings/tda_pyrazine_vacuum_1t_2_NATIVE_DERIVATIVES.json": "12b8b640069bee178f5585f792f1433b9a45e3eb46bcbc3440b1bad3cd473090",
+    "derivative_timings/tda_formaldehyde_vacuum_8t_1_NATIVE_DERIVATIVES.json": "1d7e48e969a118890a734ec7d52f679ff3e38681d270e1e9e4bc491ec0d54ec6"
+  },
+  "strict_domain_qualification_complete": true,
+  "strict_max_energy_difference_hartree": 5.524952939595096e-09,
+  "strict_max_gradient_difference_hartree_per_bohr": 2.2637835654648608e-08,
+  "strict_max_finite_difference_error": 6.704990382355724e-11,
+  "reference_postprocessing_verified": true
+}

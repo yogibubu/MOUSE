@@ -1,0 +1,16 @@
+{
+  "host": {
+    "hostname": "Mac-2.homenet.telecomitalia.it",
+    "model": "Mac15,14",
+    "computer": "Mac Studio di Vincenzo"
+  },
+  "config_sha256": "1fc621569940dcb801138fb526dd9fe3aa7b6e26f68bef4759ca9c4689ed3508",
+  "disabled_outputs": {
+    "bond-orders": true,
+    "dipole": true,
+    "quadrupole": true
+  },
+  "energy_difference": 0.0,
+  "gradient_difference": 0.0,
+  "passed": true
+}
