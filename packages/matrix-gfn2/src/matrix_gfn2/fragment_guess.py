@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import numpy as np
 from scipy import linalg as scipy_linalg
-from scipy.spatial import cKDTree
 
 from .scc import fermi_occupations
 
@@ -35,9 +34,14 @@ def covalent_components(
         return index
 
     if len(numbers):
-        candidates = cKDTree(coordinates).query_pairs(
-            2.5 * float(np.max(radii)), output_type="ndarray"
+        # Riusa il generatore di coppie già presente nel motore elettronico.
+        # Il criterio geometrico è lo stesso della precedente ricerca spaziale.
+        from .kernels import sparse_pair_geometry
+
+        pairs = sparse_pair_geometry(
+            coordinates, cutoff_bohr=2.5 * float(np.max(radii)),
         )
+        candidates = np.column_stack((pairs.left, pairs.right))
         for left, right in candidates:
             if np.linalg.norm(coordinates[left] - coordinates[right]) > 1.25 * (
                 radii[left] + radii[right]

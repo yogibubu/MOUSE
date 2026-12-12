@@ -13,7 +13,6 @@ from typing import Callable
 
 import numpy as np
 from scipy.linalg import cho_factor, cho_solve, eigh
-from scipy.optimize import minimize
 from scipy.sparse import csc_matrix, identity, issparse
 
 
@@ -686,6 +685,9 @@ def relax_metric_occupied_subspace_lbfgs(
         residual = fock @ c - s @ c @ (state.inverse_metric @ projected)
         derivative = 4.0 * residual @ state.inverse_metric
         return float(energy), np.asarray(derivative[mask], dtype=float)
+
+    # Il solutore opzionale serve solo a questo rilassamento locale.
+    from scipy.optimize import minimize
 
     optimized = minimize(
         objective, c0[mask], jac=True, method="L-BFGS-B",

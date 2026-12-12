@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from hashlib import sha256
 from importlib.resources import files
-import tomllib
+import json
 from typing import Mapping
 
 
@@ -14,6 +14,7 @@ from typing import Mapping
 # Replacing it by a newer CODATA value changes the fitted Hamiltonian at the
 # microhartree level and therefore defines a different model.
 EV_PER_HARTREE = 27.21138505
+PREPARSED_PARAMETER_SHA256 = '7fc602c9ecadc17d80b3a161d031b56f88ae7136a7f35dafbc13c5cc5a486669'
 PARAMETER_SHA256 = "a835b0d47a3bdb78e5d2f1cc45737fd69e2301d0053b1cc7b5f799d6447df522"
 ELEMENT_SYMBOLS = tuple(
     "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn "
@@ -73,7 +74,22 @@ def load_gfn2_parameters() -> GFN2ParameterSet:
     digest = sha256(raw).hexdigest()
     if digest != PARAMETER_SHA256:
         raise RuntimeError("GFN2 parameter table checksum mismatch")
-    payload = tomllib.loads(raw.decode("utf-8"))
+    # La copia preanalizzata elimina il parsing TOML all'avvio, conservando
+    # la verifica della tabella pubblicata e di tutti i valori binari.
+    prepared = files("matrix_gfn2").joinpath("data/gfn2-xtb-preparsed.json")
+    if prepared.is_file():
+        content = prepared.read_bytes()
+        if sha256(content).hexdigest() != PREPARSED_PARAMETER_SHA256:
+            raise RuntimeError("GFN2 preparsed parameter checksum mismatch")
+        cached = json.loads(content)
+        if cached["source_sha256"] != digest:
+            raise RuntimeError("GFN2 preparsed table refers to a different source")
+        payload = cached["payload"]
+    else:
+        # Una distribuzione priva della copia veloce conserva il lettore originale.
+        import tomllib
+
+        payload = tomllib.loads(raw.decode("utf-8"))
     entries = payload["element"]
     if tuple(entries) != ELEMENT_SYMBOLS:
         raise RuntimeError("GFN2 parameter table must contain ordered H-Rn coverage")

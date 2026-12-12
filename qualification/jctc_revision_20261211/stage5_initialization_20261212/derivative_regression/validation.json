@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "sf:formaldehyde:water",
+      "errors": {
+        "energy_hartree": 0.0,
+        "gradient_hartree_per_bohr": 0.0,
+        "hvp_hartree_per_bohr2": 0.0
+      }
+    },
+    {
+      "case": "sf:formaldehyde:vacuum",
+      "errors": {
+        "energy_hartree": 0.0,
+        "gradient_hartree_per_bohr": 0.0,
+        "hvp_hartree_per_bohr2": 0.0
+      }
+    },
+    {
+      "case": "tda:formaldehyde:water",
+      "errors": {
+        "energy_hartree": 7.993605777301127e-15,
+        "gradient_hartree_per_bohr": 5.4789506265251475e-14,
+        "hvp_hartree_per_bohr2": 2.9753977059954195e-14
+      }
+    },
+    {
+      "case": "tda:formaldehyde:vacuum",
+      "errors": {
+        "energy_hartree": 1.1244338793403585e-12,
+        "gradient_hartree_per_bohr": 8.91339085873355e-13,
+        "hvp_hartree_per_bohr2": 1.610267474916327e-12
+      }
+    },
+    {
+      "case": "tda:pyrazine:vacuum",
+      "errors": {
+        "energy_hartree": 3.552713678800501e-14,
+        "gradient_hartree_per_bohr": 1.4777762347151224e-13,
+        "hvp_hartree_per_bohr2": 3.9671044227418406e-13
+      }
+    }
+  ],
+  "purpose": "Scientific regression only; these times are not substituted for the separate 60-record derivative timing campaign."
+}

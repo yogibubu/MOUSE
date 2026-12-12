@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from hashlib import sha256
 from importlib.resources import files
 import json
 from math import exp, floor, sqrt
@@ -11,6 +12,8 @@ import numpy as np
 
 from .dispersion import D4AtomModel, D4ReferenceState
 
+
+_PREPARED_D4_SHA256 = 'c8ee560b07124dfdc4df1df23b39e9d9c7cb95f7c3c3e5d27edae9d3f053f34a'
 
 def _key(indices: list[str]) -> tuple[int, ...]:
     return tuple(int(item) for item in indices if item != ":")
@@ -21,6 +24,26 @@ def load_d4_reference_models() -> tuple[D4AtomModel, ...]:
     """Return complete D4 models for Z=1..118; GFN2 uses Z<=86."""
 
     root = files("matrix_gfn2").joinpath("data")
+    prepared = root.joinpath("d4-prepared.json")
+    if prepared.is_file():
+        # I valori preelaborati sono identici al lettore originale; entrambe
+        # le rappresentazioni sono verificate prima di usare la copia veloce.
+        content = prepared.read_bytes()
+        if sha256(content).hexdigest() != _PREPARED_D4_SHA256:
+            raise RuntimeError("D4 prepared table checksum mismatch")
+        payload = json.loads(content)
+        for name, digest in payload["source_sha256"].items():
+            if sha256(root.joinpath(name).read_bytes()).hexdigest() != digest:
+                raise RuntimeError("D4 prepared table source checksum mismatch")
+        return tuple(D4AtomModel(
+            effective_nuclear_charge=model["effective_nuclear_charge"],
+            hardness=model["hardness"], r2r4=model["r2r4"],
+            references=tuple(D4ReferenceState(
+                coordination=state["coordination"], charge=state["charge"],
+                polarizabilities=tuple(state["polarizabilities"]),
+                gaussian_count=state["gaussian_count"],
+            ) for state in model["references"]),
+        ) for model in payload["models"])
     raw = json.loads(root.joinpath("d4-reference.json").read_text(encoding="utf-8"))
     element = json.loads(root.joinpath("d4-elements.json").read_text(encoding="utf-8"))
     refcn = json.loads(root.joinpath("d4-refcn.json").read_text(encoding="utf-8"))

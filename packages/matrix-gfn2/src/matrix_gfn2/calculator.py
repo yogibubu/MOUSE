@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from collections import OrderedDict
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from copy import copy
 from functools import lru_cache
 from importlib.resources import files
@@ -19,6 +18,8 @@ import numpy as np
 from matrix_numerics import best_diagonalizer_backend
 
 from ._array_cache import triangular_indices
+from ._dense_pulay import DensePulayWorkspace
+from ._scf_progress import SCFResidualProgress
 from .parameter_profiles import GFN2OnsiteProfile
 from .gaussian_scc import GaussianSCCProfile, wrap_scc_interaction
 from .alpb import (
@@ -81,10 +82,6 @@ from .density_solver import (
 from .density_solver import sparse_closed_shell_density
 from .localized_solver import SparseSymmetricMatrix, sparse_newton_schulz_inverse_sqrt
 from .sparse_diis import SparseDIIS
-from .sparse_lmo import (
-    build_sparse_lewis_orbital_seed, sparse_local_orbital_sweep,
-    sparse_projector_from_local_orbitals, oracle_carbonyl_pi_bonds,
-)
 from .sparse_observables import LazyAtomicPairMatrix, sparse_mayer_bond_orders
 from .hamiltonian import (
     AtomParameters,
@@ -2271,6 +2268,7 @@ class GFN2Calculator:
             )
 
         converged = False
+        dense_pulay = DensePulayWorkspace()
         fock_history: list[np.ndarray] = []
         error_history: list[np.ndarray] = []
         density_output_history: list[np.ndarray] = []
@@ -2721,7 +2719,7 @@ class GFN2Calculator:
                     error,
                     maximum_size=8,
                 )
-                effective_fock = _diis_fock(fock_history, error_history)
+                effective_fock = dense_pulay.extrapolate(fock_history, error_history)
             else:
                 sparse_diis.append(
                     SparseSymmetricMatrix.from_dense(
@@ -2762,29 +2760,23 @@ class GFN2Calculator:
             if len(density_output_history) > 6:
                 del density_output_history[0]
                 del density_error_history[0]
-            oscillating = bool(
-                density_residuals and residual > 1.05 * density_residuals[-1]
+            moment_criterion = self.scf_convergence_mode == "tblite"
+            progress_history = convergence_residuals if moment_criterion else density_residuals
+            progress = SCFResidualProgress(
+                convergence_residual if moment_criterion else residual,
+                progress_history[-1] if progress_history else None,
+                moment_criterion,
             )
+            oscillating = progress.oscillating
             target = (
                 _anderson_density(density_output_history, density_error_history)
                 if oscillating and len(density_output_history) >= 3
                 else updated
             )
-            if certified_fixed_point:
-                adaptive_damping = 1.0
-            elif can_restart and not oscillating:
-                # The previous converged trajectory density is already on
-                # the physical SCC branch.  A full downhill Roothaan/DIIS
-                # step is therefore preferable to replaying the cold-start
-                # damping ramp; the energy backtracking immediately below
-                # remains the independent safety certificate.
-                adaptive_damping = 1.0
-            elif iteration < 3:
-                adaptive_damping = 0.50
-            elif density_residuals and residual < density_residuals[-1]:
-                adaptive_damping = min(0.90, 1.35 * adaptive_damping)
-            elif density_residuals:
-                adaptive_damping = max(0.10, 0.60 * adaptive_damping)
+            adaptive_damping = progress.damping(
+                adaptive_damping, iteration,
+                certified=certified_fixed_point, restart=can_restart,
+            )
             damping = adaptive_damping
             accepted_density = (
                 updated
@@ -3667,6 +3659,12 @@ class GFN2Calculator:
         retain_projectors: bool = False,
     ) -> GFN2Result:
         """Closed-shell, gapped, end-to-end localized SCF route."""
+        # Questi solutori opzionali non servono al percorso denso.
+        from .sparse_lmo import (
+            build_sparse_lewis_orbital_seed, sparse_local_orbital_sweep,
+            sparse_projector_from_local_orbitals, oracle_carbonyl_pi_bonds,
+        )
+
 
         from ._sparse_domain_refinement import sparse_projector_tolerance
 
@@ -5865,6 +5863,9 @@ class GFN2Calculator:
                 "cpscf_maximum_iterations": cpscf_maximum_iterations,
                 "degeneracy_tolerance_hartree": degeneracy_tolerance_hartree,
             }
+            # Il pool non serve al normale calcolo energia-gradiente.
+            from concurrent.futures import ProcessPoolExecutor
+
             with ProcessPoolExecutor(
                 max_workers=workers,
                 initializer=_initialize_hessian_process,
@@ -8718,6 +8719,9 @@ class GFN2Calculator:
                 return finalize(result)
             result = worker.evaluate(coordinates, **evaluation_options)
             return finalize(result)
+
+        # Il pool non serve al normale calcolo energia-gradiente.
+        from concurrent.futures import ThreadPoolExecutor
 
         with ThreadPoolExecutor(max_workers=count) as executor:
             futures = tuple(

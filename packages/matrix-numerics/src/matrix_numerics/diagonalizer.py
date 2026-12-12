@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import lru_cache
 import os
+import sys
 from typing import Any
 
 import numpy as np
@@ -10,7 +11,9 @@ import numpy as np
 
 DEFAULT_GPU_MIN_SIZE = 128
 DEFAULT_NUMPY_MAX_SIZE = 96
-DEFAULT_CPU_EVD_MAX_SIZE = 1024
+# Lo spettro completo usa divide-and-conquer anche nelle matrici molecolari
+# intermedie; i sottoinsiemi conservano il percorso MRRR.
+DEFAULT_CPU_EVD_MAX_SIZE = 4096
 GPU_BACKENDS = ("cupy", "torch-cuda", "torch-mps")
 CPU_BACKENDS = ("scipy", "numpy")
 
@@ -347,6 +350,13 @@ def _cupy_backend() -> DiagonalizerBackend:
 
 
 def _torch_cuda_backend() -> DiagonalizerBackend:
+    # Su macOS non esiste un backend CUDA utilizzabile da questo solutore;
+    # importare PyTorch per confermarlo penalizza inutilmente il primo calcolo.
+    if sys.platform == "darwin":
+        return DiagonalizerBackend(
+            "torch-cuda", False, accelerated=True, device="cuda",
+            reason="CUDA diagonalization is unavailable on macOS",
+        )
     try:
         import torch
 
@@ -370,33 +380,12 @@ def _torch_cuda_backend() -> DiagonalizerBackend:
 
 
 def _torch_mps_backend() -> DiagonalizerBackend:
-    try:
-        import torch
-
-        mps = getattr(torch.backends, "mps", None)
-        if mps is not None and bool(mps.is_available()):
-            return DiagonalizerBackend(
-                "torch-mps",
-                False,
-                accelerated=True,
-                device="mps",
-                reason="MPS lacks float64 required by the scientific diagonalizer",
-            )
-        return DiagonalizerBackend(
-            "torch-mps",
-            False,
-            accelerated=True,
-            device="mps",
-            reason="no MPS device",
-        )
-    except Exception as exc:
-        return DiagonalizerBackend(
-            "torch-mps",
-            False,
-            accelerated=True,
-            device="mps",
-            reason=str(exc),
-        )
+    # Questa API richiede float64: il risultato non dipende dalla presenza
+    # di un dispositivo MPS e non richiede il caricamento del runtime Torch.
+    return DiagonalizerBackend(
+        "torch-mps", False, accelerated=True, device="mps",
+        reason="MPS lacks float64 required by the scientific diagonalizer",
+    )
 
 
 def _scipy_backend() -> DiagonalizerBackend:
