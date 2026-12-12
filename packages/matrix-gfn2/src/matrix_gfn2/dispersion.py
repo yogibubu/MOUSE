@@ -2067,6 +2067,7 @@ def atm_three_body_energy_gradient_dense(
     a1: float = 0.52,
     a2: float = 5.0,
     alpha: float = 16.0,
+    cutoff_bohr: float | None = None,
 ) -> SparseATMResult:
     """Evaluate the complete dense ATM graph with the fused native kernel."""
 
@@ -2075,6 +2076,8 @@ def atm_three_body_energy_gradient_dense(
     if _gfn2_native is None or not hasattr(
         _gfn2_native, "sparse_atm_energy_gradient"
     ):
+        if cutoff_bohr is not None:
+            raise RuntimeError("Il raggio ATM richiede il kernel nativo qualificato")
         return SparseATMResult(
             atm_three_body_energy(coordinates, d4.c6, d4.c8),
             np.empty((0, 3), dtype=np.intp),
@@ -2096,7 +2099,7 @@ def atm_three_body_energy_gradient_dense(
         0.0,
     )
     result = atm_three_body_energy_gradient_sparse(
-        coordinates, packed, s9=s9, a1=a1, a2=a2, alpha=alpha
+        coordinates, packed, s9=s9, a1=a1, a2=a2, alpha=alpha, cutoff_bohr=cutoff_bohr
     )
     jacobian = np.asarray(coordination_jacobian, dtype=float)
     if jacobian.shape != (natoms, natoms, 3):

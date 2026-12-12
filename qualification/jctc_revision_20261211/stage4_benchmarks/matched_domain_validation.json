@@ -1,0 +1,17 @@
+{
+  "host": "MAC-STUDIO (Mac15,14)",
+  "runtime_base_commit": "e57b1ac304494f92fccbb6b9f9d83ec48917e82a",
+  "strict_accuracy": 0.0001,
+  "strict_pair_cases": 12,
+  "finite_difference_cases": 2,
+  "maximum_energy_error_hartree": 5.524952939595096e-09,
+  "maximum_gradient_error_hartree_per_bohr": 2.2637835654648608e-08,
+  "maximum_fine_directional_gradient_error": 6.704990382355724e-11,
+  "proof": "Identical patch applied to local source and executed xTB-6.8-integrated baseline. Domain-call expressions and the modified dense ATM function and library constructor are AST-identical. Whole calculator baselines differ and whole-file identity is not asserted.",
+  "local_source_sha256": {
+    "calculator.py": "34223872958dea1376c120e29d76b56f1d671fe28cb18ce08d362a705135250a",
+    "dispersion.py": "06c88f784c7f0e42da0ea245b3a7a12f9f0f0441e7e2c39e35706f66f0bc7bde",
+    "interface.py": "51fee0a58a22d4e19e6bb35a1803f334b164e1083cdc239cff89901e2337f31b",
+    "_interaction_domains.py": "8dad36f3b70a77085d523df1f8189b647761dda6888ed70f6f844e5c77282114"
+  }
+}

@@ -41,6 +41,7 @@ from .basis import (
     prepare_native_integral_context,
     sparse_atomic_multipole_integrals,
 )
+from ._interaction_domains import MolecularPairDomain
 from .dispersion import (
     D4Parameters,
     D4PreparedGeometry,
@@ -2146,7 +2147,8 @@ class GFN2Calculator:
                 anisotropic_parameters = nn_state.anisotropic_parameters(coordination)
             anisotropic_geometry = (
                 prepare_anisotropic_geometry_sparse(
-                    coordinates, anisotropic_parameters, cutoff_bohr=64.0
+                    coordinates, anisotropic_parameters,
+                    cutoff_bohr=MolecularPairDomain.from_coordinates(coordinates).cutoff_bohr
                 )
                 if sparse_dispersion
                 else prepare_anisotropic_geometry(
@@ -3154,7 +3156,15 @@ class GFN2Calculator:
                         d4_models, d4_parameters, prepared=d4_prepared,
                     )
                 )
-                if native_context is not None and len(coordinates) <= 128:
+                # La superficie di libreria compatibile con tblite usa il
+                # suo raggio ATM di 25 bohr; il calcolatore molecolare conserva
+                # il proprio profilo storico. Il termine neutro non entra nello SCC.
+                reference_atm_cutoff = getattr(self, "_reference_atm_cutoff_bohr", None)
+                needs_reference_cutoff = (
+                    reference_atm_cutoff is not None
+                    and float(np.linalg.norm(np.ptp(coordinates, axis=0))) > reference_atm_cutoff
+                )
+                if native_context is not None and len(coordinates) <= 128 and not needs_reference_cutoff:
                     atm_energy, atm_gradient_override = (
                         native_context.atm_energy_gradient(
                             coordinates,
@@ -3183,6 +3193,7 @@ class GFN2Calculator:
                         s9=d4_parameters.s9,
                         a1=d4_parameters.a1,
                         a2=d4_parameters.a2,
+                        cutoff_bohr=reference_atm_cutoff,
                     )
                     energy += atm.energy_hartree
                     atm_value = float(atm.energy_hartree)
@@ -3778,7 +3789,8 @@ class GFN2Calculator:
             np.asarray([item.quadrupole_xc for item in elements]),
         )
         anisotropic_geometry = prepare_anisotropic_geometry_sparse(
-            coordinates, anisotropic_parameters, cutoff_bohr=64.0
+            coordinates, anisotropic_parameters,
+                    cutoff_bohr=MolecularPairDomain.from_coordinates(coordinates).cutoff_bohr
         )
         en = self._electronegativities
         d4_cn, _ = d4_coordination_sparse(
@@ -4195,7 +4207,8 @@ class GFN2Calculator:
             anisotropic_parameters = nn_state.anisotropic_parameters(coordination)
         anisotropic_geometry = (
             prepare_anisotropic_geometry_sparse(
-                coordinates, anisotropic_parameters, cutoff_bohr=64.0
+                coordinates, anisotropic_parameters,
+                    cutoff_bohr=MolecularPairDomain.from_coordinates(coordinates).cutoff_bohr
             )
             if len(coordinates) >= 64 and nn_state is None
             else prepare_anisotropic_geometry(coordinates, anisotropic_parameters)

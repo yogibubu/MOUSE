@@ -23,13 +23,15 @@ with threadpool_limits(a.threads):
  if a.backend!='MOUSE':calc.set('temperature',300.*3.166808578545117e-6)
  if a.backend=='MOUSE':calc.set('bond-orders',False)
  constructed=time.perf_counter();result=calc.singlepoint();first_done=time.perf_counter()
+ if a.backend=='MOUSE' and not result._result.converged:raise RuntimeError('SCC MOUSE non convergente')
  first={'energy':float(result.get('energy')),'gradient':np.asarray(result.get('gradient')).tolist()}
  samples=[];values=[]
  for i in range(a.repeats):
   point=x.copy();point[:,2]+=1e-5*(i+1)*np.sin(np.arange(len(x)))
   t=time.perf_counter();calc.update(positions=point*1.8897261254578281);result=calc.singlepoint(result)
+  if a.backend=='MOUSE' and not result._result.converged:raise RuntimeError('SCC MOUSE non convergente nel riuso')
   samples.append(time.perf_counter()-t)
   values.append({'energy':float(result.get('energy')),'gradient':np.asarray(result.get('gradient')).tolist()})
- record={'host':verify_host(),'backend':a.backend,'geometry':a.geometry,'input_sha256':digest(a.geometry),'atoms':len(z),'threads':a.threads,'threadpools':pools,'accuracy':1.,'temperature_kelvin':300.,'temperature_argument':{'value':300. if a.backend=='MOUSE' else 300.*3.166808578545117e-6,'unit':'kelvin (constructor default)' if a.backend=='MOUSE' else 'hartree'},'import_setup_seconds':imported-PROCESS_START,'construction_seconds':constructed-imported,'first_scc_seconds':first_done-constructed,'cold_inprocess_total_seconds':first_done-PROCESS_START,'warm_update_seconds':samples,'first':first,'warm_values':values,'rss_native':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+ record={'host':verify_host(),'backend':a.backend,'geometry':a.geometry,'input_sha256':digest(a.geometry),'atoms':len(z),'threads':a.threads,'threadpools':pools,'accuracy':1.,'all_scf_converged':True,'real_space_profile':'complete finite-molecule AES; ATM 25 bohr; D4 pairs 50 bohr','temperature_kelvin':300.,'temperature_argument':{'value':300. if a.backend=='MOUSE' else 300.*3.166808578545117e-6,'unit':'kelvin (constructor default)' if a.backend=='MOUSE' else 'hartree'},'import_setup_seconds':imported-PROCESS_START,'construction_seconds':constructed-imported,'first_scc_seconds':first_done-constructed,'cold_inprocess_total_seconds':first_done-PROCESS_START,'warm_update_seconds':samples,'first':first,'warm_values':values,'rss_native':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
  from pathlib import Path
  Path(a.output).write_text(json.dumps(record,indent=2)+'\n');print(json.dumps({k:v for k,v in record.items() if k not in ('first','warm_values','threadpools')}),flush=True)

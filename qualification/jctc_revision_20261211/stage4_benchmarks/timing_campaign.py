@@ -20,7 +20,9 @@ def wait_idle():
   (out/'resource_state.json').write_text(json.dumps({'host':verify_host(),'time':time.time(),'foreign_jobs':busy},indent=2))
   if not excessive(busy):return
   print('WAIT_RESOURCE',len(busy),flush=True);time.sleep(30)
-manifest={'host':verify_host(),'runtime':str(RUNTIME),'protocol':'3 fresh-process replicates per backend/thread/case; first call retained; 5 restart calls with identical displacements; alternating backend order; competing electronic jobs excluded; all competing numerical work excluded; background CPU recorded','source_sha256':{p.name:digest(p) for p in STAGE.glob('*.py')},'executed_runtime':runtime_fingerprints()}
+manifest={'host':verify_host(),'runtime':str(RUNTIME),'protocol':'3 fresh-process replicates per backend/thread/case; first call retained; 5 restart calls with identical displacements; completed unmodified reference records retained with their archived execution manifest; competing electronic jobs excluded; all competing numerical work excluded; background CPU recorded','source_sha256':{p.name:digest(p) for p in STAGE.glob('*.py')},'executed_runtime':runtime_fingerprints()}
+manifest['retained_records_by_backend']={name:len(list(out.glob('*_'+name+'.json')))for name in ['MOUSE','TBLITE']}
+manifest['original_reference_execution_manifest']='before_domain_match/original_mixed_timing_manifest.json'
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
 cases=sorted((STAGE/'inputs').glob('*.xyz'),key=lambda p:int(p.read_text().splitlines()[0]))
 for case in cases:
