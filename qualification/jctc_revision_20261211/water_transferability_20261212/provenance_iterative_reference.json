@@ -1,0 +1,17 @@
+{
+  "host": {
+    "computer": "Mac Studio di Vincenzo",
+    "model": "Mac15,14"
+  },
+  "runtime_commit": "e57b1ac304494f92fccbb6b9f9d83ec48917e82a",
+  "pyscf_version": "2.14.0",
+  "method": "TDA-CAM-B3LYP/6-31+G(d)",
+  "frozen_width_scale": 3.0,
+  "frozen_donor_acceptor_ratio": 2.0,
+  "code_sha256": "708151ad7c9a553f7240593e7a5a3b8671658d9326577cc54757eb4c943897f5",
+  "input_sha256": {
+    "S66-4.json": "8a15232b8e7cc8b405c896110ed635b1eabb31b5e55a2c92880d7bea1b92333c",
+    "S66-16.json": "a51d05af8b3e6e199052a9c90f7b873f37796a766abf81c5db2a67277049ce6e",
+    "S66-18.json": "973231c4d9024fce0b3dd0f36eff0ba39e7abb8db8e409605b74a56549acaccd"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "tda_residual_hartree": 2.2355903207208622e-14,
+  "tda_asymmetry_hartree": 2.3359114122156743e-13,
+  "scf_converged": true,
+  "solver": "explicit singlet TDA matrix; lowest twelve eigenpairs"
+}

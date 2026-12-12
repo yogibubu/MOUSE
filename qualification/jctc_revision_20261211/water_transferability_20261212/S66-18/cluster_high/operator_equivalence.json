@@ -1,0 +1,6 @@
+{
+  "roots": 3,
+  "maximum_matrix_free_residual_hartree": 2.9041684316008585e-12,
+  "source_sha256": "0112e3527fe01967727e16a09e693b78762c330c7093dc126e06565f0d688fe0",
+  "checkpoint_sha256": "b4c5f2d278747e9f14a473f549de907b34f4f3b66ff1d051e1eb308ee90ad048"
+}

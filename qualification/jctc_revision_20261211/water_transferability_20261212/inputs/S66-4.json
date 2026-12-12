@@ -1,0 +1,113 @@
+{
+  "case": "S66-4",
+  "label": "Water-N-methylacetamide",
+  "fragments": [
+    {
+      "atoms": [
+        "C",
+        "H",
+        "H",
+        "H",
+        "C",
+        "O",
+        "N",
+        "H",
+        "C",
+        "H",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          2.19770521,
+          -2.24540349,
+          -0.23031325
+        ],
+        [
+          2.84766805,
+          -3.10651537,
+          -0.36322864
+        ],
+        [
+          1.51672924,
+          -2.16793143,
+          -1.07417853
+        ],
+        [
+          1.58468831,
+          -2.38419948,
+          0.65669511
+        ],
+        [
+          2.95243729,
+          -0.94739061,
+          -0.09771974
+        ],
+        [
+          2.37572184,
+          0.12790424,
+          0.058869
+        ],
+        [
+          4.30307041,
+          -1.0448933,
+          -0.16233771
+        ],
+        [
+          4.70402204,
+          -1.95542728,
+          -0.29185281
+        ],
+        [
+          5.17131253,
+          0.10707716,
+          -0.05289463
+        ],
+        [
+          4.5348184,
+          0.97537761,
+          0.08188998
+        ],
+        [
+          5.83690203,
+          0.01562196,
+          0.80319825
+        ],
+        [
+          5.76577825,
+          0.23649765,
+          -0.95515382
+        ]
+      ]
+    },
+    {
+      "atoms": [
+        "O",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          -0.39201845,
+          -0.38471874,
+          0.07607132
+        ],
+        [
+          -0.91146085,
+          0.41381204,
+          0.17764877
+        ],
+        [
+          0.52490382,
+          -0.06848469,
+          0.09051136
+        ]
+      ]
+    }
+  ],
+  "reference_kcal_mol": -8.103,
+  "reference_source": "Psi4 S66.py, original Rezac et al. JCTC 7, 2427 (2011) CCSD(T)/CBS reference values as stored in this source snapshot",
+  "source_url": "https://github.com/psi4/psi4/blob/master/psi4/share/psi4/databases/S66.py",
+  "source_sha256": "02fdf4462db6d6aa87c4846e055a9752c6cbb2be27a89518f95be2cb6d34e2c6",
+  "training_status": "not part of uracil/DMABN/nitroaniline water-width calibration; alpha=3 frozen before this benchmark"
+}

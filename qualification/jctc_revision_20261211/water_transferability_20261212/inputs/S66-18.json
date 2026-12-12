@@ -1,0 +1,107 @@
+{
+  "case": "S66-18",
+  "label": "Water-Pyridine",
+  "fragments": [
+    {
+      "atoms": [
+        "N",
+        "C",
+        "H",
+        "C",
+        "H",
+        "C",
+        "H",
+        "C",
+        "H",
+        "C",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          2.36402099,
+          0.09662268,
+          0.0001468
+        ],
+        [
+          3.05992763,
+          0.06265189,
+          1.14489465
+        ],
+        [
+          2.47525508,
+          0.08626283,
+          2.05576267
+        ],
+        [
+          4.44895122,
+          -0.00253054,
+          1.19489071
+        ],
+        [
+          4.9548576,
+          -0.0273847,
+          2.14921983
+        ],
+        [
+          5.16011436,
+          -0.03565634,
+          -2.044e-05
+        ],
+        [
+          6.23995431,
+          -0.08742989,
+          -0.00010086
+        ],
+        [
+          4.44880607,
+          -0.0025972,
+          -1.19482173
+        ],
+        [
+          4.95460301,
+          -0.02747022,
+          -2.14922033
+        ],
+        [
+          3.05977605,
+          0.06259779,
+          -1.14467547
+        ],
+        [
+          2.47500717,
+          0.08619845,
+          -2.05546803
+        ]
+      ]
+    },
+    {
+      "atoms": [
+        "O",
+        "H",
+        "H"
+      ],
+      "coordinates_angstrom": [
+        [
+          -0.55283102,
+          -0.10169749,
+          -0.00049879
+        ],
+        [
+          -0.87175963,
+          0.8017922,
+          0.0001444
+        ],
+        [
+          0.4126595,
+          -0.00183225,
+          -0.00025181
+        ]
+      ]
+    }
+  ],
+  "reference_kcal_mol": -6.857,
+  "reference_source": "Psi4 S66.py, original Rezac et al. JCTC 7, 2427 (2011) CCSD(T)/CBS reference values as stored in this source snapshot",
+  "source_url": "https://github.com/psi4/psi4/blob/master/psi4/share/psi4/databases/S66.py",
+  "source_sha256": "02fdf4462db6d6aa87c4846e055a9752c6cbb2be27a89518f95be2cb6d34e2c6",
+  "training_status": "not part of uracil/DMABN/nitroaniline water-width calibration; alpha=3 frozen before this benchmark"
+}
