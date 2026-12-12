@@ -1,0 +1,21 @@
+{
+  "host": {
+    "hostname": "Mac-2.homenet.telecomitalia.it",
+    "model": "Mac15,14",
+    "computer": "Mac Studio di Vincenzo"
+  },
+  "python": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 17:06:14) [Clang 19.1.7 ]",
+  "runtime_base_commit": "e57b1ac304494f92fccbb6b9f9d83ec48917e82a",
+  "runtime_base": "/Users/vincenzobarone/MOUSE-xtb680-20261208",
+  "calculator": "/Users/vincenzobarone/mouse-review-response-20261211/stage4_benchmarks/runtime_overlay/matrix_gfn2/calculator.py",
+  "calculator_sha256": "35a3730fce05aef12e682bff1e63662ed8dca257305d6786341281a9dd850c30",
+  "native_extension_sha256": "25d0205dd7e7d5ef7a33119757376d3ce6b4bbcf705e25dc4fb3ba4c530fc8c0",
+  "refinement_sha256": "97b9cd26f7729002d02d2fc5b8f054062c45d8bbe5d4c3a0f4d621d88149402d",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.18.0",
+    "tblite": "0.7.0",
+    "threadpoolctl": "3.6.0"
+  },
+  "timing_status": "Explicitly deferred by author; no new timing results claimed"
+}

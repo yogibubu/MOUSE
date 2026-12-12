@@ -789,112 +789,12 @@ def _sf_tda_gradient_with_coefficient_response(
     *,
     selection_policy: SFTDASelectionPolicy | None = None,
 ) -> FrozenOrbitalSFTDAGradient:
-    policy = selection_policy or SFTDASelectionPolicy()
-    parent = SpinFlipExcitationSpace.from_grimme_window(state, policy)
-    response = AtomicTransitionChargeResponse.grimme_xtb_spin_flip(state, parent)
-    selected = select_grimme_spin_flip_configurations(parent, response, policy)
-    if result.amplitudes.shape[1] != selected.size:
-        raise ValueError("SF-TDA result and frozen selected space are inconsistent")
+    from ._sf_tda_first_derivative import SpinFlipTDAFirstDerivative
 
-    root, derivative_root = _square_root_frechet_derivatives(
-        state.overlap, overlap_derivative
-    )
-    lowdin = root @ state.coefficients
-    derivative_lowdin = np.einsum(
-        "...pq,qr->...pr", derivative_root, state.coefficients, optimize=True
-    )
-    derivative_lowdin += np.einsum(
-        "pq,...qr->...pr", root, coefficient_derivative, optimize=True
-    )
-    occupied_pairs, occupied_pair_derivative = _pair_populations(
-        lowdin,
-        state.ao_atom,
-        parent.occupied_alpha,
-        derivative_lowdin,
-    )
-    virtual_pairs, virtual_pair_derivative = _pair_populations(
-        lowdin,
-        state.ao_atom,
-        parent.virtual_beta,
-        derivative_lowdin,
-    )
-    gamma, gamma_derivative = _gamma_and_derivative(state, state.coordinates_bohr)
-    response_matrix = _response_matrix(occupied_pairs, virtual_pairs, gamma)
-    response_derivative = _response_matrix_derivative(
-        occupied_pairs,
-        occupied_pair_derivative,
-        virtual_pairs,
-        virtual_pair_derivative,
-        gamma,
-        gamma_derivative,
-    )
-
-    coefficients = state.coefficients
-    energy_derivative = np.einsum(
-        "pi,...pq,qi->...i", coefficients, fock_derivative, coefficients, optimize=True
-    )
-    energy_derivative -= np.einsum(
-        "pi,...pq,qi,i->...i",
-        coefficients,
-        overlap_derivative,
-        coefficients,
-        state.orbital_energies_hartree,
-        optimize=True,
-    )
-    gap_derivative = (
-        energy_derivative[:, :, parent.virtual_beta][:, :, None, :]
-        - energy_derivative[:, :, parent.occupied_alpha][:, :, :, None]
-    ).reshape((*energy_derivative.shape[:2], parent.size))
-    full_diagonal = parent.diagonal_hartree + np.diag(response_matrix)
-    full_diagonal_derivative = gap_derivative + np.diagonal(
-        response_derivative, axis1=-2, axis2=-1
-    )
-
-    primary = selected.parent_indices[: selected.primary_count]
-    included = selected.parent_indices[selected.primary_count :]
-    candidates = np.flatnonzero(
-        (full_diagonal > policy.spectral_range_hartree)
-        & (full_diagonal < policy.maximum_configuration_energy_hartree)
-    )
-    if policy.frozen_selection is not None:
-        candidates = np.asarray(policy.frozen_selection.candidates, dtype=int)
-    rejected = candidates[~np.isin(candidates, included)]
-    primary_derivative = full_diagonal_derivative[:, :, primary].copy()
-    if len(rejected):
-        coupling = response_matrix[np.ix_(rejected, primary)]
-        coupling_derivative = response_derivative[:, :, rejected][:, :, :, primary]
-        denominator = full_diagonal[rejected, None] - full_diagonal[primary][None, :] + 1.0e-10
-        denominator_derivative = (
-            full_diagonal_derivative[:, :, rejected, None]
-            - full_diagonal_derivative[:, :, None, primary]
-        )
-        contribution_derivative = (
-            2.0 * coupling[None, None, :, :] * coupling_derivative / denominator
-            - coupling[None, None, :, :] ** 2
-            * denominator_derivative
-            / denominator**2
-        )
-        primary_derivative -= np.sum(contribution_derivative, axis=2)
-
-    indices = selected.parent_indices
-    matrix_derivative = response_derivative[:, :, indices][:, :, :, indices].copy()
-    selected_diagonal_derivative = np.concatenate(
-        (primary_derivative, full_diagonal_derivative[:, :, included]), axis=2
-    )
-    diagonal_indices = np.arange(selected.size)
-    matrix_derivative[:, :, diagonal_indices, diagonal_indices] = selected_diagonal_derivative
-    root_gradients = np.einsum(
-        "ri,...ij,rj->r...",
-        result.amplitudes,
-        matrix_derivative,
-        result.amplitudes,
-        optimize=True,
-    )
-    energies = result.excitation_energies_hartree
-    gaps = np.abs(energies[:, None] - energies[None, :])
-    np.fill_diagonal(gaps, np.inf)
-    minimum_gap = np.min(gaps, axis=1) if len(energies) > 1 else np.asarray((np.inf,))
-    return FrozenOrbitalSFTDAGradient(root_gradients, matrix_derivative, minimum_gap)
+    return SpinFlipTDAFirstDerivative(
+        state, result, overlap_derivative, fock_derivative,
+        coefficient_derivative, selection_policy=selection_policy,
+    ).build()
 
 
 def _frozen_orbital_sf_tda_reverse(

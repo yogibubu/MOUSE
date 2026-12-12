@@ -1,0 +1,45 @@
+{
+  "runtime_validation_base": "e57b1ac304494f92fccbb6b9f9d83ec48917e82a",
+  "host": "MAC-STUDIO (Mac15,14)",
+  "first_response_files_exactly_match_executed_sources": {
+    "_tda_response_parameters.py": "119789de64eefbcb537ed2eb3b55c5eafa96436498041866deded3f5ef671b11",
+    "stda.py": "876cd26b91001823a224e0be2dfab6344d3373bf26c079357c1d1955ec00bb24",
+    "_stda_first_derivative.py": "5f425da34360f7a60ee360688cd98a07c922ba25d7911289bb4e2e4fc3df1223",
+    "_stda_mixed_matrix.py": "a7db36b2f939ee153061c6cd9d64c72fcaf93b2ea17123d18f9d904f0c255627",
+    "stda_hessian.py": "5e8e2a43c1a7e393947462c9299e4636aaf27c8c9c7e3e03bab1ad6830bb5f44",
+    "_sf_tda_first_derivative.py": "1e8aeb5a6bfca5da198bbea18f9bad76cd8aa5645eec645497a6b891ddc13740",
+    "_tda_first_response.py": "29d17e9d9cdcca07ab9bf4eae9e0ff0adc0c072cfffb745e5b48521fa9e1864b",
+    "sf_tda_gradient.py": "1dc33626f58302034d307f1103d0136774e8d55df9323ed3ec966614f473cf93",
+    "_sf_tda_mixed_matrix.py": "6689e02bf1d412e492e11e1bfa84b334117f48a5f29849820540c8763eaa7319"
+  },
+  "calculator_modified_methods_ast_match_executed_snapshot": [
+    "_model",
+    "_model_sparse",
+    "_single_point_sparse",
+    "evaluate"
+  ],
+  "calculator_note": "Local and remote whole-file baselines differ; the four modified methods are AST-identical to the qualified executed snapshot. Whole-file identity is not asserted.",
+  "exact_singlet_and_seam_solver_match_archived_execution": true,
+  "tests": {
+    "first_response_molecular_cases": 13,
+    "hessian_integration_cases": 4,
+    "fresh_process_derivative_timing_records": 60,
+    "singlet_api_parity": "exact",
+    "conical_solver_toy_tests": 6
+  },
+  "source_sha256": {
+    "packages/matrix-gfn2/src/matrix_gfn2/calculator.py": "de9d238e0144635526b5173bc9aa71a5467c8d0e4a841013522d8c0e591b9e5b",
+    "packages/matrix-gfn2/src/matrix_gfn2/sf_tda_gradient.py": "1dc33626f58302034d307f1103d0136774e8d55df9323ed3ec966614f473cf93",
+    "packages/matrix-gfn2/src/matrix_gfn2/stda.py": "876cd26b91001823a224e0be2dfab6344d3373bf26c079357c1d1955ec00bb24",
+    "packages/matrix-gfn2/src/matrix_gfn2/stda_hessian.py": "5e8e2a43c1a7e393947462c9299e4636aaf27c8c9c7e3e03bab1ad6830bb5f44",
+    "packages/matrix-gfn2/src/matrix_gfn2/_sf_tda_first_derivative.py": "1e8aeb5a6bfca5da198bbea18f9bad76cd8aa5645eec645497a6b891ddc13740",
+    "packages/matrix-gfn2/src/matrix_gfn2/_sf_tda_mixed_matrix.py": "6689e02bf1d412e492e11e1bfa84b334117f48a5f29849820540c8763eaa7319",
+    "packages/matrix-gfn2/src/matrix_gfn2/_sparse_domain_refinement.py": "97b9cd26f7729002d02d2fc5b8f054062c45d8bbe5d4c3a0f4d621d88149402d",
+    "packages/matrix-gfn2/src/matrix_gfn2/_stda_first_derivative.py": "5f425da34360f7a60ee360688cd98a07c922ba25d7911289bb4e2e4fc3df1223",
+    "packages/matrix-gfn2/src/matrix_gfn2/_stda_mixed_matrix.py": "a7db36b2f939ee153061c6cd9d64c72fcaf93b2ea17123d18f9d904f0c255627",
+    "packages/matrix-gfn2/src/matrix_gfn2/_tda_first_response.py": "29d17e9d9cdcca07ab9bf4eae9e0ff0adc0c072cfffb745e5b48521fa9e1864b",
+    "packages/matrix-gfn2/src/matrix_gfn2/_tda_response_parameters.py": "119789de64eefbcb537ed2eb3b55c5eafa96436498041866deded3f5ef671b11",
+    "packages/matrix-gfn2/src/matrix_gfn2/sf_tda_singlets.py": "78d2858d3a864a714182c8b6aae2067b76f9401209fb6137b1b4b4e8b01dda5e",
+    "packages/matrix-link/src/matrix_link/mex.py": "bb2d4d96060749664bc46bf0b2409af16bf7a52dcb73d6d0da8e78d275a96e2c"
+  }
+}

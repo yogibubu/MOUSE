@@ -1252,23 +1252,12 @@ class GFN2Calculator:
             if relocate_basis or not use_fused_context
             else self._basis_template
         )
-        # Screen only exponentially local AO products; long-range SCC and D4
-        # remain untouched.  Scale the radius with the most diffuse primitive
-        # so the Gaussian exponent-distance envelope is constant.  Ordinary
-        # organic bases reach the measured 8.5-bohr fast path, whereas alkali
-        # and other diffuse shells automatically retain as much as 20 bohr.
-        ao_pair_cutoff_bohr = (
-            max(
-                8.5,
-                min(
-                    20.0,
-                    8.5 * np.sqrt(
-                        0.16614291148416 / self._minimum_primitive_exponent
-                    ),
-                ),
-            )
-            if self._basis_template.norbitals <= 512
-            else 20.0
+        # Lo screening riguarda solo i prodotti AO locali; SCC e D4
+        # mantengono le interazioni a lungo raggio previste dal modello.
+        # Un unico raggio conservativo evita il salto del modello a 512 AO.
+        # I prodotti con primitive più diffuse ricevono un dominio maggiore.
+        ao_pair_cutoff_bohr = max(
+            20.0, 20.0 * np.sqrt(0.16614291148416 / self._minimum_primitive_exponent),
         )
         if self._basis_template.norbitals <= 114:
             # Complete AO pairs correct the measured small-molecule model
@@ -1597,10 +1586,14 @@ class GFN2Calculator:
             orbital_parameters,
             coordination_override=coordination,
         )
+        from ._sparse_domain_refinement import sparse_overlap_tolerance
+
         inverse = sparse_newton_schulz_inverse_sqrt(
             overlap,
             domains,
-            tolerance=1.0e-8,
+            tolerance=sparse_overlap_tolerance(
+                self.solver_policy.purification_tolerance, self.scf_mixer_tolerance,
+            ),
             truncation_threshold=local_threshold,
             input_error_bound=integrals.threshold_discarded_frobenius_norm,
         )
@@ -3664,6 +3657,8 @@ class GFN2Calculator:
     ) -> GFN2Result:
         """Closed-shell, gapped, end-to-end localized SCF route."""
 
+        from ._sparse_domain_refinement import sparse_projector_tolerance
+
         if self._gaussian_scc_active:
             raise NotImplementedError("Gaussian SCC is qualified on the dense molecular route")
 
@@ -3747,7 +3742,7 @@ class GFN2Calculator:
         else:
             density_build = sparse_closed_shell_density(
                 model.core, model.orthogonalizer, domains, electrons // 2,
-                tolerance=self.solver_policy.purification_tolerance,
+                tolerance=sparse_projector_tolerance(self.solver_policy.purification_tolerance, self.scf_mixer_tolerance),
                 maximum_iterations=self.solver_policy.maximum_purification_iterations,
                 truncation_threshold=self.solver_policy.sparse_truncation_threshold,
                 build_ao_density=False,
@@ -3888,7 +3883,7 @@ class GFN2Calculator:
             else:
                 updated_build = sparse_closed_shell_density(
                     effective_fock, model.orthogonalizer, domains, electrons // 2,
-                    tolerance=self.solver_policy.purification_tolerance,
+                    tolerance=sparse_projector_tolerance(self.solver_policy.purification_tolerance, self.scf_mixer_tolerance),
                     maximum_iterations=self.solver_policy.maximum_purification_iterations,
                     truncation_threshold=self.solver_policy.sparse_truncation_threshold,
                     projector_state=projector_state,
@@ -8443,7 +8438,11 @@ class GFN2Calculator:
             if retain_local_projectors:
                 sparse_options["retain_projectors"] = True
             try:
-                result = self._single_point_sparse(coordinates, **sparse_options)
+                from ._sparse_domain_refinement import CertifiedSparseDomain
+
+                result = CertifiedSparseDomain(
+                    self, memory_budget_bytes=_available_memory_budget_bytes(),
+                ).evaluate(coordinates, **sparse_options)
             except (RuntimeError, FloatingPointError) as error:
                 if (
                     not sparse_automatic

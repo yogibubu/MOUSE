@@ -1,0 +1,18 @@
+{
+  "host": "Mac Studio di Vincenzo / Mac15,14 / Mac-2.homenet.telecomitalia.it",
+  "baseline_remote_commit": "e57b1ac304494f92fccbb6b9f9d83ec48917e82a",
+  "first_derivative_cases": 13,
+  "hessian_integration_cases": 4,
+  "max_matrix_derivative_difference": 0.0,
+  "max_fine_step_gradient_error_hartree_per_bohr": 1.3398351428328681e-08,
+  "max_fine_step_hessian_error_hartree_per_bohr2": 9.374029553699259e-07,
+  "source_sha256": {
+    "stda.py": "876cd26b91001823a224e0be2dfab6344d3373bf26c079357c1d1955ec00bb24",
+    "sf_tda_gradient.py": "1dc33626f58302034d307f1103d0136774e8d55df9323ed3ec966614f473cf93",
+    "_tda_first_response.py": "29d17e9d9cdcca07ab9bf4eae9e0ff0adc0c072cfffb745e5b48521fa9e1864b",
+    "_tda_response_parameters.py": "119789de64eefbcb537ed2eb3b55c5eafa96436498041866deded3f5ef671b11",
+    "_stda_first_derivative.py": "5f425da34360f7a60ee360688cd98a07c922ba25d7911289bb4e2e4fc3df1223",
+    "_sf_tda_first_derivative.py": "1e8aeb5a6bfca5da198bbea18f9bad76cd8aa5645eec645497a6b891ddc13740",
+    "_stda_mixed_matrix.py": "a7db36b2f939ee153061c6cd9d64c72fcaf93b2ea17123d18f9d904f0c255627"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "api_energy_amplitude_difference": 0.0,
+  "api_derivative_difference": 0.0,
+  "spin_square_max": 9.981272490253805e-18,
+  "solver_tests": [
+    {
+      "curvature": 0.0,
+      "start": [
+        0.1,
+        0.2,
+        -0.8
+      ],
+      "iterations": 8,
+      "coordinate_error": 2.731148640577885e-14
+    },
+    {
+      "curvature": 0.0,
+      "start": [
+        0.4,
+        -0.3,
+        0.5
+      ],
+      "iterations": 6,
+      "coordinate_error": 1.0716449949654816e-10
+    },
+    {
+      "curvature": 0.0,
+      "start": [
+        -0.2,
+        0.1,
+        1.3
+      ],
+      "iterations": 5,
+      "coordinate_error": 1.5560885913146194e-12
+    },
+    {
+      "curvature": 0.3,
+      "start": [
+        0.1,
+        0.2,
+        -0.8
+      ],
+      "iterations": 12,
+      "coordinate_error": 7.202436647091304e-09
+    },
+    {
+      "curvature": 0.3,
+      "start": [
+        0.4,
+        -0.3,
+        0.5
+      ],
+      "iterations": 7,
+      "coordinate_error": 7.420641878752576e-11
+    },
+    {
+      "curvature": 0.3,
+      "start": [
+        -0.2,
+        0.1,
+        1.3
+      ],
+      "iterations": 7,
+      "coordinate_error": 1.7783096883938754e-08
+    }
+  ]
+}
