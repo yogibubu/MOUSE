@@ -1,0 +1,63 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "threads": 1,
+      "MOUSE": {
+        "cold_inprocess_total_seconds": 3.25522075034678,
+        "first_scc_seconds": 3.044135875068605,
+        "warm_seconds": 0.5412472090683877
+      },
+      "TBLITE": {
+        "cold_inprocess_total_seconds": 4.532431583851576,
+        "first_scc_seconds": 4.354113499633968,
+        "warm_seconds": 0.9638093332760036
+      },
+      "mouse_faster_initialization_plus_first": true
+    },
+    {
+      "threads": 2,
+      "MOUSE": {
+        "cold_inprocess_total_seconds": 2.6927225422114134,
+        "first_scc_seconds": 2.480542417149991,
+        "warm_seconds": 0.4430940421298146
+      },
+      "TBLITE": {
+        "cold_inprocess_total_seconds": 3.0391366672702134,
+        "first_scc_seconds": 2.87015000032261,
+        "warm_seconds": 0.6775902500376105
+      },
+      "mouse_faster_initialization_plus_first": true
+    },
+    {
+      "threads": 4,
+      "MOUSE": {
+        "cold_inprocess_total_seconds": 2.6843327917158604,
+        "first_scc_seconds": 2.47175524989143,
+        "warm_seconds": 0.43896604096516967
+      },
+      "TBLITE": {
+        "cold_inprocess_total_seconds": 2.2942070001736283,
+        "first_scc_seconds": 2.1235762923024595,
+        "warm_seconds": 0.5310621252283454
+      },
+      "mouse_faster_initialization_plus_first": false
+    },
+    {
+      "threads": 8,
+      "MOUSE": {
+        "cold_inprocess_total_seconds": 2.6900862911716104,
+        "first_scc_seconds": 2.478329374920577,
+        "warm_seconds": 0.4333902089856565
+      },
+      "TBLITE": {
+        "cold_inprocess_total_seconds": 2.3285685828886926,
+        "first_scc_seconds": 2.1585158333182335,
+        "warm_seconds": 0.5337070417590439
+      },
+      "mouse_faster_initialization_plus_first": false
+    }
+  ],
+  "execution_manifest_sha256": "bd7551b0124420a12abfaf85b1ce42e51a1f91b7afc884095e0861351a059ec3",
+  "optimization_still_needed": true
+}

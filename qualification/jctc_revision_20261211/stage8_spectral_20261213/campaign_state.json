@@ -1,0 +1,11 @@
+{
+  "status": "measurements_complete",
+  "updated_utc": "2026-12-13T10:43:18.091690+00:00",
+  "host": {
+    "hostname": "Mac-2.homenet.telecomitalia.it",
+    "model": "Mac15,14",
+    "computer": "Mac Studio di Vincenzo"
+  },
+  "accepted_mouse_records": 144,
+  "optimization_still_needed": false
+}

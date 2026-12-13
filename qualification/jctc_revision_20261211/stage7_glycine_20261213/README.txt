@@ -60,3 +60,7 @@ Nessuna di queste varianti entra nei tre file di produzione modificati.
 Le loro misure sotto carico non vengono usate per confronti prestazionali.
 La directory delle prove è esclusa dall'archivio scientifico del manoscritto;
 solo i risultati qualificati potranno essere esportati in una nuova coorte.
+
+Confronto intermedio completato: i 24 record della glicina sono conservati.
+A otto thread, inizializzazione + primo calcolo: MOUSE 2.69009 s, tblite
+2.32857 s. La versione successiva qualificata è documentata in stage8.

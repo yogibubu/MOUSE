@@ -39,8 +39,10 @@ i limiti. A otto thread: MOUSE 2.17748 s, tblite 2.33170 s; aggiornamenti
 0.43766 e 0.53096 s. I dati precedenti del commit 841532b restano documentati
 in stage7: 2.69009 e 2.32857 s per inizializzazione + primo calcolo a otto
 thread. Le misure contaminate non entrano nelle mediane.
-La campagna completa sugli altri sistemi prosegue con lo stesso codice
-immutabile; non attribuire loro i tempi di una precedente implementazione.
+La campagna completa è conclusa: 144 record MOUSE con lo stesso codice
+immutabile. I dodici record tblite della glicina sono stati rinnovati; gli
+altri 132 record di riferimento mantengono la precedente identità esecutiva.
+Non vengono riassegnati tempi fra versioni.
 
 Tracciabilità
 source_provenance.json ricostruisce le due modifiche Python sul baseline
