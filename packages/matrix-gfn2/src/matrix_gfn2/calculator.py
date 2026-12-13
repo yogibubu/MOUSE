@@ -2868,6 +2868,24 @@ class GFN2Calculator:
                     damping = min(0.02, adaptive_damping)
                     accepted_density = (1.0 - damping) * density + damping * updated
                     accepted_energy = scc_energy(accepted_density)
+            # An almost unchanged energy can hide a stalled solvent response.
+            # Restart the short history and take the full SCF update when
+            # repeated energy backtracking prevents residual convergence.
+            # The final energy and density tests remain unchanged.
+            if (self.alpb_parameters is not None
+                    and damping < 1.0e-3 and convergence_residual < 1.0e-5
+                    and len(convergence_residuals) >= 8
+                    and convergence_residual > 0.9 * convergence_residuals[-8]
+                    and abs(accepted_energy-current_scc_energy) < 1.0e-11
+                    and abs(scc_energy(updated)-current_scc_energy)
+                    < 1.0e-8 * max(1, len(coordinates))):
+                fock_history[:] = [fock.copy()]
+                error_history[:] = [error.ravel().copy()]
+                density_output_history[:] = [updated.copy()]
+                density_error_history[:] = [density_error.ravel().copy()]
+                accepted_density = updated
+                accepted_energy = scc_energy(accepted_density)
+                damping = 1.0
             energy_residual = abs(accepted_energy - current_scc_energy)
             density_residuals.append(residual)
             convergence_residuals.append(convergence_residual)

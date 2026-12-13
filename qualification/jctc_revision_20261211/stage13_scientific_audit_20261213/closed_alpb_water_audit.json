@@ -1,0 +1,171 @@
+{
+  "selection_policy": "Parent, primary, secondary and rejected spaces frozen at the central geometry.",
+  "case": "closed_alpb_water",
+  "window_ev": 7.0,
+  "multiplicity": 1,
+  "scf_energy_tolerance_hartree": 1e-13,
+  "scf_wavefunction_tolerance_electron": 1e-12,
+  "root_energy_hartree": -0.10237622160604354,
+  "selected_configurations": 11,
+  "primary_count": 6,
+  "reciprocity_max": 5.506032435542707e-11,
+  "translation_action_norm": 5.642428500933364e-11,
+  "full_analytic_hessian_seconds": 1.2832120000384748,
+  "finite_difference": [
+    {
+      "direction": 0,
+      "step_bohr": 0.003,
+      "maximum_error": 8.355281383990582e-06
+    },
+    {
+      "direction": 0,
+      "step_bohr": 0.0015,
+      "maximum_error": 9.16854256627353e-07,
+      "richardson_maximum_error": 2.1973645367746875e-06
+    },
+    {
+      "direction": 0,
+      "step_bohr": 0.00075,
+      "maximum_error": 2.2890621553806056e-07,
+      "richardson_maximum_error": 1.1345301642595729e-09
+    },
+    {
+      "direction": 0,
+      "step_bohr": 0.000375,
+      "maximum_error": 5.6947619953007234e-08,
+      "richardson_maximum_error": 1.3071603799374998e-09
+    },
+    {
+      "direction": 1,
+      "step_bohr": 0.003,
+      "maximum_error": 4.704340797467843e-07
+    },
+    {
+      "direction": 1,
+      "step_bohr": 0.0015,
+      "maximum_error": 1.1663194632305363e-07,
+      "richardson_maximum_error": 1.3020981515232677e-09
+    },
+    {
+      "direction": 1,
+      "step_bohr": 0.00075,
+      "maximum_error": 2.9296830350578063e-08,
+      "richardson_maximum_error": 1.8512502641954143e-10
+    },
+    {
+      "direction": 1,
+      "step_bohr": 0.000375,
+      "maximum_error": 7.819131064845664e-09,
+      "richardson_maximum_error": 6.598979696015306e-10
+    }
+  ],
+  "analytic_diagnostics": [
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 1.1046719095020308e-14,
+      "mixed_normalization_residual": 9.992007221626409e-16,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 1.0658141036401503e-14,
+      "mixed_normalization_residual": 5.329070518200751e-15,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 1.0158540675320182e-14,
+      "mixed_normalization_residual": 6.661338147750939e-16,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 9.880984919163893e-15,
+      "mixed_normalization_residual": 1.1102230246251565e-15,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 2.4424906541753444e-15,
+      "mixed_normalization_residual": 6.661338147750939e-16,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 3.927413949611491e-15,
+      "mixed_normalization_residual": 4.440892098500626e-16,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 3.9968028886505635e-15,
+      "mixed_normalization_residual": 1.3322676295501878e-15,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 4.440892098500626e-15,
+      "mixed_normalization_residual": 2.7755575615628914e-15,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 3.566591466608315e-15,
+      "mixed_normalization_residual": 4.440892098500626e-16,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 4.218847493575595e-15,
+      "mixed_normalization_residual": 1.7208456881689926e-15,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 4.218847493575595e-15,
+      "mixed_normalization_residual": 1.3322676295501878e-15,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 3.816391647148976e-15,
+      "mixed_normalization_residual": 4.440892098500626e-16,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    },
+    {
+      "fock_primal_error": 2.331301818259135e-12,
+      "fock_first_error": 1.214306433183765e-16,
+      "mixed_eigen_residual": 3.4416913763379853e-15,
+      "mixed_normalization_residual": 8.881784197001252e-16,
+      "tda_primal_error": 1.1102230246251565e-16,
+      "tda_first_error": 1.6653345369377348e-16
+    }
+  ],
+  "frozen_reference_reuse_error": 1.2218181327794397e-11,
+  "downfold_audit": null,
+  "passed": true
+}
