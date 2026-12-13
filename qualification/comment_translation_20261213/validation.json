@@ -164,7 +164,7 @@
       "executable_content_unchanged": true
     }
   ],
-  "unique_comment_lines_translated": 99,
+  "unique_comment_lines_translated": 108,
   "docstrings_translated": 43,
   "scope": "Current tracked production packages. Historical benchmark source copies remain unchanged.",
   "validation": "Python syntax and AST unchanged after removing documentation strings; C++ content unchanged after removing line comments. No numerical calculations required.",
