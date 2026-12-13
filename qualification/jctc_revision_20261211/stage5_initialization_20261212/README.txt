@@ -37,3 +37,9 @@ Only the optimized MOUSE records are regenerated. The already valid tblite
 energy-gradient-only and derivative timing records retain their original
 executed versions. Interrupted/contended timing replicas are archived and
 repeated; completed valid records are preserved.
+
+Final verification, 13 December 2026: all 144 optimized MOUSE records are
+complete; the last accepted replica finished on 12 December at 20:24 UTC.
+final_timing_summary.json and final_timing_validation.json identify the
+completed results. The 144 tblite references and 60 derivative records
+retain their original execution identities. Contended replicas were repeated.
