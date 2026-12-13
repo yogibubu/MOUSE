@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "production_commit": "b2f182e25d8c2cafd7af410ac695268abcb645e5",
+  "dense_cache_commit": "841532bdf7e6358e736340953ee3c98a3eed2fff",
+  "startup_optimization_commit": "edd5c5405b165ef801796c646f6f44a760a4b84c",
+  "initial_cpu_predictor_commit": "738a30c1103dc1ca0a20062d35cbc8c980c89929",
+  "executed_baseline_commit": "e57b1ac304494f92fccbb6b9f9d83ec48917e82a",
+  "native_binary_sha256": "43d34818dfcf7acc4e5ae7fdaf793c3d9043cd96d7d2b941016ac1423c5edf80",
+  "source_relation": {
+    "calculator.py": {
+      "production_sha256": "2732057efbb2823fd21d4a8260e57c3c4be03463fd8d23d63bbb20bd22ff9705",
+      "executed_sha256": "f54a7900633cc7bedf98cf7e6acbaa5b786f495c1e1ab3ebad0db837312d2ecc"
+    },
+    "_cpu_scc_predictor.py": {
+      "production_sha256": "a9ed3a25ff1ab34cb14ca0a217d939eb52c612fbdfbfe14eac807ccf9d18a9f7",
+      "executed_sha256": "a9ed3a25ff1ab34cb14ca0a217d939eb52c612fbdfbfe14eac807ccf9d18a9f7"
+    },
+    "density_solver.py": {
+      "production_sha256": "6fb1c81b1a1e4d82b5cd657d5c5e76f3c0b872c02886ed860f78d1ad626c847e",
+      "executed_sha256": "6fb1c81b1a1e4d82b5cd657d5c5e76f3c0b872c02886ed860f78d1ad626c847e"
+    },
+    "_gfn2_native.cpp": {
+      "production_sha256": "59a84701a547a5e3a2db46655847bdb2cebe47867cbe3d17247fcbcaf7c75f34",
+      "executed_sha256": "868c8af176be39d10d954df833abdb4770f103900b69487a7b46a56b6d3c6613"
+    },
+    "_dense_commutator.py": {
+      "production_sha256": "14516d0da5e4a96f5a51bd7fa92488cc361776b9b61accd4f7918fc12b7c9922",
+      "executed_sha256": "14516d0da5e4a96f5a51bd7fa92488cc361776b9b61accd4f7918fc12b7c9922"
+    }
+  },
+  "proof": "source_provenance.json reconstructs identical changes from the separately documented production and execution baselines. All twelve NN method mathematical ASTs are unchanged. Whole-calculator identity is not asserted."
+}

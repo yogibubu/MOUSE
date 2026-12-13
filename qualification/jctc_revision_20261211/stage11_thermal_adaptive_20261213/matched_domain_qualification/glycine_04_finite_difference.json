@@ -1,0 +1,18 @@
+{
+  "case": "glycine_04",
+  "finite_difference": [
+    {
+      "step_bohr": 0.001,
+      "analytic_directional_gradient": -0.020733738826850548,
+      "finite_difference": -0.020733732629452106,
+      "error": 6.197398441654123e-09
+    },
+    {
+      "step_bohr": 0.0005,
+      "analytic_directional_gradient": -0.020733738826850548,
+      "finite_difference": -0.02073373679678525,
+      "error": 2.030065296421135e-09
+    }
+  ],
+  "passed": true
+}

@@ -48,3 +48,6 @@ source_provenance.json ricostruisce le stesse modifiche dai distinti baseline
 di produzione e dell'overlay eseguito; non afferma identità dei file completi.
 La campagna temporale rinnova i 144 record MOUSE e i dodici riferimenti
 accoppiati della glicina; i restanti riferimenti mantengono la loro identità.
+
+Campagna completata: 144 nuovi record MOUSE e dodici riferimenti tblite
+rinnovati sulla glicina; restano 132 riferimenti già validi nel loro epoch.
