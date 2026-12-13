@@ -1,0 +1,60 @@
+{
+  "host": {
+    "hostname": "Mac-2.homenet.telecomitalia.it",
+    "model": "Mac15,14",
+    "computer": "Mac Studio di Vincenzo"
+  },
+  "case": "tda:formaldehyde:water",
+  "threads": 2,
+  "input_sha256": "293cae5e4ce6d50f1be202173b006bc53e75d28d6f194c5613a48bbb7c9e86f0",
+  "threadpools": [
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 2,
+      "prefix": "libomp",
+      "filepath": "/Users/vincenzobarone/.venvs/matrix/lib/python3.12/site-packages/torch/lib/libomp.dylib",
+      "version": null
+    }
+  ],
+  "ground_plus_excited_gradient_seconds": 1.0562830423004925,
+  "hvp_setup_and_first_action_seconds": 0.14549529179930687,
+  "total_inprocess_seconds": 1.4278865000233054,
+  "energy_hartree": -7.278895457863416,
+  "gradient": [
+    [
+      0.1317681213852273,
+      0.001205956282898454,
+      0.0009140013878210312
+    ],
+    [
+      -0.11629822429397393,
+      -0.0009027259320826498,
+      -0.0010126444540324564
+    ],
+    [
+      -0.006984472508277677,
+      0.012000353705023115,
+      0.00031243918211467357
+    ],
+    [
+      -0.008485424582975437,
+      -0.012303584055838958,
+      -0.00021379611590324353
+    ]
+  ],
+  "hessian_action": [
+    -0.6592506268221389,
+    0.1652592782528287,
+    -0.00033553032191767536,
+    0.6038873753547835,
+    0.027582431838475398,
+    0.0033640256468898773,
+    0.07477810870056381,
+    -0.16477464808591086,
+    -0.0022855190911405723,
+    -0.019414857233208443,
+    -0.028067062005393623,
+    -0.0007429762338316123
+  ]
+}

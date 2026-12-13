@@ -439,6 +439,7 @@ class HybridDensitySolver:
         self.disabled = False
         self._fallback_category: str | None = None
         self.last_solver = "diagonalization"
+        self.cpu_predictor = None
         self.iterative_refinement = False
         self.canonical_refinement = False
         self.refinement_steps = 0
@@ -985,7 +986,12 @@ class HybridDensitySolver:
         fallback_category: str | None = None,
     ) -> DensityBuildResult:
         actual_backend = "symmetry-blocks" if self.symmetry_adapter is not None else "numpy"
-        if self.symmetry_adapter is None:
+        prediction = (self.cpu_predictor.predict(fock)
+                      if self.cpu_predictor is not None else None)
+        if prediction is not None:
+            energies, coefficients = prediction
+            actual_backend = "lapack-fp32-predictor"
+        elif self.symmetry_adapter is None:
             if self.direct_generalized:
                 actual_backend = "native-lapack" if self.native_context is not None else "scipy"
                 if self.native_context is not None:
@@ -1021,13 +1027,14 @@ class HybridDensitySolver:
             temperature_kelvin=self.temperature_kelvin,
         )
         self._gap = self._frontier_gap(energies)
-        self.canonical_solves += 1
-        if self.iterative_refinement:
+        if prediction is None:
+            self.canonical_solves += 1
+        if self.iterative_refinement and prediction is None:
             self._canonical_reference = (coefficients, energies, occupations)
             self._reference_metric = None
             self._reference_gaps = None
         density = (coefficients * occupations) @ coefficients.T
-        self.last_solver = "diagonalization"
+        self.last_solver = "diagonalization" if prediction is None else "fp32-predictor"
         return DensityBuildResult(
             density,
             self.last_solver,

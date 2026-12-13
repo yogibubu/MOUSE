@@ -20,6 +20,7 @@ from matrix_numerics import best_diagonalizer_backend
 from ._array_cache import triangular_indices
 from ._dense_pulay import DensePulayWorkspace
 from ._dense_commutator import DenseCommutatorWorkspace
+from ._cpu_scc_predictor import DenseSCCPredictor
 from ._scf_progress import SCFResidualProgress
 from .parameter_profiles import GFN2OnsiteProfile
 from .gaussian_scc import GaussianSCCProfile, wrap_scc_interaction
@@ -2676,6 +2677,23 @@ class GFN2Calculator:
             cached_native_state = (effective_fock, float(native_final_energy))
             if native_resident_converged:
                 converged = True
+        cpu_predictor = None
+        if (not _mps_retry and mps_request == "cpu" and not can_restart
+                and cold_direct_eligible and len(overlap) <= 4096
+                and domains is None and native_scf_fused
+                and self.multiplicity == 1 and self.charge == 0
+                and self.alpb_parameters is None and not self.nn_enabled
+                and not len(self.point_charges_electron)
+                and self.temperature_kelvin == 300.0
+                and active_density_policy.mixed_precision
+                and self.maximum_scf_iterations > 2
+                and DenseSCCPredictor.available()):
+            cpu_predictor = DenseSCCPredictor(
+                overlap, min(8, self.maximum_scf_iterations - 2),
+            )
+            density_builder.cpu_predictor = cpu_predictor
+            self.last_accelerator_report = cpu_predictor.report()
+            self.last_accelerator_report["accepted_predictor"] = True
         current_scc_energy = (
             float(native_final_energy)
             if native_resident_converged
@@ -2709,6 +2727,16 @@ class GFN2Calculator:
                     d4.charge_derivative_hartree,
                     native_context=native_context,
                 )
+            if cpu_predictor is not None and cpu_predictor.begin_cycle(
+                convergence_residuals[-1] if convergence_residuals else None
+            ):
+                # La rifinitura FP64 ricostruisce un sottospazio Pulay
+                # indipendente dagli errori di arrotondamento del predittore.
+                fock_history.clear()
+                error_history.clear()
+                density_output_history.clear()
+                density_error_history.clear()
+                dense_pulay = DensePulayWorkspace()
             error = commutator.evaluate(fock, density)
             if sparse_diis is None:
                 _retain_best_diis_history(
@@ -2752,7 +2780,8 @@ class GFN2Calculator:
             # test below.  If that test fails, the ordinary safeguarded path
             # remains active on the next cycle.
             certified_fixed_point = (
-                convergence_residual < convergence_tolerance
+                density_build.solver != "fp32-predictor"
+                and convergence_residual < convergence_tolerance
             )
             density_output_history.append(updated.copy())
             density_error_history.append(density_error.ravel().copy())
@@ -2857,7 +2886,8 @@ class GFN2Calculator:
             current_scc_energy = accepted_energy
             scc_energies.append(current_scc_energy)
             if (
-                convergence_residual < convergence_tolerance
+                density_build.solver != "fp32-predictor"
+                and convergence_residual < convergence_tolerance
                 and energy_residual < self.scf_energy_tolerance_hartree
                 and density_builder.temperature_kelvin
                 == _annealed_scf_temperature(
@@ -2920,8 +2950,12 @@ class GFN2Calculator:
                 1,
             )
         )
+        if cpu_predictor is not None:
+            self.last_accelerator_report = cpu_predictor.report(
+                certified=converged and density_build.solver == "diagonalization",
+            )
         if (not converged and self.last_accelerator_report is not None
-                and self.last_accelerator_report.get("accepted_predictor")):
+                and (cpu_predictor is not None or self.last_accelerator_report.get("accepted_predictor"))):
             report = dict(self.last_accelerator_report)
             report["accepted_predictor"] = False
             report["fallback_reason"] = "FP64 polishing did not converge; retried from the CPU initial state"
@@ -2933,6 +2967,8 @@ class GFN2Calculator:
                 energy_only=energy_only, nn_properties_only=nn_properties_only,
                 _mps_retry=True,temperature_homotopy=temperature_homotopy,
             )
+            if cpu_predictor is not None:
+                report["final_fp64_certified"] = getattr(retry, "converged", False)
             self.last_accelerator_report = report
             if not isinstance(retry, float) and retry.telemetry is not None:
                 retry = replace(retry, telemetry=replace(

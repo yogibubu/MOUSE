@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "production_previous_commit": "841532bdf7e6358e736340953ee3c98a3eed2fff",
+  "same_targeted_changes_on_documented_baselines": [
+    {
+      "baseline": "production",
+      "file": "calculator.py",
+      "before_sha256": "9375ba9a94c8bf2fd2e309ceed4c585a5107f0f4662f1ab017c5bc61ffa9204a",
+      "after_sha256": "d4415ca33c5c42f6f01c73d99a2498b5714fe0cba9e98f07c3905f531d858b11"
+    },
+    {
+      "baseline": "production",
+      "file": "density_solver.py",
+      "before_sha256": "18ea663676c57e5615f2220b57a727c99edba9124114549878d5360f82a7d39c",
+      "after_sha256": "6fb1c81b1a1e4d82b5cd657d5c5e76f3c0b872c02886ed860f78d1ad626c847e"
+    },
+    {
+      "baseline": "executed_overlay",
+      "file": "calculator.py",
+      "before_sha256": "9916dd42418e8b793287606e83e8af499e27f8eaf7751edcd0728e7c08a09818",
+      "after_sha256": "1f5e4c34dd488a2318bc27e2090bd72575c0e4ab4d2c90f3df490d52128b1be3"
+    },
+    {
+      "baseline": "executed_overlay",
+      "file": "density_solver.py",
+      "before_sha256": "18ea663676c57e5615f2220b57a727c99edba9124114549878d5360f82a7d39c",
+      "after_sha256": "6fb1c81b1a1e4d82b5cd657d5c5e76f3c0b872c02886ed860f78d1ad626c847e"
+    }
+  ],
+  "predictor_helper_sha256": "53f0415addd86851b13c94244b0939ec1ff06ef90e188aac0467dc361cbd7724",
+  "patch_sha256": "c434b26346adc8d8674e41bdca78d62ddd937a6b2f4b9a72f5d9c8e65f5fd364",
+  "native_source_unchanged_from_parent": true,
+  "executed_native_binary_sha256": {
+    "/Users/vincenzobarone/mouse-review-response-20261211/stage8_spectral_20261213/runtime_overlay/matrix_gfn2/_gfn2_native.cpython-312-darwin.so": "43d34818dfcf7acc4e5ae7fdaf793c3d9043cd96d7d2b941016ac1423c5edf80"
+  },
+  "unused_overlay_inventory": {
+    "matrix_gfn2/_scc_anderson.py": "Private, unimported historical experiment; absent from production package and excluded from the publication source payload."
+  }
+}
