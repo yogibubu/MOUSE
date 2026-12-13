@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "production_previous_commit": "6e342e5e9cb8494929a07004d7432e55fe7a6549",
+  "executed_baseline_commit": "e57b1ac304494f92fccbb6b9f9d83ec48917e82a",
+  "same_targeted_changes_on_documented_baselines": [
+    {
+      "file": "_gfn2_native.cpp",
+      "baseline": "production",
+      "before_sha256": "0baca4ebacaaa28d3fb8667d58f35d5f45f5ecb3e0c80bf15bfe48631e9a9574",
+      "after_sha256": "59a84701a547a5e3a2db46655847bdb2cebe47867cbe3d17247fcbcaf7c75f34",
+      "patch": "apply_workspace_probe.py",
+      "patch_sha256": "ee610f9de1c1388eb443e4f4a020d8a08ca715bd92353dd96410fc81b519d989"
+    },
+    {
+      "file": "_gfn2_native.cpp",
+      "baseline": "executed_overlay",
+      "before_sha256": "bc9b9de426c52838032d09aeda59ecfacc21b01a4ce58a02c7f2e44796d6939d",
+      "after_sha256": "868c8af176be39d10d954df833abdb4770f103900b69487a7b46a56b6d3c6613",
+      "patch": "apply_workspace_probe.py",
+      "patch_sha256": "ee610f9de1c1388eb443e4f4a020d8a08ca715bd92353dd96410fc81b519d989"
+    },
+    {
+      "file": "calculator.py",
+      "baseline": "production",
+      "before_sha256": "cdf9bfef8af09fcd8854c4cddc8c95f07db3c63eca416947f03361d02db5e896",
+      "after_sha256": "9375ba9a94c8bf2fd2e309ceed4c585a5107f0f4662f1ab017c5bc61ffa9204a",
+      "patch": "apply_commutator_probe.py",
+      "patch_sha256": "7771cf6af2b740bde29e7e5cb99aecbe0ec8762cc6e8a0b31d1e20538ac6daf9"
+    },
+    {
+      "file": "calculator.py",
+      "baseline": "executed_overlay",
+      "before_sha256": "b65c2f5a51cd7f964c3855bf650b67fc3fc6c6519d46c2585fe1176516becb7a",
+      "after_sha256": "9916dd42418e8b793287606e83e8af499e27f8eaf7751edcd0728e7c08a09818",
+      "patch": "apply_commutator_probe.py",
+      "patch_sha256": "7771cf6af2b740bde29e7e5cb99aecbe0ec8762cc6e8a0b31d1e20538ac6daf9"
+    }
+  ],
+  "identical_modified_native_class_and_functions": {
+    "class DenseMomentWorkspace {": "e7c521fda71af0d2f7b22fd230626cdd414938e65d3ae290e23382f75ced602d",
+    "PyObject* context_update_dense_model_native(PyObject*, PyObject* args) {": "d6c74c5ef72f1b0c2f8278d95472ff108ca6496a81232920a09566a740fe2977",
+    "PyObject* context_dense_observables_native(PyObject*, PyObject* args) {": "3ff36a9bfb692ae8504a6ff180b397b4d6fd19c2ccda3ce004f17b4dbcd1245f",
+    "PyObject* context_dense_fock_native(PyObject*, PyObject* args) {": "bd6dfb17b968b20e668ce48933b53e10e0d1f982eefb15fa680032643a067f14"
+  },
+  "workspace_definition_sha256": "2d8d995b37d7f2eb8f611b7b5c0bc4accd173c4052812a61a9dd60dc25853ebd",
+  "commutator_sha256": "14516d0da5e4a96f5a51bd7fa92488cc361776b9b61accd4f7918fc12b7c9922",
+  "note": "The production and executed overlays have distinct documented baselines; whole-file identity is not claimed. The rebuilt binary and its complete executed source fingerprints are recorded in workspace_validation.json."
+}

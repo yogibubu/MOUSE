@@ -1111,7 +1111,122 @@ PyObject* multipole_pair_batch(PyObject*, PyObject* args) {
     return Py_BuildValue("NNN", values, dl, dr);
 }
 
+// Operatori CAMM locali alla geometria: la densità e i potenziali cambiano
+// durante SCC, mentre queste combinazioni degli integrali restano costanti.
+class DenseMomentWorkspace {
+    struct Endpoint {
+        npy_intp orbital, atom, shell;
+        std::array<double,3> dipole;
+        std::array<double,9> second;
+        double trace;
+    };
+    struct Pair { Endpoint left, right; double overlap; };
+    std::vector<Pair> pairs_;
+    npy_intp size_ = 0, shells_ = 0, atoms_ = 0;
+public:
+    void rebuild(npy_intp n, npy_intp nshell, npy_intp natom,
+        const double* overlap, const double* full_overlap, const double* dipole, const double* second,
+        const double* centers, const std::int64_t* atoms,
+        const std::int64_t* shells) {
+        size_=n; shells_=nshell; atoms_=natom; pairs_.clear();
+        npy_intp packed=0;
+        for (npy_intp j=0;j<n;++j) for(npy_intp i=0;i<=j;++i,++packed) {
+            // Si omettono solo zeri esatti già presenti negli integrali.
+            // Una sovrapposizione nulla da sola non basta: i multipoli
+            // possono essere non nulli anche per simmetria dell'overlap.
+            if (overlap[packed]==0.0 && full_overlap[j*n+i]==0.0
+                && std::all_of(dipole+3*packed,dipole+3*packed+3,
+                    [](double v){return v==0.0;})
+                && std::all_of(second+9*packed,second+9*packed+9,
+                    [](double v){return v==0.0;})) continue;
+            const auto endpoint=[&](npy_intp orbital) {
+                Endpoint e; e.orbital=orbital; e.atom=atoms[orbital];
+                e.shell=shells[orbital];
+                for(int x=0;x<3;++x)
+                    e.dipole[x]=centers[orbital*3+x]*overlap[packed]
+                        -dipole[packed*3+x];
+                for(int x=0;x<3;++x) for(int y=0;y<3;++y)
+                    e.second[x*3+y]=dipole[packed*3+x]*centers[orbital*3+y]
+                        +centers[orbital*3+x]*dipole[packed*3+y]
+                        -overlap[packed]*centers[orbital*3+x]*centers[orbital*3+y]
+                        -second[packed*9+x*3+y];
+                e.trace=e.second[0]+e.second[4]+e.second[8];
+                return e;
+            };
+            pairs_.push_back({endpoint(j),endpoint(i),overlap[packed]});
+        }
+    }
+    PyObject* contract(const double* density, const double* reference,
+                       const double* valence) const {
+        npy_intp sd[1]={shells_},ad[1]={atoms_},md[2]={atoms_,3},td[3]={atoms_,3,3};
+        auto* sq=reinterpret_cast<PyArrayObject*>(PyArray_EMPTY(1,sd,NPY_DOUBLE,0));
+        auto* aq=reinterpret_cast<PyArrayObject*>(PyArray_EMPTY(1,ad,NPY_DOUBLE,0));
+        auto* mu=reinterpret_cast<PyArrayObject*>(PyArray_ZEROS(2,md,NPY_DOUBLE,0));
+        auto* theta=reinterpret_cast<PyArrayObject*>(PyArray_ZEROS(3,td,NPY_DOUBLE,0));
+        if(!sq||!aq||!mu||!theta) {
+            Py_XDECREF(sq);Py_XDECREF(aq);Py_XDECREF(mu);Py_XDECREF(theta);
+            return PyErr_NoMemory();
+        }
+        auto* q=static_cast<double*>(PyArray_DATA(sq));
+        auto* a=static_cast<double*>(PyArray_DATA(aq));
+        auto* m=static_cast<double*>(PyArray_DATA(mu));
+        auto* t=static_cast<double*>(PyArray_DATA(theta));
+        std::copy(reference,reference+shells_,q);std::copy(valence,valence+atoms_,a);
+        Py_BEGIN_ALLOW_THREADS
+        for(const auto& pair:pairs_) {
+            const auto accumulate=[&](const Endpoint& e,double value) {
+                q[e.shell]-=value*pair.overlap;a[e.atom]-=value*pair.overlap;
+                for(int x=0;x<3;++x)m[3*e.atom+x]+=value*e.dipole[x];
+                for(int x=0;x<9;++x)t[9*e.atom+x]+=value*e.second[x];
+            };
+            const auto i=pair.right.orbital,j=pair.left.orbital;
+            accumulate(pair.left,density[j*size_+i]);
+            if(i!=j)accumulate(pair.right,density[i*size_+j]);
+        }
+        for(npy_intp atom=0;atom<atoms_;++atom) {
+            const double trace=t[9*atom]+t[9*atom+4]+t[9*atom+8];
+            for(int x=0;x<3;++x)for(int y=0;y<3;++y)
+                t[9*atom+x*3+y]=1.5*t[9*atom+x*3+y]-(x==y?0.5*trace:0.0);
+        }
+        Py_END_ALLOW_THREADS
+        return Py_BuildValue("NNNN",sq,aq,mu,theta);
+    }
+    PyObject* assemble(const double* core,const double* overlap,
+        const double* shell,const double* charge,const double* dipole,
+        const double* quadrupole,const double* dispersion) const {
+        npy_intp dims[2]={size_,size_};
+        auto* result=reinterpret_cast<PyArrayObject*>(PyArray_EMPTY(2,dims,NPY_DOUBLE,0));
+        if(!result)return nullptr;
+        auto* f=static_cast<double*>(PyArray_DATA(result));
+        // Le coppie omesse non hanno correzioni SCC, ma conservano H0.
+        for(npy_intp j=0;j<size_;++j)for(npy_intp i=0;i<=j;++i)
+            f[j*size_+i]=f[i*size_+j]=core[j*size_+i];
+        Py_BEGIN_ALLOW_THREADS
+        for(const auto& pair:pairs_) {
+            const auto potential=[&](const Endpoint& e) {
+                double raw=-charge[e.atom]*pair.overlap,quadratic=0.0;
+                for(int x=0;x<3;++x)raw+=dipole[3*e.atom+x]*e.dipole[x];
+                for(int x=0;x<9;++x)quadratic+=quadrupole[9*e.atom+x]*e.second[x];
+                const double trace=quadrupole[9*e.atom]+quadrupole[9*e.atom+4]
+                    +quadrupole[9*e.atom+8];
+                return raw+1.5*quadratic-0.5*trace*e.trace;
+            };
+            const auto& l=pair.left;const auto& r=pair.right;
+            const auto index=l.orbital*size_+r.orbital;
+            const double left=shell[l.shell]+dispersion[l.atom];
+            const double right=shell[r.shell]+dispersion[r.atom];
+            const double value=core[index]-0.5*overlap[index]*(left+right)
+                +0.5*(potential(l)+potential(r));
+            f[index]=value;f[r.orbital*size_+l.orbital]=value;
+        }
+        Py_END_ALLOW_THREADS
+        return reinterpret_cast<PyObject*>(result);
+    }
+};
+
 struct IntegralContextNative {
+    DenseMomentWorkspace moment_workspace;
+
     PyArrayObject* angular = nullptr;
     PyArrayObject* exponents = nullptr;
     PyArrayObject* coefficients = nullptr;
@@ -1751,6 +1866,14 @@ PyObject* context_update_dense_model_native(PyObject*, PyObject* args) {
         Py_XDECREF(*targets[index]);
         *targets[index] = converted[index];
     }
+    context->moment_workspace.rebuild(n,PyArray_SIZE(context->reference),PyArray_SIZE(context->valence),
+        static_cast<const double*>(PyArray_DATA(context->pair_overlap)),
+        static_cast<const double*>(PyArray_DATA(context->overlap)),
+        static_cast<const double*>(PyArray_DATA(context->pair_dipole)),
+        static_cast<const double*>(PyArray_DATA(context->pair_second)),
+        static_cast<const double*>(PyArray_DATA(context->centers)),
+        static_cast<const std::int64_t*>(PyArray_DATA(context->atom)),
+        static_cast<const std::int64_t*>(PyArray_DATA(context->shell)));
     context->overlap_cholesky.resize(static_cast<std::size_t>(n)*n);
     const auto* overlap_values = static_cast<const double*>(
         PyArray_DATA(context->overlap));
@@ -2201,13 +2324,16 @@ PyObject* context_dense_observables_native(PyObject*, PyObject* args) {
         PyErr_SetString(PyExc_RuntimeError, "native GFN2 context has no dense model");
         return nullptr;
     }
-    auto* forwarded = PyTuple_Pack(9, density, context->pair_overlap,
-        context->pair_dipole, context->pair_second, context->centers,
-        context->atom, context->shell, context->reference, context->valence);
-    if (!forwarded) return nullptr;
-    auto* result = dense_scc_observables_native(nullptr, forwarded);
-    Py_DECREF(forwarded);
-    return result;
+    auto* p=reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(density,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY));
+    if(!p)return nullptr;
+    if(PyArray_NDIM(p)!=2 || PyArray_DIM(p,0)!=PyArray_DIM(context->core,0)
+        || PyArray_DIM(p,1)!=PyArray_DIM(context->core,1)) {
+        Py_DECREF(p);PyErr_SetString(PyExc_ValueError,"incompatible cached SCC density");return nullptr;
+    }
+    auto* result=context->moment_workspace.contract(static_cast<const double*>(PyArray_DATA(p)),
+        static_cast<const double*>(PyArray_DATA(context->reference)),
+        static_cast<const double*>(PyArray_DATA(context->valence)));
+    Py_DECREF(p);return result;
 }
 
 PyObject* context_dense_fock_native(PyObject*, PyObject* args) {
@@ -2221,14 +2347,29 @@ PyObject* context_dense_fock_native(PyObject*, PyObject* args) {
         PyErr_SetString(PyExc_RuntimeError, "native GFN2 context has no dense model");
         return nullptr;
     }
-    auto* forwarded = PyTuple_Pack(13, context->core, context->overlap,
-        context->pair_overlap, context->pair_dipole, context->pair_second,
-        context->centers, context->atom, context->shell, shell_potential,
-        qpot, mupot, thetapot, d4);
-    if (!forwarded) return nullptr;
-    auto* result = dense_scc_fock_native(nullptr, forwarded);
-    Py_DECREF(forwarded);
-    return result;
+    std::array<PyArrayObject*,5> arrays={
+        reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(shell_potential,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY)),
+        reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(qpot,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY)),
+        reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(mupot,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY)),
+        reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(thetapot,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY)),
+        reinterpret_cast<PyArrayObject*>(PyArray_FROM_OTF(d4,NPY_DOUBLE,NPY_ARRAY_IN_ARRAY))};
+    for(auto* a:arrays)if(!a){for(auto* b:arrays)Py_XDECREF(b);return nullptr;}
+    const auto atoms=PyArray_SIZE(context->valence);
+    if(PyArray_SIZE(arrays[0])!=PyArray_SIZE(context->reference)
+        || PyArray_SIZE(arrays[1])!=atoms || PyArray_SIZE(arrays[2])!=3*atoms
+        || PyArray_SIZE(arrays[3])!=9*atoms || PyArray_SIZE(arrays[4])!=atoms) {
+        for(auto* a:arrays)Py_DECREF(a);
+        PyErr_SetString(PyExc_ValueError,"incompatible cached SCC potentials");return nullptr;
+    }
+    auto* result=context->moment_workspace.assemble(
+        static_cast<const double*>(PyArray_DATA(context->core)),
+        static_cast<const double*>(PyArray_DATA(context->overlap)),
+        static_cast<const double*>(PyArray_DATA(arrays[0])),
+        static_cast<const double*>(PyArray_DATA(arrays[1])),
+        static_cast<const double*>(PyArray_DATA(arrays[2])),
+        static_cast<const double*>(PyArray_DATA(arrays[3])),
+        static_cast<const double*>(PyArray_DATA(arrays[4])));
+    for(auto* a:arrays)Py_DECREF(a);return result;
 }
 
 PyObject* context_configure_scf_native(PyObject*, PyObject* args) {

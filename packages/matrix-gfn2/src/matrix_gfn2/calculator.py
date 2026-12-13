@@ -19,6 +19,7 @@ from matrix_numerics import best_diagonalizer_backend
 
 from ._array_cache import triangular_indices
 from ._dense_pulay import DensePulayWorkspace
+from ._dense_commutator import DenseCommutatorWorkspace
 from ._scf_progress import SCFResidualProgress
 from .parameter_profiles import GFN2OnsiteProfile
 from .gaussian_scc import GaussianSCCProfile, wrap_scc_interaction
@@ -2269,6 +2270,7 @@ class GFN2Calculator:
 
         converged = False
         dense_pulay = DensePulayWorkspace()
+        commutator = DenseCommutatorWorkspace(overlap)
         fock_history: list[np.ndarray] = []
         error_history: list[np.ndarray] = []
         density_output_history: list[np.ndarray] = []
@@ -2662,10 +2664,7 @@ class GFN2Calculator:
             density_error_history.append(
                 (density - native_input_density).ravel().copy()
             )
-            initial_error = (
-                native_initial_fock @ native_input_density @ overlap
-                - overlap @ native_input_density @ native_initial_fock
-            )
+            initial_error = commutator.evaluate(native_initial_fock, native_input_density)
             _retain_best_diis_history(
                 fock_history,
                 error_history,
@@ -2710,7 +2709,7 @@ class GFN2Calculator:
                     d4.charge_derivative_hartree,
                     native_context=native_context,
                 )
-            error = fock @ density @ overlap - overlap @ density @ fock
+            error = commutator.evaluate(fock, density)
             if sparse_diis is None:
                 _retain_best_diis_history(
                     fock_history,
