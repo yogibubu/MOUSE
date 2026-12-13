@@ -12,7 +12,7 @@
       "primary_count": 23,
       "reciprocity_max": 1.1268464807090428e-10,
       "translation_action_norm": 1.2220101511813995e-10,
-      "full_analytic_hessian_seconds": 0.26908445823937654,
+      "full_analytic_hessian_seconds": 0.26921191718429327,
       "finite_difference": [
         {
           "direction": 0,
@@ -183,7 +183,7 @@
       "primary_count": 6,
       "reciprocity_max": 1.1268149109101844e-10,
       "translation_action_norm": 1.222038339417482e-10,
-      "full_analytic_hessian_seconds": 0.260153875220567,
+      "full_analytic_hessian_seconds": 0.26098833372816443,
       "finite_difference": [
         {
           "direction": 0,
@@ -354,7 +354,7 @@
       "primary_count": 6,
       "reciprocity_max": 1.1268149098259822e-10,
       "translation_action_norm": 1.2220381170625977e-10,
-      "full_analytic_hessian_seconds": 0.2893995000049472,
+      "full_analytic_hessian_seconds": 0.2895198338665068,
       "finite_difference": [
         {
           "direction": 0,
@@ -535,7 +535,7 @@
       "primary_count": 15,
       "reciprocity_max": 3.440304811863637e-11,
       "translation_action_norm": 4.761692747811082e-11,
-      "full_analytic_hessian_seconds": 0.2769474582746625,
+      "full_analytic_hessian_seconds": 0.27684579184278846,
       "finite_difference": [
         {
           "direction": 0,
@@ -706,7 +706,7 @@
       "primary_count": 6,
       "reciprocity_max": 5.506032435542707e-11,
       "translation_action_norm": 5.642428500933364e-11,
-      "full_analytic_hessian_seconds": 1.2832120000384748,
+      "full_analytic_hessian_seconds": 1.2967896671034396,
       "finite_difference": [
         {
           "direction": 0,
@@ -877,7 +877,7 @@
       "primary_count": 6,
       "reciprocity_max": 1.244520797180626e-10,
       "translation_action_norm": 2.6998940558048615e-10,
-      "full_analytic_hessian_seconds": 0.4009558749385178,
+      "full_analytic_hessian_seconds": 0.40266029071062803,
       "finite_difference": [
         {
           "direction": 0,
@@ -1048,7 +1048,7 @@
       "primary_count": 15,
       "reciprocity_max": 2.8208047009314896e-11,
       "translation_action_norm": 4.051918620420396e-11,
-      "full_analytic_hessian_seconds": 0.42063162475824356,
+      "full_analytic_hessian_seconds": 0.4217215422540903,
       "finite_difference": [
         {
           "direction": 0,

@@ -2872,7 +2872,7 @@ class GFN2Calculator:
             # Restart the short history and take the full SCF update when
             # repeated energy backtracking prevents residual convergence.
             # The final energy and density tests remain unchanged.
-            if (self.alpb_parameters is not None
+            if (self.alpb_parameters is not None and sparse_diis is None
                     and damping < 1.0e-3 and convergence_residual < 1.0e-5
                     and len(convergence_residuals) >= 8
                     and convergence_residual > 0.9 * convergence_residuals[-8]

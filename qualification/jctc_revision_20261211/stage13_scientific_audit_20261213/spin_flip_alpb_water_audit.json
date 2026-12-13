@@ -10,7 +10,7 @@
   "primary_count": 15,
   "reciprocity_max": 2.8208047009314896e-11,
   "translation_action_norm": 4.051918620420396e-11,
-  "full_analytic_hessian_seconds": 0.42063162475824356,
+  "full_analytic_hessian_seconds": 0.4217215422540903,
   "finite_difference": [
     {
       "direction": 0,

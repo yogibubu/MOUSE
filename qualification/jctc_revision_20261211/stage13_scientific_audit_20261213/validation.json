@@ -1,8 +1,8 @@
 {
   "passed": true,
-  "scope": "Canonical calculator ALPB SCF stabilization; seven complete molecular Hessians, two directions and four displacement sizes; unchanged final convergence thresholds.",
-  "calculator_before_sha256": "ba49923d8dcb6b424d95ded4dd255161aac9c3178bd5283f4ce60d5189d26112",
-  "calculator_after_sha256": "69ad0d45c80911b188aafc1e13a11e2f05f4b42a567500317d5cf15c74bc497c",
+  "scope": "Dense ALPB SCF stabilization only; sparse DIIS is explicitly excluded. Seven canonical molecular Hessians, two directions and four displacement steps verified with unchanged final tolerances.",
+  "calculator_before_sha256": "69ad0d45c80911b188aafc1e13a11e2f05f4b42a567500317d5cf15c74bc497c",
+  "calculator_after_sha256": "172592ea23e83695bee1cc73a6ababbdd60b8a413b1e7f03323dbe5859011c19",
   "energy_tolerance_hartree": 1e-13,
   "mixer_tolerance": 1e-12,
   "temperature_kelvin": 0,
@@ -16,5 +16,6 @@
   ],
   "maximum_error_at_000075": 2.345126024483335e-07,
   "maximum_richardson_error_at_000075": 1.6374113454009631e-09,
-  "runtime_note": "The qualified numerical dependencies are fingerprinted in runtime.json. The calculator module is explicitly replaced by the canonical source identified here; this is not a claim that the matched timing profile equals the default source tree."
+  "runtime_note": "The qualified numerical dependencies are fingerprinted in runtime.json. The calculator module is explicitly replaced by the canonical source identified here; this is not a claim that the matched timing profile equals the default source tree.",
+  "dense_domain_only": true
 }
