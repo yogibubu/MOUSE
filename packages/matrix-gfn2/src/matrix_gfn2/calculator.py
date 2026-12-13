@@ -1138,7 +1138,7 @@ class GFN2Calculator:
         are contracted separately by the analytic NN gradient/Hessian path.
         """
         overlay = self._nn_development_overlay
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import build_nn_parameter_state
         state = build_nn_parameter_state(
             self.atomic_numbers, self.parameters,
@@ -1242,10 +1242,10 @@ class GFN2Calculator:
             if relocate_basis or not use_fused_context
             else self._basis_template
         )
-        # Lo screening riguarda solo i prodotti AO locali; SCC e D4
-        # mantengono le interazioni a lungo raggio previste dal modello.
-        # Un unico raggio conservativo evita il salto del modello a 512 AO.
-        # I prodotti con primitive più diffuse ricevono un dominio maggiore.
+        # Screen only local atomic-orbital products. SCC and D4 retain
+        # the long-range interactions required by the model.
+        # Use one conservative radius, avoiding a model change at 512 orbitals.
+        # Use a larger region for products containing more diffuse primitives.
         ao_pair_cutoff_bohr = max(
             20.0, 20.0 * np.sqrt(0.16614291148416 / self._minimum_primitive_exponent),
         )
@@ -2721,8 +2721,8 @@ class GFN2Calculator:
             if cpu_predictor is not None and cpu_predictor.begin_cycle(
                 convergence_residuals[-1] if convergence_residuals else None
             ):
-                # La rifinitura FP64 ricostruisce un sottospazio Pulay
-                # indipendente dagli errori di arrotondamento del predittore.
+                # Build a fresh Pulay space for the double-precision refinement,
+                # independent of rounding errors in the prediction steps.
                 fock_history.clear()
                 error_history.clear()
                 density_output_history.clear()
@@ -3174,9 +3174,9 @@ class GFN2Calculator:
                         d4_models, d4_parameters, prepared=d4_prepared,
                     )
                 )
-                # La superficie di libreria compatibile con tblite usa il
-                # suo raggio ATM di 25 bohr; il calcolatore molecolare conserva
-                # il proprio profilo storico. Il termine neutro non entra nello SCC.
+                # The tblite-compatible calculation uses its 25-bohr cutoff
+                # for three-body dispersion. The molecular calculator keeps
+                # its existing settings. The neutral term does not enter SCC.
                 reference_atm_cutoff = getattr(self, "_reference_atm_cutoff_bohr", None)
                 needs_reference_cutoff = (
                     reference_atm_cutoff is not None
@@ -3685,7 +3685,7 @@ class GFN2Calculator:
         retain_projectors: bool = False,
     ) -> GFN2Result:
         """Closed-shell, gapped, end-to-end localized SCF route."""
-        # Questi solutori opzionali non servono al percorso denso.
+        # These optional solvers are not needed for dense calculations.
         from .sparse_lmo import (
             build_sparse_lewis_orbital_seed, sparse_local_orbital_sweep,
             sparse_projector_from_local_orbitals, oracle_carbonyl_pi_bonds,
@@ -5889,7 +5889,7 @@ class GFN2Calculator:
                 "cpscf_maximum_iterations": cpscf_maximum_iterations,
                 "degeneracy_tolerance_hartree": degeneracy_tolerance_hartree,
             }
-            # Il pool non serve al normale calcolo energia-gradiente.
+            # The workspace pool is not needed for ordinary energy and gradient calls.
             from concurrent.futures import ProcessPoolExecutor
 
             with ProcessPoolExecutor(
@@ -6677,7 +6677,7 @@ class GFN2Calculator:
         state = fixed.orbital_state
         if not fixed.converged or state is None:
             raise RuntimeError("NN H0 CPSCF requires a converged retained SCF state")
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import analytic_h0_head_adjoints, build_nn_parameter_state
         parameters = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
@@ -6730,7 +6730,7 @@ class GFN2Calculator:
         state = fixed.orbital_state
         if not fixed.converged or state is None:
             raise RuntimeError("NN SCC CPSCF requires a converged retained SCF state")
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import analytic_scc_parameter_fock_direction, build_nn_parameter_state
         parameters = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
@@ -6787,7 +6787,7 @@ class GFN2Calculator:
         state = fixed.orbital_state
         if not fixed.converged or state is None:
             raise RuntimeError("NN AES/D4 CPSCF requires a converged retained SCF state")
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import analytic_aes_parameter_moment_potential_direction, build_nn_parameter_state
         parameters = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
@@ -6887,7 +6887,7 @@ class GFN2Calculator:
         state = fixed.orbital_state
         if not fixed.converged or state is None:
             raise RuntimeError("NN exponent CPSCF requires a converged retained SCF state")
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import build_nn_parameter_state
         parameters = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
@@ -7033,7 +7033,7 @@ class GFN2Calculator:
             self.atomic_numbers, positions,
             charge=float(self.charge), unpaired=float(self.multiplicity - 1),
         )
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import analytic_rcov_coordination_jacobian, build_nn_parameter_state
         parameters = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         jacobian, _ = analytic_rcov_coordination_jacobian(positions, parameters)
@@ -7142,7 +7142,7 @@ class GFN2Calculator:
         )
         if not fixed.converged or fixed.orbital_state is None:
             raise RuntimeError("SCC head response requires a converged retained SCF state")
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import analytic_scc_head_adjoint_directional, build_nn_parameter_state
         state = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
@@ -7198,7 +7198,7 @@ class GFN2Calculator:
             raise RuntimeError("AES/D4 head response requires a converged retained SCF state")
         if worker._post_scf_pair_integrals is None or worker._active_coordination is None:
             raise RuntimeError("AES/D4 head response requires multipole integrals and CN")
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import analytic_aes_head_adjoint_directional, build_nn_parameter_state
         state = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
@@ -7300,7 +7300,7 @@ class GFN2Calculator:
         orbital_state = fixed.orbital_state
         if not fixed.converged or orbital_state is None:
             raise RuntimeError("NN exponent adjoint response requires converged SCC")
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import analytic_aes_parameter_moment_potential_direction, analytic_h0_head_adjoints, analytic_scc_parameter_fock_direction, build_nn_parameter_state
         state = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         basis = build_molecular_basis(
@@ -7609,7 +7609,7 @@ class GFN2Calculator:
         orbital_state = fixed.orbital_state
         if not fixed.converged or orbital_state is None:
             raise RuntimeError("NN exponent geometry response requires converged SCC")
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import build_nn_parameter_state
         state = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         context = worker._prepare_density_response_gradient_context(orbital_state)
@@ -7919,7 +7919,7 @@ class GFN2Calculator:
         )
         if not fixed.converged:
             raise RuntimeError("NN-xTB SCC did not converge for parameter response")
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import analytic_aes_head_adjoints, analytic_h0_head_adjoints, analytic_rcov_head_adjoints, analytic_repulsion_head_adjoints, analytic_scc_hardness_head_adjoints, analytic_third_order_head_adjoints, build_nn_parameter_state
         state = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         direct_adjoints = analytic_repulsion_head_adjoints(
@@ -8083,7 +8083,7 @@ class GFN2Calculator:
         shifts = self.nn_overlay.matrix_parameter_shifts(
             self.atomic_numbers, positions, charge=charge, unpaired=unpaired,
         )
-        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        # Load neural-network response routines only when they are needed.
         from .nn_xtb_parameters import analytic_repulsion_head_adjoints, build_nn_parameter_state
         state = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         head_names = tuple(name for name in
@@ -8768,7 +8768,7 @@ class GFN2Calculator:
             result = worker.evaluate(coordinates, **evaluation_options)
             return finalize(result)
 
-        # Il pool non serve al normale calcolo energia-gradiente.
+        # The workspace pool is not needed for ordinary energy and gradient calls.
         from concurrent.futures import ThreadPoolExecutor
 
         with ThreadPoolExecutor(max_workers=count) as executor:
@@ -9508,9 +9508,9 @@ def _annealed_scf_temperature(
         raise ValueError("frontier gap must be nonnegative")
     if not enabled:
         return target
-    # Un gap aperto permette di evitare la fase a temperatura elevata,
-    # ma non autorizza a cambiare la temperatura richiesta. Anche piccole
-    # frazioni di occupazione devono essere coerenti fra SCC e gradiente.
+    # A sufficient orbital gap allows us to skip the high-temperature stage,
+    # while keeping the requested temperature. Even small fractional
+    # occupations must be consistent between SCC and gradient evaluation.
     if gap >= 1.0e-2:
         return target
     if cycle <= 4:
@@ -9624,7 +9624,7 @@ def _bond_orders(
 __all__ = ["GFN2Calculator", "GFN2EnergyGradientResult", "GFN2Result"]
 
 
-# Compatibilità dei vecchi accessi espliciti al modulo del calcolatore.
+# Keep existing direct imports from the calculator module working.
 _OPTIONAL_NN_RESPONSE_NAMES = frozenset(['analytic_aes_head_adjoint_directional', 'analytic_aes_head_adjoints', 'analytic_aes_parameter_moment_potential_direction', 'analytic_h0_head_adjoints', 'analytic_rcov_coordination_jacobian', 'analytic_rcov_head_adjoints', 'analytic_repulsion_head_adjoints', 'analytic_scc_hardness_head_adjoints', 'analytic_scc_head_adjoint_directional', 'analytic_scc_parameter_fock_direction', 'analytic_third_order_head_adjoints', 'build_nn_parameter_state'])
 
 def __getattr__(name):

@@ -1,11 +1,11 @@
-"""Predittore SCC con passaggio adattivo alla precisione finale FP64."""
+"""SCC prediction with an adaptive switch to double precision."""
 from __future__ import annotations
 import os
 import sys
 import numpy as np
 
 class DenseSCCPredictor:
-    """Separa previsione, osservazione della convergenza e certificazione finale."""
+    """Keep prediction, convergence monitoring and final checks separate."""
     @staticmethod
     def available() -> bool:
         requested=os.environ.get('MATRIX_GFN2_CPU_SCC_PREDICTOR','auto')
@@ -36,8 +36,8 @@ class DenseSCCPredictor:
                 self._close('residual_reaches_fp32_handoff_region')
             elif (len(self._residuals)>=3 and self._residuals[-1]>=self._residuals[-2]
                     and self._residuals[-2]>=self._residuals[-3]):
-                # Due passi senza riduzione del residuo richiedono FP64,
-                # anziché consumare il numero massimo di passi FP32.
+                # Switch to double precision after two steps without a smaller residual,
+                # rather than using all the allowed single-precision steps.
                 self._close('residual_stagnation')
         if self.used_cycles>=self.maximum_cycles:self._close('maximum_predictor_cycles')
         self.active=not self._closed
@@ -49,8 +49,8 @@ class DenseSCCPredictor:
         occupied=self._occupied
         if occupied is None or not 0<occupied<len(values):return
         self._gap=float(values[occupied]-values[occupied-1])
-        # Il residuo degli autovettori è valutato nell'aritmetica finale.
-        # È un indicatore per scegliere la precisione, non una certificazione SCC.
+        # Check the eigenvector residual in double precision.
+        # Use it to choose precision; the final SCC checks are still required.
         columns=slice(max(0,occupied-2),min(len(values),occupied+2))
         c=vectors[:,columns];sc=self._metric@c
         residual=fock@c-sc*values[columns]
@@ -72,8 +72,8 @@ class DenseSCCPredictor:
         if self.used_cycles==0 or (self._residuals and self._residuals[-1]<1e-2):
             self._observe_frontier(fock,values,vectors)
         if self._density_noise >= 1e-3:
-            # Non consegna alla SCC una densità FP32 già meno affidabile
-            # della regione in cui è previsto il passaggio a FP64.
+            # Do not pass a single-precision density to SCC if it is already less
+            # accurate than the threshold for switching to double precision.
             self._close('fp32_spectral_uncertainty')
             self.active = False
             return None

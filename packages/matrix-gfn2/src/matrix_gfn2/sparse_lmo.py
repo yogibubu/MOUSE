@@ -73,7 +73,7 @@ def local_orbital_support_mask(
             or radius_angstrom <= 0.0 or not np.all(np.isfinite(centers))):
         raise ValueError("invalid LMO support geometry")
     atom_orbitals = [np.flatnonzero(atoms == atom) for atom in range(len(xyz))]
-    # La ricerca spaziale serve solo alla costruzione di questo supporto locale.
+    # The spatial search is needed only to build this local orbital region.
     from scipy.spatial import cKDTree
 
     neighbors = cKDTree(xyz).query_ball_point(centers, radius_angstrom)

@@ -1,9 +1,8 @@
-"""Assemblaggio a oggetti della derivata prima TDA a guscio chiuso.
+"""Build closed-shell TDA first derivatives from separate objects.
 
-Spazio orbitale, popolazioni, contributi all'interazione e selezione delle
-configurazioni hanno responsabilità distinte. Le firme pubbliche restano in
-stda.py; le equazioni e l'ordine delle contrazioni sono quelli preesistenti.
-"""
+Orbital space, populations, interactions and configuration selection each
+have a separate role. Public functions remain in stda.py. The equations
+and the order of the matrix operations are unchanged."""
 from __future__ import annotations
 from dataclasses import dataclass
 import numpy as np
@@ -14,7 +13,7 @@ from ._tda_response_parameters import STDAResponseParameters
 
 @dataclass(frozen=True)
 class ClosedShellFirstDerivativeSpace:
-    """Rettangolo parentale e mappa della selezione accettata."""
+    """The parent orbital rectangle and the accepted configuration selection."""
     occupied: np.ndarray
     virtual: np.ndarray
     configuration_occupied: np.ndarray
@@ -65,7 +64,7 @@ class ClosedShellFirstDerivativeSpace:
 
 
 class ClosedShellTDAFirstDerivative:
-    """Costruisce A e dA/dR, mantenendo selezione e correzione diagonale coerenti."""
+    """Build A and dA/dR with the same selection and diagonal correction."""
 
     def __init__(self, state, result, overlap_derivative, coefficient_derivative,
                  orbital_energy_derivative, *, spectral_range_ev=7.0,
@@ -88,8 +87,8 @@ class ClosedShellTDAFirstDerivative:
         return self._selected_matrix(response, response_derivative, diagonal, diagonal_derivative, shift_model)
 
     def _interaction(self, populations):
-        # Ogni interazione contiene le due risposte delle popolazioni e quella
-        # esplicita della distanza; nessuno dei tre termini è congelato.
+        # Each interaction includes both population responses and the explicit
+        # distance derivative. All three terms are differentiated.
         from .stda import _screened_kernel_with_derivative
         state = self.state
         expected = (len(state.atomic_numbers), 3, state.nao, state.nao)
@@ -131,8 +130,8 @@ class ClosedShellTDAFirstDerivative:
         energies = np.asarray(self.state.orbital_energies_hartree)
         de = self.orbital_response.energies
         qia, dqia = populations.occupied_virtual, populations.occupied_virtual_derivative
-        # Lo shift costante ha derivata nulla. Gli shift dipendenti dalle
-        # popolazioni conservano invece tutti i termini della regola della catena.
+        # A constant shift has zero derivative. For population-dependent shifts,
+        # keep every contribution from the chain rule.
         gaps = energies[configuration_virtual] - energies[configuration_occupied]
         gap_derivative = (
             de[:, :, configuration_virtual] - de[:, :, configuration_occupied]
@@ -188,8 +187,8 @@ class ClosedShellTDAFirstDerivative:
         configuration_virtual = self.space.configuration_virtual
         spectral_range_ev = self.spectral_range_ev
         maximum_configuration_energy_ev = self.maximum_configuration_energy_ev
-        # Il downfolding è parte dell'energia: si differenziano sia gli
-        # accoppiamenti sia i denominatori nello spazio escluso fissato.
+        # The excluded-space correction is part of the energy. Differentiate both
+        # the couplings and the denominators, keeping the excluded space fixed.
         primary = selected[: result.primary_count]
         included = selected[result.primary_count :]
         threshold = float(spectral_range_ev) / HARTREE_TO_EV

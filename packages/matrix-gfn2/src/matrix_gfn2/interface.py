@@ -86,8 +86,8 @@ class Calculator:
             temperature_kelvin=float(temperature_kelvin),
             device=device,
         )
-        # Questa API riproduce il profilo numerico di tblite, compreso
-        # il raggio del termine ATM. L'API molecolare resta separata.
+        # These calls use the same numerical settings as tblite, including
+        # the three-body dispersion cutoff. Molecular calls keep their own settings.
         self._calculator._reference_atm_cutoff_bohr = 25.0
         self._positions = np.empty((len(self._atoms), 3), dtype=float)
         self._verbosity = 0

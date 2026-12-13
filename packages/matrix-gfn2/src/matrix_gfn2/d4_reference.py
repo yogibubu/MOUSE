@@ -26,8 +26,8 @@ def load_d4_reference_models() -> tuple[D4AtomModel, ...]:
     root = files("matrix_gfn2").joinpath("data")
     prepared = root.joinpath("d4-prepared.json")
     if prepared.is_file():
-        # I valori preelaborati sono identici al lettore originale; entrambe
-        # le rappresentazioni sono verificate prima di usare la copia veloce.
+        # The prepared values match those from the original reader. Check both
+        # representations before using the faster copy.
         content = prepared.read_bytes()
         if sha256(content).hexdigest() != _PREPARED_D4_SHA256:
             raise RuntimeError("D4 prepared table checksum mismatch")

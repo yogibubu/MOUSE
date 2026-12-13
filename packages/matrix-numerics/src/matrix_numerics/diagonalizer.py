@@ -11,8 +11,8 @@ import numpy as np
 
 DEFAULT_GPU_MIN_SIZE = 128
 DEFAULT_NUMPY_MAX_SIZE = 96
-# Lo spettro completo usa divide-and-conquer anche nelle matrici molecolari
-# intermedie; i sottoinsiemi conservano il percorso MRRR.
+# Use divide-and-conquer for the full spectrum, including medium-sized
+# molecular matrices. Keep MRRR when only some eigenvalues are requested.
 DEFAULT_CPU_EVD_MAX_SIZE = 4096
 GPU_BACKENDS = ("cupy", "torch-cuda", "torch-mps")
 CPU_BACKENDS = ("scipy", "numpy")
@@ -350,8 +350,8 @@ def _cupy_backend() -> DiagonalizerBackend:
 
 
 def _torch_cuda_backend() -> DiagonalizerBackend:
-    # Su macOS non esiste un backend CUDA utilizzabile da questo solutore;
-    # importare PyTorch per confermarlo penalizza inutilmente il primo calcolo.
+    # This solver cannot use CUDA on macOS. Avoid loading PyTorch
+    # just to confirm that, since it delays the first calculation.
     if sys.platform == "darwin":
         return DiagonalizerBackend(
             "torch-cuda", False, accelerated=True, device="cuda",
@@ -380,8 +380,8 @@ def _torch_cuda_backend() -> DiagonalizerBackend:
 
 
 def _torch_mps_backend() -> DiagonalizerBackend:
-    # Questa API richiede float64: il risultato non dipende dalla presenza
-    # di un dispositivo MPS e non richiede il caricamento del runtime Torch.
+    # These calls require double precision and do not depend on an MPS
+    # device. There is no need to load PyTorch here.
     return DiagonalizerBackend(
         "torch-mps", False, accelerated=True, device="mps",
         reason="MPS lacks float64 required by the scientific diagonalizer",

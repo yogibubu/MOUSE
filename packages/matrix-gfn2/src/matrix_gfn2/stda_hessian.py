@@ -13,8 +13,8 @@ from .stda import grimme_xtb_stda, closed_shell_stda_matrix_derivative
 from ._sf_tda_mixed_matrix import MixedSpinFlipHamiltonian
 
 
-# L'assemblaggio scientifico è separato dall'operatore Hessiano. La firma
-# privata resta disponibile per gli script di qualificazione già esistenti.
+# Build the electronic derivatives separately from the Hessian operator.
+# Keep the existing private function available to the validation scripts.
 from ._stda_mixed_matrix import MixedSTDAHamiltonian, lowdin_square_root
 
 _square_root = lowdin_square_root
@@ -67,11 +67,10 @@ class _ContractedSTDAKernel:
 
 
 class _MolecularHessianActions:
-    """Interfaccia comune alle Hessiane molecolari, indipendente dal tipo di spin.
+    """A common molecular Hessian interface for both spin treatments.
 
-    Le sottoclassi costruiscono il proprio operatore e le derivate prime nello
-    spazio di configurazioni corretto. La delega mantiene le API preesistenti.
-    """
+    Each subclass builds its operator and first derivatives in the appropriate
+    configuration space. Existing public calls remain available."""
 
     derivative_route = "analytic molecular mixed CPSCF and TDA eigenvector response"
 
@@ -104,7 +103,7 @@ class _MolecularHessianActions:
 
 
 class MolecularSTDAHessian(_MolecularHessianActions):
-    """Hessiana totale a guscio chiuso con risposta analitica ispezionabile."""
+    """The complete closed-shell Hessian with accessible analytic response data."""
 
     derivative_route = "analytic molecular mixed CPSCF and TDA eigenvector response"
 
@@ -203,8 +202,8 @@ class MolecularSTDAHessian(_MolecularHessianActions):
     def _mixed_matrix(self, direction, *, root_amplitude=None):
         v = np.asarray(direction, dtype=float).reshape(self.state.coordinates_bohr.shape)
         orbital = self.molecular_response.direction(v)
-        # Il tangente cartesiano è esplicito: la derivata dell'overlap non
-        # permette di ricostruire la sua componente di traslazione.
+        # Supply the Cartesian displacement directly; the overlap derivative
+        # does not determine its translation component.
         from types import SimpleNamespace
 
         response = SimpleNamespace(
@@ -253,12 +252,12 @@ class MolecularSTDAHessian(_MolecularHessianActions):
 
 
 def _spin_flip_matrix(state, selected, policy, orbital, direction):
-    # Firma mantenuta per gli script che verificano separatamente l'assemblaggio.
+    # Keep this function signature for scripts that check matrix assembly.
     return MixedSpinFlipHamiltonian(state, selected, policy, orbital, direction).build()
 
 
 class MolecularSFTDAHessian(_MolecularHessianActions):
-    """Collega la risposta molecolare rilassata alla Hessiana spin-flip."""
+    """Connect relaxed molecular response to the spin-flip Hessian."""
 
     def __init__(
         self,
@@ -319,8 +318,8 @@ class MolecularSFTDAHessian(_MolecularHessianActions):
         self.matrix = matrix.v
         _check_roots(self.matrix, self.excited)
         self.diagnostics = []
-        # Il risultato spin-flip ha selection_reference, non la selezione
-        # closed-shell. Nessuna contrazione del rettangolo singoletto si applica.
+        # Spin-flip results use selection_reference rather than the closed-shell
+        # selection. Do not apply the closed-shell rectangular-space shortcut.
         size = self.selected.size
         self._first_derivative = self.first_derivative.reshape(-1, size, size)
         self._first_derivative.setflags(write=False)

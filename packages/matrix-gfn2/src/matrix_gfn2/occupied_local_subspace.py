@@ -686,7 +686,7 @@ def relax_metric_occupied_subspace_lbfgs(
         derivative = 4.0 * residual @ state.inverse_metric
         return float(energy), np.asarray(derivative[mask], dtype=float)
 
-    # Il solutore opzionale serve solo a questo rilassamento locale.
+    # The optional solver is needed only for this local relaxation.
     from scipy.optimize import minimize
 
     optimized = minimize(

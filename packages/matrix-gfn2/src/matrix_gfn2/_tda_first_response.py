@@ -1,10 +1,9 @@
-"""Dati di risposta e popolazioni comuni alle derivate prime TDA.
+"""Response data and populations shared by TDA first derivatives.
 
-Gli assi iniziali delle derivate sono (atomo, componente cartesiana).
-Le coordinate sono in bohr; le energie e le derivate energetiche sono
-rispettivamente in hartree e hartree/bohr. La risposta orbitale è fornita dal
-chiamante: questa classe non sostituisce una risposta rilassata con una congelata.
-"""
+The leading derivative axes are (atom, Cartesian component). Coordinates
+are in bohr, energies in hartree, and energy derivatives in hartree/bohr.
+Orbital response is supplied by the calling routine; this class does not
+replace relaxed response with frozen orbitals."""
 
 from __future__ import annotations
 
@@ -15,7 +14,7 @@ import numpy as np
 
 @dataclass(frozen=True)
 class OrbitalFirstResponse:
-    """Derivate dell'overlap, dei coefficienti e delle energie orbitali."""
+    """Derivatives of overlap, orbital coefficients and orbital energies."""
 
     overlap: np.ndarray
     coefficients: np.ndarray
@@ -35,8 +34,8 @@ class OrbitalFirstResponse:
 
     @classmethod
     def spin_flip(cls, state, overlap, fock, coefficients):
-        # Il termine di Pulay deriva dal problema agli autovalori generalizzato.
-        # Fock deve già contenere la risposta elettronica richiesta dal chiamante.
+        # The Pulay term comes from the generalized eigenvalue equation.
+        # The supplied Fock derivative must already include the electronic response.
         c = state.coefficients
         de = np.einsum("pi,...pq,qi->...i", c, fock, c, optimize=True)
         de -= np.einsum(
@@ -48,15 +47,15 @@ class OrbitalFirstResponse:
 
 @dataclass(frozen=True)
 class LowdinFirstResponse:
-    """Coefficienti ortogonalizzati e loro risposta, con entrambi i termini."""
+    """Orthogonalized coefficients and their response, including both terms."""
 
     coefficients: np.ndarray
     derivative: np.ndarray
 
     @classmethod
     def from_orbitals(cls, state, response):
-        # Si riusa il kernel di Frechet già verificato, senza differenziare
-        # separatamente gli autovettori dell'overlap in presenza di degenerazioni.
+        # Reuse the checked Frechet derivative instead of differentiating
+        # individual overlap eigenvectors when eigenvalues are degenerate.
         from .sf_tda_gradient import _square_root_frechet_derivatives
 
         root, derivative_root = _square_root_frechet_derivatives(state.overlap, response.overlap)
@@ -68,13 +67,13 @@ class LowdinFirstResponse:
         return cls(lowdin, derivative)
 
     def same_orbital_populations(self, state, orbitals):
-        """Restituisce popolazioni (atomo, p, q) e derivate (R, atomo, p, q)."""
+        """Return populations (atom, p, q) and derivatives (R, atom, p, q)."""
         from .sf_tda_gradient import _pair_populations
 
         return _pair_populations(self.coefficients, state.ao_atom, orbitals, self.derivative)
 
     def transition_populations(self, state, occupied, virtual):
-        """Popolazioni per la lista esplicita di coppie occupato--virtuale."""
+        """Populations for the supplied list of occupied-virtual orbital pairs."""
         atoms = len(state.atomic_numbers)
         values = np.empty((len(occupied), atoms), dtype=float)
         derivatives = np.empty((*self.derivative.shape[:2], len(occupied), atoms), dtype=float)
@@ -94,7 +93,7 @@ class LowdinFirstResponse:
 
 @dataclass(frozen=True)
 class ClosedShellFirstPopulations:
-    """Tre blocchi di popolazioni e derivate con l'atomo sull'ultimo asse."""
+    """Three population blocks with the atom index on the last axis."""
 
     occupied_virtual: np.ndarray
     occupied_virtual_derivative: np.ndarray
@@ -115,7 +114,7 @@ class ClosedShellFirstPopulations:
 
 @dataclass(frozen=True)
 class SpinFlipFirstPopulations:
-    """Blocchi alpha occupati e beta virtuali, con l'atomo prima degli orbitali."""
+    """Occupied-alpha and virtual-beta blocks, with atoms before orbital indices."""
 
     occupied: np.ndarray
     occupied_derivative: np.ndarray

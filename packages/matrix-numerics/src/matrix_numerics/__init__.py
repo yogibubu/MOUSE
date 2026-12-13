@@ -1,11 +1,10 @@
-"""Shared numerical kernels and compute-backend selection for MATRIX.
+"""Shared numerical routines and choice of computing method for MATRIX.
 
-Gli oggetti pubblici vengono importati solo quando richiesti. Una chiamata
-al diagonalizzatore non deve caricare anche tutti i solutori opzionali.
-"""
+Load public objects only when requested. Diagonalizing a matrix does not
+need to load every optional solver."""
 from importlib import import_module as _import_module
 
-# La tabella conserva anche gli alias storici e la posizione dei simboli.
+# Keep the existing alternative names and the source of each public object.
 _EXPORTS = {
     'ALLOWED_FINITE_DIFFERENCE_STENCILS': ('finite_difference', 'ALLOWED_FINITE_DIFFERENCE_STENCILS'),
     'AdaptiveRankCertificate': ('linear_algebra', 'AdaptiveRankCertificate'),
@@ -100,7 +99,7 @@ __all__ = [
 
 
 def __getattr__(name):
-    """Carica il modulo proprietario al primo accesso e conserva l'oggetto."""
+    """Load the owning module on first use and keep the resulting object."""
     try:
         module, symbol = _EXPORTS[name]
     except KeyError:
@@ -111,5 +110,5 @@ def __getattr__(name):
 
 
 def __dir__():
-    # Gli strumenti di introspezione vedono l'API anche prima del caricamento.
+    # Show the public names before their modules are loaded.
     return sorted(set(globals()) | set(_EXPORTS))

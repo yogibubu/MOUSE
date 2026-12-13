@@ -1,4 +1,4 @@
-"""Parametri numerici comuni all'assemblaggio TDA e alle sue derivate."""
+"""Numerical parameters shared by TDA matrix assembly and derivatives."""
 from dataclasses import dataclass
 from .sf_tda import HARTREE_TO_EV
 
@@ -6,12 +6,11 @@ PERTURBATIVE_DENOMINATOR_REGULARIZER_HARTREE = 1e-10
 
 @dataclass(frozen=True)
 class STDAResponseParameters:
-    """Costanti del modello preesistente, rese esplicite senza modificarle.
+    """Make the existing model constants explicit without changing them.
 
-    Le soglie sulle occupazioni distinguono orbitali pieni e vuoti. Non sono
-    tolleranze del risolutore. Il piccolo termine nel denominatore conserva la
-    regolarizzazione già impiegata nel downfolding di energia e gradiente.
-    """
+    Occupation thresholds distinguish filled and empty orbitals; they are
+    not solver tolerances. The small denominator term retains the existing
+    regularization in excluded-space energy and gradient corrections."""
 
     occupied_threshold: float = 1.99
     virtual_threshold: float = 0.01

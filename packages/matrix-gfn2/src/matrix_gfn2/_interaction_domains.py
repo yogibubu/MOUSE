@@ -1,15 +1,14 @@
-"""Domini delle interazioni molecolari: l'elettrostatica resta a lungo raggio."""
+"""Molecular interaction regions with long-range electrostatics retained."""
 from dataclasses import dataclass
 import numpy as np
 
 @dataclass(frozen=True)
 class MolecularPairDomain:
-    """Sfera di ricerca che comprende tutte le coppie della molecola finita.
+    """A search sphere containing every pair in a finite molecule.
 
-    La diagonale del parallelepipedo è un limite superiore al diametro.
-    Il margine evita di perdere coppie sul bordo per arrotondamento numerico.
-    Non introduce una nuova distanza di troncamento dell'elettrostatica.
-    """
+    The bounding-box diagonal is an upper bound on the molecular diameter.
+    A small margin keeps boundary pairs despite rounding. This search radius
+    does not introduce an electrostatic cutoff."""
     cutoff_bohr: float
 
     @classmethod

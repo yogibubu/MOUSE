@@ -1,24 +1,22 @@
-"""Certificazione adattiva del dominio di algebra sparsa."""
+"""Enlarge the sparse matrix region until the accuracy checks pass."""
 from __future__ import annotations
 from dataclasses import dataclass
 import numpy as np
 from .locality import LocalityPolicy
 
 def sparse_projector_tolerance(requested_tolerance: float, mixer_tolerance: float) -> float:
-    """La precisione del proiettore deve sostenere il criterio SCF richiesto.
+    """Match projector accuracy to the requested SCF criterion.
 
-    La sola stazionarietà delle cariche non elimina un difetto fisso di
-    idempotenza: con SCF stretto esso limita la precisione delle forze.
-    """
+    Converged charges alone do not remove a fixed idempotency error.
+    Such an error limits force accuracy when the SCF criterion is tight."""
     return max(1.0e-13, min(requested_tolerance, 0.1 * mixer_tolerance))
 
 def sparse_overlap_tolerance(purification_tolerance: float, mixer_tolerance: float) -> float:
-    """Mantiene l'errore di ortogonalizzazione sotto quello elettronico richiesto.
+    """Keep orthogonalization error below the required electronic accuracy.
 
-    Un residuo fisso dell'overlap può dominare le derivate quando si stringe
-    il criterio SCF. Il margine di due ordini rende coerenti i due controlli;
-    il limite inferiore evita richieste inferiori alla precisione utilizzabile.
-    """
+    A fixed overlap error can dominate derivatives at tight SCF thresholds.
+    A margin of two orders of magnitude keeps these checks consistent;
+    the lower bound avoids requests beyond usable numerical precision."""
     return max(1.0e-13, min(1.0e-8, 0.01 * purification_tolerance, 0.01 * mixer_tolerance))
 
 @dataclass(frozen=True)
@@ -30,11 +28,10 @@ class SparseDomainAttempt:
     diagnostic: str = ""
 
 class CertifiedSparseDomain:
-    """Allarga il dominio quando la proiezione locale impedisce SP2.
+    """Enlarge the region if local projection prevents SP2 convergence.
 
-    La soglia richiesta non viene rilassata. Si conserva l'algebra sparsa,
-    fino al dominio completo se necessario e compatibile con la memoria.
-    """
+    Keep the requested threshold unchanged. Retain sparse calculations,
+    including all pairs if necessary and if memory allows."""
     def __init__(self, calculator, *, memory_budget_bytes: int):
         self.calculator = calculator
         self.memory_budget_bytes = int(memory_budget_bytes)
@@ -52,8 +49,8 @@ class CertifiedSparseDomain:
         calculator._last_sparse_routing["effective_purification_tolerance"] = sparse_projector_tolerance(
             calculator.solver_policy.purification_tolerance, calculator.scf_mixer_tolerance,
         )
-        # La diagonale del parallelepipedo è un limite superiore al diametro:
-        # raggiungerla include ogni coppia senza costruire distanze N x N.
+        # The bounding-box diagonal is an upper bound on the molecular diameter;
+        # using it includes every pair without storing an N x N distance array.
         complete_radius = float(np.linalg.norm(np.ptp(coordinates, axis=0))) + 1.0
         radius = max(20.0, float(getattr(calculator, "_sparse_certified_cutoff_bohr", 20.0)))
         limit = max(radius, complete_radius)
@@ -66,7 +63,7 @@ class CertifiedSparseDomain:
                 coordinates, calculator._basis_template.spherical_atom, policy,
             )
             pair_count = len(current.allowed_pairs)
-            # Stima conservativa coerente con il controllo di memoria del router.
+            # Use the same conservative memory estimate as the solver selection.
             estimated_bytes = 1024 * pair_count + 768 * 1024**2
             if estimated_bytes > self.memory_budget_bytes:
                 raise MemoryError("certified sparse-domain refinement exceeds the memory budget")
@@ -80,9 +77,9 @@ class CertifiedSparseDomain:
                 self.attempts.append(SparseDomainAttempt(radius, pair_count, current.fill_fraction, False, str(error)))
                 if radius >= limit:
                     raise
-                # Una proiezione a raggio fisso non conserva necessariamente
-                # lo spettro in [0,1] durante il polinomio SP2. Si aggiungono
-                # le coppie mancanti, anziché accettare o smorzare quel risultato.
+                # A fixed-radius projection can move eigenvalues outside [0,1]
+                # during SP2. Add the missing pairs instead of accepting
+                # or damping a result with this defect.
                 radius = min(limit, 2.0 * radius)
                 domains = None
                 continue

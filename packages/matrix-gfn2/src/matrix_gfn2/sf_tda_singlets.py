@@ -1,10 +1,9 @@
-"""Settore S=0 esatto nello spazio spin-flip selezionato.
+"""The exact S=0 sector within the selected spin-flip space.
 
-La proiezione definisce un problema variazionale distinto dal diagonalizzare
-l'Hamiltoniana non adattata e scegliere le radici per numero. Non completa
-lo spazio SF con ulteriori determinanti e non è una implementazione SA-SF-DFT.
-I singoletti risultanti sono certificati dagli operatori S+ e S- completi.
-"""
+Projection defines a variational singlet problem. This differs from
+diagonalizing the unadapted Hamiltonian and choosing states by number.
+It does not add determinants to the spin-flip space and is not SA-SF-DFT.
+Check the resulting singlets with the complete S+ and S- operators."""
 from dataclasses import dataclass
 import numpy as np
 from .sf_tda import (
@@ -114,19 +113,18 @@ def solve_singlets(state,policy):
 def derivative_matrices(calculator,state,result,policy):
     ds,_=calculator.ground_state_derivative_matrices(state).validated(state)
     response=calculator.ground_state_coupled_response(state)
-    # La base del settore di spin dipende solo dalle occupazioni e dagli
-    # indici congelati, non dalla geometria. dA_s = B^T dA B è quindi completo.
+    # The spin basis depends only on occupations and fixed orbital indices,
+    # not on geometry. Thus dA_s = B^T dA B includes the full derivative.
     data=_sf_tda_gradient_with_coefficient_response(state,result,ds,response.fock_derivative,
         response.coefficient_derivative,selection_policy=policy)
     return data.matrix_derivative_hartree_per_bohr
 
 
 class SpinAdaptedSFTDA:
-    """Interfaccia per le energie e le derivate nel settore singoletto esatto.
+    """Energies and derivatives in the exact singlet sector.
 
-    La selezione viene congelata esplicitamente con freeze(), restituendo un
-    nuovo oggetto. Non si modificano i parametri dello stato iniziale in uso.
-    """
+    freeze() fixes the selection by returning a new object. It does not
+    change the parameters of the state object already in use."""
 
     def __init__(self, selection_policy=None):
         self.selection_policy = selection_policy or SFTDASelectionPolicy(

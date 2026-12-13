@@ -756,7 +756,7 @@ def H_build(
         rep = globals().get("REPRESENTATION", "Ir")
 
     if str(reduction).upper() == 'S':
-        # dJ = d1, dK = d2 nel tuo schema
+        # Here dJ = d1 and dK = d2.
         return H_rot_watson_S(
             A, B, C, DJ, DJK, DK, dJ, dK, J,
             rep=rep, HJ=HJ, HJK=HJK, HKJ=HKJ, HK=HK, h1=h1, h2=h2, h3=h3
@@ -967,7 +967,7 @@ def _compute_Qrs(levels, T):
     oe_wt = float(globals().get("oeWt", 1.0))
     oo_wt = float(globals().get("ooWt", 1.0))
 
-    #TODO: Controlla per il simmetrico
+    # TODO: Check the symmetric case.
     def _spin_weight(species):
         if species == 'ee': return ee_wt
         if species == 'eo': return eo_wt
@@ -1227,8 +1227,8 @@ def build_mu_matrix_rep(Jl, Ju, axis_letter, rep="Ir"):
                 q = Ku - Kl
                 if abs(q) != 1:
                     continue
-                # x: antisimm => cambia segno tra q=+1 e q=-1
-                # y: simm    => stesso segno
+                # x: antisymmetric; changes sign between q=+1 and q=-1.
+                # y: symmetric; keeps the same sign.
                 if role == "x":
                     sign = (-1.0 if q == -1 else 1.0)
                 else: # "y"
@@ -1736,7 +1736,7 @@ def plot_stick_spectrum(df):
     plt.ylabel('Rel. intensity')
 
 # -------------------------------------------------------------
-# Asymmetric simulator (con HFS full-F se chi != 0)
+# Asymmetric simulator (full-F hyperfine structure when chi != 0)
 # -------------------------------------------------------------
 def _expectation(v, Op):
     """<v|Op|v> with v complex column vector."""

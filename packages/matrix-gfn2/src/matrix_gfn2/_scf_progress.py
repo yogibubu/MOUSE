@@ -1,4 +1,4 @@
-"""Controllo del passo SCC tramite il residuo usato per la convergenza."""
+"""Control the SCC step using the residual used to test convergence."""
 from dataclasses import dataclass
 
 
@@ -19,8 +19,8 @@ class SCFResidualProgress:
         if cycle < 3:
             return 0.5
         if self.previous is not None and self.current < self.previous:
-            # Un passo completo è ammesso solo nella regione già contrattiva.
-            # Restano attivi il controllo energetico e le soglie SCC originali.
+            # Allow a full step only when the iteration is already converging.
+            # Keep the energy check and the original SCC thresholds active.
             if (self.moment_criterion and self.current < 1.0e-2
                     and self.current < 0.7 * self.previous):
                 return 1.0

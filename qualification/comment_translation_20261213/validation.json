@@ -1,0 +1,173 @@
+{
+  "base_commit": "4ba04cd5a5dcb307d21b36f53852ed5aae98f7a0",
+  "files": [
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/__init__.py",
+      "before_sha256": "6fbc3b903904fd91c46bbaeef2bafb8c93f1187a5c098d785ffdfa9b7862900d",
+      "after_sha256": "89194f4e3ebb954e6d40f8b4acfd014b186b6a0e7fde96785989f23c16e25a7d",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_cpu_scc_predictor.py",
+      "before_sha256": "a9ed3a25ff1ab34cb14ca0a217d939eb52c612fbdfbfe14eac807ccf9d18a9f7",
+      "after_sha256": "e86178941ae3594236d18392fc41d5e01d7fc395c824126be8bb978ea31c896c",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_dense_commutator.py",
+      "before_sha256": "14516d0da5e4a96f5a51bd7fa92488cc361776b9b61accd4f7918fc12b7c9922",
+      "after_sha256": "ea8cd2e2a2a4d458254905c0a6b839865ca1ac55135fcf7e591bcc6b1047bf6b",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_dense_pulay.py",
+      "before_sha256": "44b7ab51cce40d1b053da34eca15777469e035f9ef63d9a4a0255cac20a4526b",
+      "after_sha256": "a2f78a9595f4731aa1402640e246a47e9bdbba5173af21c3231e75afbdac082f",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_gfn2_native.cpp",
+      "before_sha256": "59a84701a547a5e3a2db46655847bdb2cebe47867cbe3d17247fcbcaf7c75f34",
+      "after_sha256": "e895615fef48053466cac83e1cea8fb4b1b5c6e405cd8e4a0a7933dbc65f2774",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_interaction_domains.py",
+      "before_sha256": "8dad36f3b70a77085d523df1f8189b647761dda6888ed70f6f844e5c77282114",
+      "after_sha256": "919772beba4458e01c0ed2af5f5184504e6980a6912ec514388cf504e70a3187",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_scf_progress.py",
+      "before_sha256": "971039ad7235fe4ee49170afc106bb4c226ef3a528acc06853d5bd27cb1a2fcd",
+      "after_sha256": "bb548da2a0c224eab79298104612f0b5075fb12d6283906df5bc71509ccd5461",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_sf_tda_first_derivative.py",
+      "before_sha256": "1e8aeb5a6bfca5da198bbea18f9bad76cd8aa5645eec645497a6b891ddc13740",
+      "after_sha256": "5fe6e1ccf3b209a74d3b035326e81a134e0b6ccb3f5a40ef095d0087f015d5fd",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_sf_tda_mixed_matrix.py",
+      "before_sha256": "6689e02bf1d412e492e11e1bfa84b334117f48a5f29849820540c8763eaa7319",
+      "after_sha256": "ee55e21224c8b1054061767f0242f598f69b47b12a25c02875adce88afcc8591",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_sparse_domain_refinement.py",
+      "before_sha256": "97b9cd26f7729002d02d2fc5b8f054062c45d8bbe5d4c3a0f4d621d88149402d",
+      "after_sha256": "8f33471b19bf049ef080bc9d0aedc1271acf364362bddd853be45aeca44e28c2",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_stda_first_derivative.py",
+      "before_sha256": "5f425da34360f7a60ee360688cd98a07c922ba25d7911289bb4e2e4fc3df1223",
+      "after_sha256": "d52c43fe5a7e8fea64b9ede316063bdcdd6deaf7e3e9a11133a0a488166cd360",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_stda_mixed_matrix.py",
+      "before_sha256": "a7db36b2f939ee153061c6cd9d64c72fcaf93b2ea17123d18f9d904f0c255627",
+      "after_sha256": "f4718fca062f5b3600fdba0677d846b03a99b6d361673c11a294a9df55d3ee44",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_tda_first_response.py",
+      "before_sha256": "29d17e9d9cdcca07ab9bf4eae9e0ff0adc0c072cfffb745e5b48521fa9e1864b",
+      "after_sha256": "f1c86140ce7d322ee99bce3734f936d15e564f5d38bf42ae9ac81530473fe8a9",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/_tda_response_parameters.py",
+      "before_sha256": "119789de64eefbcb537ed2eb3b55c5eafa96436498041866deded3f5ef671b11",
+      "after_sha256": "7d8a248ce8a21c2efdd4a6f43ac5dcc9d1b98e84d95a135cf066f8333da36e23",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/calculator.py",
+      "before_sha256": "2732057efbb2823fd21d4a8260e57c3c4be03463fd8d23d63bbb20bd22ff9705",
+      "after_sha256": "ba49923d8dcb6b424d95ded4dd255161aac9c3178bd5283f4ce60d5189d26112",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/d4_reference.py",
+      "before_sha256": "2d7d24ca1dbed09d49ea40d39418f977786c2f45a1a3eb2c37f53eb76f8efe87",
+      "after_sha256": "b446fbd4e9a26fe384077e9214d03e43dae585781974715aca2f7cf348bf6d08",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/fragment_guess.py",
+      "before_sha256": "c8f88b149f560ef821414ed1609e69c991042ec6135e396e853776b5390e4a01",
+      "after_sha256": "bc8d55545cfbedeb47849187236a158d0a6fa6d09a7496622602de6e6ad30987",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/interface.py",
+      "before_sha256": "51fee0a58a22d4e19e6bb35a1803f334b164e1083cdc239cff89901e2337f31b",
+      "after_sha256": "03c0b281164a9a2d180ab1f9000865c5feadbf32619202c57b3af4c6ec7790e5",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/occupied_local_subspace.py",
+      "before_sha256": "f82efe25d4cb939abe9e76c4ebfd34f3f3b940e98224ec1f220fe973ea148056",
+      "after_sha256": "d31755c38987b9a27b65a3d2d212cff5f4982f14ec3a7beff07a9885bd566d1d",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/parameters.py",
+      "before_sha256": "96953466b75bdb41fc125150691819f4c5d5c00a26bf5719c91cbc7097269f15",
+      "after_sha256": "e35a6a6009899861e71289c1cf83f09cb49e31b9f7c447d018f5b0633cbab69a",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/sf_tda_singlets.py",
+      "before_sha256": "78d2858d3a864a714182c8b6aae2067b76f9401209fb6137b1b4b4e8b01dda5e",
+      "after_sha256": "46fe4dacda12a21d4759e7b094ddc0aedb92cf7ca5afc3e5fddf117533a5f707",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/sparse_lmo.py",
+      "before_sha256": "bea80aaaf4dbf45013444dfc496144808f901fdd27463f6e2c79dd20013fba8d",
+      "after_sha256": "0b85f80bae53ca0bad1970905d57f61c5158b2ff5bbaf3555c380e108ec329a4",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-gfn2/src/matrix_gfn2/stda_hessian.py",
+      "before_sha256": "5e8e2a43c1a7e393947462c9299e4636aaf27c8c9c7e3e03bab1ad6830bb5f44",
+      "after_sha256": "bec7f486920972c1e7dc903f96938bd20772e8030bc4be230bc117f455a3edde",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-link/src/matrix_link/mex.py",
+      "before_sha256": "bb2d4d96060749664bc46bf0b2409af16bf7a52dcb73d6d0da8e78d275a96e2c",
+      "after_sha256": "7a3b52560e26abe3b58b6a1ca2a4e1a60bd5a6abdaac02ac2302e692f95383ae",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-numerics/src/matrix_numerics/__init__.py",
+      "before_sha256": "86714beb9da55471603bcae7aaa232ffaec720fa093e2a7c35f058b9c11d4205",
+      "after_sha256": "aff1db7c4e455bf776232a83670459addb6caa2d3391429e5b625c0332e09c70",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-numerics/src/matrix_numerics/diagonalizer.py",
+      "before_sha256": "269b9d2e86d582b66614f6042fc97fc5c347266d2fcfbce99eeb832ee4c56fce",
+      "after_sha256": "4d5598e732999957ad4a56b8c6d9e065ed02514bc7ddefc8fe59780b753da6db",
+      "executable_content_unchanged": true
+    },
+    {
+      "file": "packages/matrix-rovib/src/matrix_rovib/vendor/wmsrot_engine.py",
+      "before_sha256": "32aadb5e16d3fced8fa50bec1feebfd848b741632aff9c7bc91f41e8b8d1c6d7",
+      "after_sha256": "01d887c54a9e7ed16e81bf81f9e102681994f367415932a62937d9502e6267d1",
+      "executable_content_unchanged": true
+    }
+  ],
+  "unique_comment_lines_translated": 99,
+  "docstrings_translated": 43,
+  "scope": "Current tracked production packages. Historical benchmark source copies remain unchanged.",
+  "validation": "Python syntax and AST unchanged after removing documentation strings; C++ content unchanged after removing line comments. No numerical calculations required.",
+  "comment_lines_translated": 122,
+  "italian_comment_scan_remaining_candidates": 0
+}

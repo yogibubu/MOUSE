@@ -74,8 +74,8 @@ def load_gfn2_parameters() -> GFN2ParameterSet:
     digest = sha256(raw).hexdigest()
     if digest != PARAMETER_SHA256:
         raise RuntimeError("GFN2 parameter table checksum mismatch")
-    # La copia preanalizzata elimina il parsing TOML all'avvio, conservando
-    # la verifica della tabella pubblicata e di tutti i valori binari.
+    # The prepared copy avoids reading the TOML text at startup. Still check
+    # the published table and the exact binary value of each parameter.
     prepared = files("matrix_gfn2").joinpath("data/gfn2-xtb-preparsed.json")
     if prepared.is_file():
         content = prepared.read_bytes()
@@ -86,7 +86,7 @@ def load_gfn2_parameters() -> GFN2ParameterSet:
             raise RuntimeError("GFN2 preparsed table refers to a different source")
         payload = cached["payload"]
     else:
-        # Una distribuzione priva della copia veloce conserva il lettore originale.
+        # Use the original reader if the faster copy is unavailable.
         import tomllib
 
         payload = tomllib.loads(raw.decode("utf-8"))

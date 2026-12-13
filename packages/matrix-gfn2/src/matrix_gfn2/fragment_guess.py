@@ -34,8 +34,8 @@ def covalent_components(
         return index
 
     if len(numbers):
-        # Riusa il generatore di coppie già presente nel motore elettronico.
-        # Il criterio geometrico è lo stesso della precedente ricerca spaziale.
+        # Reuse the pair generator already used for the electronic calculation.
+        # Keep the same geometric criterion as the existing spatial search.
         from .kernels import sparse_pair_geometry
 
         pairs = sparse_pair_geometry(

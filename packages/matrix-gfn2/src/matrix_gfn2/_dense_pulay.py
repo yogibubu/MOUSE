@@ -1,11 +1,11 @@
-"""Spazio di lavoro riutilizzabile per l'estrapolazione Pulay densa."""
+"""Reusable arrays for dense Pulay extrapolation."""
 from __future__ import annotations
 
 import numpy as np
 
 
 class DensePulayWorkspace:
-    """Conserva i prodotti scalari della storia e limita gli array temporanei."""
+    """Keep the stored residual inner products and limit temporary arrays."""
 
     def __init__(self) -> None:
         self._errors: tuple[np.ndarray, ...] = ()
@@ -18,8 +18,8 @@ class DensePulayWorkspace:
         count = len(focks)
         gram = np.empty((count, count))
         current = {}
-        # I residui inseriti nella storia sono copie immutabili. Tenere un
-        # riferimento agli array impedisce il riuso prematuro dei loro id.
+        # Stored residuals are fixed copies. Keeping a reference to each array
+        # prevents its identifier from being reused while it is still needed.
         for i, left in enumerate(errors):
             for j, right in enumerate(errors):
                 key = (id(left), id(right))
@@ -48,7 +48,7 @@ class DensePulayWorkspace:
                 or np.max(np.abs(coefficients)) > 8.0
                 or np.sum(np.abs(coefficients)) > 16.0):
             return focks[-1]
-        # La somma in sequenza evita la pila temporanea di tutte le Fock pesate.
+        # Add the weighted Fock matrices one at a time to save temporary storage.
         result = np.zeros_like(focks[0])
         if self._work is None or self._work.shape != result.shape:
             self._work = np.empty_like(result)

@@ -1,4 +1,4 @@
-"""Derivate prime spin-flip con risposta orbitale esplicita e selezione fissa."""
+"""Spin-flip first derivatives with orbital response and a fixed selection."""
 from __future__ import annotations
 import numpy as np
 from .sf_tda import (
@@ -10,7 +10,7 @@ from ._tda_response_parameters import PERTURBATIVE_DENOMINATOR_REGULARIZER_HARTR
 
 
 class SpinFlipTDAFirstDerivative:
-    """Assembla dA/dR nel sottospazio alpha occupato--beta virtuale."""
+    """Build dA/dR for occupied-alpha and virtual-beta orbitals."""
 
     def __init__(self, state, result, overlap_derivative, fock_derivative,
                  coefficient_derivative, *, selection_policy=None):
@@ -68,8 +68,8 @@ class SpinFlipTDAFirstDerivative:
 
     def _selected_derivative(self, response_matrix, response_derivative, full_diagonal, full_diagonal_derivative):
         policy, selected = self.policy, self.selected
-        # Le configurazioni escluse sono quelle della selezione centrale;
-        # anche la loro correzione perturbativa contribuisce alla derivata.
+        # Use the configurations excluded at the reference geometry;
+        # their perturbative correction also contributes to the derivative.
         primary = selected.parent_indices[: selected.primary_count]
         included = selected.parent_indices[selected.primary_count :]
         candidates = np.flatnonzero(
@@ -108,8 +108,8 @@ class SpinFlipTDAFirstDerivative:
     def _root_gradients(self, matrix_derivative):
         from .sf_tda_gradient import FrozenOrbitalSFTDAGradient
         result = self.result
-        # La stazionarietà delle ampiezze elimina la loro derivata esplicita,
-        # ma non la risposta orbitale e metrica già inclusa in dA/dR.
+        # Stationary amplitudes remove their explicit derivative,
+        # while dA/dR still includes the orbital and overlap response.
         root_gradients = np.einsum(
             "ri,...ij,rj->r...",
             result.amplitudes,

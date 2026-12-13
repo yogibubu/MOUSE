@@ -337,10 +337,10 @@ def optimize_meci(
                 if trial_residual < residual or energy_descent:
                     projection = np.eye(q.size) - trial_plane @ trial_plane.T
                     delta = candidate_q - position
-                    # La curvatura cercata è quella della seam. Il gradiente
-                    # proiettato precedente va trasportato nel nuovo tangente;
-                    # la differenza dei gradienti medi cartesiani omette la
-                    # variazione della normale e quindi la curvatura dei vincoli.
+                    # We need curvature along the crossing seam. Move the previous projected
+                    # gradient into the new tangent space before taking the difference.
+                    # Differences of Cartesian mean gradients alone miss changes in the normal
+                    # direction and therefore miss the curvature of the constraints.
                     delta_seam = trial_seam - projection @ seam
                     updated = _bfgs_update(model, projection @ delta, delta_seam)
                     return candidate_q, candidate, updated

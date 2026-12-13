@@ -1,11 +1,10 @@
 """Independent MATRIX implementation of the published GFN2-xTB model.
 
-Gli oggetti pubblici vengono importati solo quando richiesti. Un calcolo
-energia-gradiente non deve caricare anche tutti i moduli degli stati eccitati.
-"""
+Load public objects only when requested. An energy and gradient calculation
+does not need to load the excited-state modules."""
 from importlib import import_module as _import_module
 
-# La tabella conserva anche gli alias storici e la posizione dei simboli.
+# Keep the existing alternative names and the source of each public object.
 _EXPORTS = {
     'AdaptiveElectronicClusteringResult': ('beyond_pmm', 'AdaptiveElectronicClusteringResult'),
     'AnalyticDeltaSCFHessian': ('deltascf_analytic_hessian', 'AnalyticDeltaSCFHessian'),
@@ -934,7 +933,7 @@ __all__ = [
 
 
 def __getattr__(name):
-    """Carica il modulo proprietario al primo accesso e conserva l'oggetto."""
+    """Load the owning module on first use and keep the resulting object."""
     try:
         module, symbol = _EXPORTS[name]
     except KeyError:
@@ -945,13 +944,13 @@ def __getattr__(name):
 
 
 def __dir__():
-    # Gli strumenti di introspezione vedono l'API anche prima del caricamento.
+    # Show the public names before their modules are loaded.
     return sorted(set(globals()) | set(_EXPORTS))
 
 
-# Python associa automaticamente i sottomoduli al pacchetto. Alcuni nomi
-# storici designano invece una funzione omonima: conserva quell'API anche
-# quando il sottomodulo viene caricato indirettamente da un'altra funzione.
+# Python adds imported modules to the package. Some existing names
+# refer to functions with the same name. Keep those functions available
+# when another function imports the module.
 from types import ModuleType as _ModuleType
 import sys as _sys
 

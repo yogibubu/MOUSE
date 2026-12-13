@@ -1,9 +1,8 @@
-"""Derivate miste dell'Hamiltoniana spin-flip: popolazioni e spazio selezionato.
+"""Mixed derivatives of the spin-flip Hamiltonian.
 
-La politica di selezione fissa le configurazioni; i parametri del kernel
-fissano il modello elettronico. Entrambi restano distinti dal risolutore
-Hessiano. Le energie sono in hartree e le coordinate in bohr.
-"""
+The selection fixes the configurations; the interaction parameters define
+the electronic model. Both are separate from the Hessian solver.
+Energies are in hartree and coordinates are in bohr."""
 
 from __future__ import annotations
 
@@ -18,7 +17,7 @@ from .sf_tda import GRIMME_XTB_SF_STDA, grimme_stda_atomic_hardnesses
 
 @dataclass(frozen=True)
 class SpinFlipTransitionPopulations:
-    """Popolazioni per coppie di orbitali alpha occupati e beta virtuali."""
+    """Populations for pairs of occupied alpha and virtual beta orbitals."""
 
     occupied_occupied: Jet
     virtual_virtual: Jet
@@ -43,10 +42,10 @@ class SpinFlipTransitionPopulations:
 
 
 class MixedSpinFlipHamiltonian:
-    """Assembla valore, derivate prime e miste nello stesso spazio spin-flip."""
+    """Build values, first derivatives and mixed derivatives in one spin-flip space."""
 
-    # Regolarizzazione del denominatore perturbativo già presente nel modello;
-    # non è una tolleranza di convergenza né modifica la lista delle configurazioni.
+    # This denominator term belongs to the perturbative model;
+    # it is not a convergence threshold and does not change the configurations.
     downfolding_regularizer_hartree = 1e-10
 
     def __init__(self, state, selected, policy, orbital, direction):
@@ -86,8 +85,8 @@ class MixedSpinFlipHamiltonian:
         )
         distance2 = ((r[:, None, :] - r[None, :, :]) ** 2).sum(axis=2)
         diagonal_atom = np.arange(len(self.state.atomic_numbers))
-        # Il termine a distanza nulla è assegnato dopo la potenza frazionaria:
-        # evita derivate singolari di R^3 e conserva l'auto-interazione atomica.
+        # Set the zero-distance term after taking the fractional power
+        # to avoid singular derivatives of R^3 and retain atomic self-interaction.
         distance2[diagonal_atom, diagonal_atom] = 1.0
         exponent = GRIMME_XTB_SF_STDA.distance_exponent
         gamma = (distance2 ** (exponent / 2) + screened ** (-exponent)) ** (-1 / exponent)
@@ -102,8 +101,8 @@ class MixedSpinFlipHamiltonian:
             (diagonal.v > self.policy.spectral_range_hartree)
             & (diagonal.v < self.policy.maximum_configuration_energy_hartree)
         )
-        # La lista salvata prevale sulla selezione istantanea. Differenziare una
-        # lista nuova lungo lo spostamento significherebbe cambiare Hamiltoniana.
+        # Use the saved configuration list. Selecting a new list at a displaced
+        # geometry would change the Hamiltonian being differentiated.
         if self.policy.frozen_selection is not None:
             candidates = np.asarray(self.policy.frozen_selection.candidates, dtype=int)
         rejected = candidates[~np.isin(candidates, included)]

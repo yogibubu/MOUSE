@@ -1111,8 +1111,8 @@ PyObject* multipole_pair_batch(PyObject*, PyObject* args) {
     return Py_BuildValue("NNN", values, dl, dr);
 }
 
-// Operatori CAMM locali alla geometria: la densità e i potenziali cambiano
-// durante SCC, mentre queste combinazioni degli integrali restano costanti.
+// CAMM operators depend on geometry. The density and potentials change
+// during SCC, but these combinations of integrals remain fixed.
 class DenseMomentWorkspace {
     struct Endpoint {
         npy_intp orbital, atom, shell;
@@ -1131,9 +1131,9 @@ public:
         size_=n; shells_=nshell; atoms_=natom; pairs_.clear();
         npy_intp packed=0;
         for (npy_intp j=0;j<n;++j) for(npy_intp i=0;i<=j;++i,++packed) {
-            // Si omettono solo zeri esatti già presenti negli integrali.
-            // Una sovrapposizione nulla da sola non basta: i multipoli
-            // possono essere non nulli anche per simmetria dell'overlap.
+            // Skip only exact zeros already present in the integrals.
+            // Zero overlap alone is insufficient: symmetry can make the overlap
+            // zero while leaving nonzero multipole integrals.
             if (overlap[packed]==0.0 && full_overlap[j*n+i]==0.0
                 && std::all_of(dipole+3*packed,dipole+3*packed+3,
                     [](double v){return v==0.0;})

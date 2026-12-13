@@ -1,10 +1,9 @@
-"""Assemblaggio delle derivate miste dell'Hamiltoniana sTDA a guscio chiuso.
+"""Build mixed derivatives of the closed-shell sTDA Hamiltonian.
 
-La selezione delle configurazioni resta quella della geometria di riferimento.
-Le classi separano indici orbitali, parametri del modello e contrazioni delle
-popolazioni di transizione. Le quantità energetiche interne sono in hartree;
-le coordinate e le loro derivate sono espresse in bohr.
-"""
+Keep the configurations selected at the reference geometry. Separate classes
+hold orbital indices, model parameters and transition populations.
+Internal energies are in hartree; coordinates are in bohr, which also
+sets the length unit for their derivatives."""
 
 from __future__ import annotations
 
@@ -21,7 +20,7 @@ from ._tda_response_parameters import STDAResponseParameters
 
 @dataclass(frozen=True)
 class ClosedShellConfigurationSpace:
-    """Indici dello spazio orbitale e delle configurazioni effettivamente usate."""
+    """Indices for the orbital space and configurations used in the calculation."""
 
     occupied: np.ndarray
     virtual: np.ndarray
@@ -44,8 +43,8 @@ class ClosedShellConfigurationSpace:
             state.orbital_energies_hartree[virtual_all]
             < max(state.orbital_energies_hartree[occupied_all]) + width
         ]
-        # Una selezione salvata prevale sulla finestra: cambiarla durante la
-        # differenziazione introdurrebbe discontinuità non presenti nel modello.
+        # Use the saved selection rather than the energy window. Changing it
+        # during differentiation would introduce jumps absent from the model.
         if result.selection is not None:
             occupied = np.asarray(result.selection.occupied, dtype=int)
             virtual = np.asarray(result.selection.virtual, dtype=int)
@@ -60,7 +59,7 @@ class ClosedShellConfigurationSpace:
 
 
 def lowdin_square_root(overlap):
-    """Radice dell'overlap e derivate ottenute dall'equazione di Sylvester."""
+    """Overlap square root and derivatives from the Sylvester equation."""
     values, vectors = np.linalg.eigh(overlap.v)
     if min(values) <= 0:
         raise ValueError("positive overlap required for analytic Lowdin response")
@@ -73,7 +72,7 @@ def lowdin_square_root(overlap):
     root = (vectors * roots) @ vectors.T
     first = np.stack([solve(x) for x in overlap.a])
     tangent = solve(overlap.b)
-    # La derivata mista include entrambi gli ordini del prodotto matriciale.
+    # The mixed derivative includes both orders of the matrix product.
     mixed = np.stack([
         solve(x - first[k] @ tangent - tangent @ first[k])
         for k, x in enumerate(overlap.ab)
@@ -118,13 +117,12 @@ class LowdinTransitionPopulations:
 
 
 class MixedSTDAHamiltonian:
-    """Costruisce la matrice differenziata o la sua contrazione con una radice.
+    """Build the differentiated matrix or its contribution for a selected state.
 
-    Le due vie usano identiche popolazioni, interazioni e correzioni del
-    modello. La contrazione anticipata evita il tensore quadrato nello spazio
-    delle configurazioni quando il chiamante certifica un rettangolo completo
-    con shift costante o nullo e senza configurazioni escluse accoppiate.
-    """
+    Both routes use the same populations, interactions and model corrections.
+    The state-specific route avoids a square configuration-space array when
+    the full orbital rectangle is used, the shift is constant or zero, and
+    no coupled excluded configurations remain."""
 
     def __init__(self, state, result, response, spectral_range_ev,
                  maximum_configuration_energy_ev, *, parameters=None):
@@ -150,8 +148,8 @@ class MixedSTDAHamiltonian:
     def _screened_interactions(self):
         hardness = grimme_stda_atomic_hardnesses()[self.state.atomic_numbers - 1]
         average = 0.5 * (hardness[:, None] + hardness[None, :])
-        # Il tangente cartesiano è esplicito: ricavarlo dall'overlap perderebbe
-        # la componente di traslazione, che appartiene al suo spazio nullo.
+        # Supply the Cartesian displacement directly. Recovering it from overlap
+        # would lose translation, which leaves the overlap unchanged.
         coordinates = self.state.coordinates_bohr
         dimension = self.response.overlap.n
         r = Jet(
@@ -231,8 +229,8 @@ class MixedSTDAHamiltonian:
             (diagonal.v > self.spectral_range_ev / HARTREE_TO_EV) & (diagonal.v < upper)
         )
         rejected = candidates[~np.isin(candidates, included)]
-        # Anche lo spazio escluso deve essere quello della selezione salvata.
-        # La sua correzione va differenziata insieme al resto dell'Hamiltoniana.
+        # Use the saved selection for the excluded space as well.
+        # Differentiate its correction along with the rest of the Hamiltonian.
         if self.result.selection is not None:
             rejected = np.asarray([
                 space.pair_indices[pair] for pair in self.result.selection.rejected_pairs
