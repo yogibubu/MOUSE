@@ -1,0 +1,22 @@
+{
+  "title": "MOUSE: Molecular Orbital Utility for Semiempirical Explorations",
+  "version": "0.1.1",
+  "upload_type": "software",
+  "publication_date": "2026-12-13",
+  "creators": [
+    {
+      "name": "Barone, Vincenzo",
+      "affiliation": "Consorzio Interuniversitario Nazionale per la Scienza e Tecnologia dei Materiali"
+    }
+  ],
+  "description": "MOUSE revision release: ground-state GFN2-xTB, simplified Tamm–Dancoff and spin-flip response, analytic derivatives, coordinate handling and local geometry optimization. Includes the qualified December 2026 corrections, numerical regression records and clarified code comments. Validation records retain their individual executed source identities; inclusion in this release does not imply that every historical benchmark was rerun on this tag. SEEKER and the dedicated vibronic programs are distributed separately.",
+  "license": "BSD-3-Clause",
+  "access_right": "open",
+  "keywords": [
+    "tight binding",
+    "analytic derivatives",
+    "molecular optimization",
+    "excited states",
+    "semiempirical quantum chemistry"
+  ]
+}
