@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "production_previous_commit": "c8b8bb6671e40903be05d118bac6d6d44512bd5d",
+  "same_targeted_changes_on_documented_baselines": [
+    {
+      "baseline": "production",
+      "before_sha256": "d4415ca33c5c42f6f01c73d99a2498b5714fe0cba9e98f07c3905f531d858b11",
+      "after_sha256": "2732057efbb2823fd21d4a8260e57c3c4be03463fd8d23d63bbb20bd22ff9705"
+    },
+    {
+      "baseline": "executed_overlay",
+      "before_sha256": "1f5e4c34dd488a2318bc27e2090bd72575c0e4ab4d2c90f3df490d52128b1be3",
+      "after_sha256": "f54a7900633cc7bedf98cf7e6acbaa5b786f495c1e1ab3ebad0db837312d2ecc"
+    }
+  ],
+  "nn_method_mathematical_ast_unchanged": [
+    "_model_nn_development",
+    "_nn_expand_rcov_direction",
+    "_nn_parameter_response_state",
+    "evaluate_nn_aes_d4_head_adjoint_response",
+    "evaluate_nn_aes_d4_parameter_cpscf",
+    "evaluate_nn_exponent_head_adjoint_response",
+    "evaluate_nn_exponent_head_geometry_response",
+    "evaluate_nn_exponent_parameter_cpscf",
+    "evaluate_nn_h0_parameter_cpscf",
+    "evaluate_nn_repulsion_chain_hessian",
+    "evaluate_nn_scc_head_adjoint_response",
+    "evaluate_nn_scc_parameter_cpscf"
+  ],
+  "predictor_helper_sha256": "a9ed3a25ff1ab34cb14ca0a217d939eb52c612fbdfbfe14eac807ccf9d18a9f7",
+  "native_source_unchanged": true,
+  "native_binary_sha256": "43d34818dfcf7acc4e5ae7fdaf793c3d9043cd96d7d2b941016ac1423c5edf80"
+}

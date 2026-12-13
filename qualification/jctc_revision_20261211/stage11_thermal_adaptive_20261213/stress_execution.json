@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "failures": [],
+  "expected_records": 40,
+  "records": 40,
+  "host": {
+    "hostname": "Mac-2.homenet.telecomitalia.it",
+    "model": "Mac15,14",
+    "computer": "Mac Studio di Vincenzo"
+  }
+}

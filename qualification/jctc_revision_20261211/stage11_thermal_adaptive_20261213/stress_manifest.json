@@ -1,0 +1,65 @@
+{
+  "seed": 20261213,
+  "cases": [
+    {
+      "case": "glycine_32_reference",
+      "category": "reference geometry",
+      "atoms": 227,
+      "input_sha256": "bb4d881ea912f332e7b4287781ddeeed0d006499cb2f58c41d54918b3fd5d617"
+    },
+    {
+      "case": "glycine_32_jitter",
+      "category": "independent Cartesian distortion; sigma 0.03 angstrom",
+      "atoms": 227,
+      "input_sha256": "31efa0c551c97835f7883046c60003155751ded6e0f54ff2c6a859dbe2d693fd"
+    },
+    {
+      "case": "glycine_32_bend",
+      "category": "smooth bend through 0.6 radians",
+      "atoms": 227,
+      "input_sha256": "cc45e09bc4fa84f6d47f582e810d8c885254796e0e09ec6a54a5e9a404ab59b8"
+    },
+    {
+      "case": "glycine_32_compressed",
+      "category": "uniform 12 percent bond compression",
+      "atoms": 227,
+      "input_sha256": "a75646e31ae54e0cabb26de60606c191a0fc025a1f58b3e7bddb42f4a07f3478"
+    },
+    {
+      "case": "glycine_64_reference",
+      "category": "reference geometry",
+      "atoms": 451,
+      "input_sha256": "d7ace84be14c7bdb7c37811d00d7853feb5bf966e9cd176e782d65e77c644dd8"
+    },
+    {
+      "case": "glycine_64_jitter",
+      "category": "independent Cartesian distortion; sigma 0.03 angstrom",
+      "atoms": 451,
+      "input_sha256": "af9a741fa3fd166b74260484b20e90085014ca1c4203714696229c1bbf44c527"
+    },
+    {
+      "case": "glycine_64_bend",
+      "category": "smooth bend through 0.6 radians",
+      "atoms": 451,
+      "input_sha256": "ae94c8e4ecbfca72f3ac7c9ba89cd69048e9092e5e5721284afb473e7cf4b080"
+    },
+    {
+      "case": "polyene_120_bla_0.00",
+      "category": "finite neutral conjugated chain; prescribed bond-length alternation",
+      "atoms": 242,
+      "input_sha256": "e555cce1480e42deee00cf3f16b6a0c7cfa15bf56323995b799744ba0c52721e"
+    },
+    {
+      "case": "polyene_120_bla_0.03",
+      "category": "finite neutral conjugated chain; prescribed bond-length alternation",
+      "atoms": 242,
+      "input_sha256": "5c9224e5b7fd149e6440ff3f6f5120ef188b715b42d41ef8afa8b79920fdbf6a"
+    },
+    {
+      "case": "polyene_120_bla_0.06",
+      "category": "finite neutral conjugated chain; prescribed bond-length alternation",
+      "atoms": 242,
+      "input_sha256": "0b1da6611c59142ea896b37684ed2f6f5c8002dff4df67ecc41ed7c16a14a8bd"
+    }
+  ]
+}

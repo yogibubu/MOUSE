@@ -155,18 +155,6 @@ from .parameters import (
     ELEMENT_SYMBOLS, GFN2ElementParameters, GFN2ParameterSet, load_gfn2_parameters,
 )
 from .nn_xtb import NNXTBOverlay, _MATRIX_SHIFT_FACTORS
-from .nn_xtb_parameters import (
-    analytic_aes_head_adjoints,
-    analytic_aes_parameter_moment_potential_direction,
-    analytic_aes_head_adjoint_directional,
-    analytic_h0_head_adjoints, analytic_repulsion_head_adjoints,
-    analytic_rcov_head_adjoints,
-    analytic_rcov_coordination_jacobian,
-    analytic_scc_hardness_head_adjoints, analytic_scc_parameter_fock_direction,
-    analytic_scc_head_adjoint_directional,
-    analytic_third_order_head_adjoints,
-    build_nn_parameter_state,
-)
 
 
 from .scc import (
@@ -1150,6 +1138,8 @@ class GFN2Calculator:
         are contracted separately by the analytic NN gradient/Hessian path.
         """
         overlay = self._nn_development_overlay
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import build_nn_parameter_state
         state = build_nn_parameter_state(
             self.atomic_numbers, self.parameters,
             overlay.matrix_parameter_shifts(
@@ -2690,6 +2680,7 @@ class GFN2Calculator:
                 and DenseSCCPredictor.available()):
             cpu_predictor = DenseSCCPredictor(
                 overlap, min(8, self.maximum_scf_iterations - 2),
+                occupied_orbitals=electrons//2, temperature_kelvin=self.temperature_kelvin,
             )
             density_builder.cpu_predictor = cpu_predictor
             self.last_accelerator_report = cpu_predictor.report()
@@ -6686,6 +6677,8 @@ class GFN2Calculator:
         state = fixed.orbital_state
         if not fixed.converged or state is None:
             raise RuntimeError("NN H0 CPSCF requires a converged retained SCF state")
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import analytic_h0_head_adjoints, build_nn_parameter_state
         parameters = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
         )
@@ -6737,6 +6730,8 @@ class GFN2Calculator:
         state = fixed.orbital_state
         if not fixed.converged or state is None:
             raise RuntimeError("NN SCC CPSCF requires a converged retained SCF state")
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import analytic_scc_parameter_fock_direction, build_nn_parameter_state
         parameters = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
         )
@@ -6792,6 +6787,8 @@ class GFN2Calculator:
         state = fixed.orbital_state
         if not fixed.converged or state is None:
             raise RuntimeError("NN AES/D4 CPSCF requires a converged retained SCF state")
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import analytic_aes_parameter_moment_potential_direction, build_nn_parameter_state
         parameters = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
         )
@@ -6890,6 +6887,8 @@ class GFN2Calculator:
         state = fixed.orbital_state
         if not fixed.converged or state is None:
             raise RuntimeError("NN exponent CPSCF requires a converged retained SCF state")
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import build_nn_parameter_state
         parameters = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
         )
@@ -7034,6 +7033,8 @@ class GFN2Calculator:
             self.atomic_numbers, positions,
             charge=float(self.charge), unpaired=float(self.multiplicity - 1),
         )
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import analytic_rcov_coordination_jacobian, build_nn_parameter_state
         parameters = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         jacobian, _ = analytic_rcov_coordination_jacobian(positions, parameters)
         radius_dot = direction.pop("atom.rcov")
@@ -7141,6 +7142,8 @@ class GFN2Calculator:
         )
         if not fixed.converged or fixed.orbital_state is None:
             raise RuntimeError("SCC head response requires a converged retained SCF state")
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import analytic_scc_head_adjoint_directional, build_nn_parameter_state
         state = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
         )
@@ -7195,6 +7198,8 @@ class GFN2Calculator:
             raise RuntimeError("AES/D4 head response requires a converged retained SCF state")
         if worker._post_scf_pair_integrals is None or worker._active_coordination is None:
             raise RuntimeError("AES/D4 head response requires multipole integrals and CN")
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import analytic_aes_head_adjoint_directional, build_nn_parameter_state
         state = build_nn_parameter_state(
             self.atomic_numbers, self.parameters, shifts,
         )
@@ -7295,6 +7300,8 @@ class GFN2Calculator:
         orbital_state = fixed.orbital_state
         if not fixed.converged or orbital_state is None:
             raise RuntimeError("NN exponent adjoint response requires converged SCC")
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import analytic_aes_parameter_moment_potential_direction, analytic_h0_head_adjoints, analytic_scc_parameter_fock_direction, build_nn_parameter_state
         state = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         basis = build_molecular_basis(
             self.atomic_numbers, positions, self.parameters,
@@ -7602,6 +7609,8 @@ class GFN2Calculator:
         orbital_state = fixed.orbital_state
         if not fixed.converged or orbital_state is None:
             raise RuntimeError("NN exponent geometry response requires converged SCC")
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import build_nn_parameter_state
         state = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         context = worker._prepare_density_response_gradient_context(orbital_state)
         basis = context["basis"]
@@ -7910,6 +7919,8 @@ class GFN2Calculator:
         )
         if not fixed.converged:
             raise RuntimeError("NN-xTB SCC did not converge for parameter response")
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import analytic_aes_head_adjoints, analytic_h0_head_adjoints, analytic_rcov_head_adjoints, analytic_repulsion_head_adjoints, analytic_scc_hardness_head_adjoints, analytic_third_order_head_adjoints, build_nn_parameter_state
         state = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         direct_adjoints = analytic_repulsion_head_adjoints(
             self.atomic_numbers, positions_bohr, state,
@@ -8072,6 +8083,8 @@ class GFN2Calculator:
         shifts = self.nn_overlay.matrix_parameter_shifts(
             self.atomic_numbers, positions, charge=charge, unpaired=unpaired,
         )
+        # Le risposte NN sono caricate solo nel ramo che le utilizza.
+        from .nn_xtb_parameters import analytic_repulsion_head_adjoints, build_nn_parameter_state
         state = build_nn_parameter_state(self.atomic_numbers, self.parameters, shifts)
         head_names = tuple(name for name in
             ("atom.repa", "atom.repb", "global.kexp", "global.klight") if name in shifts)
@@ -9495,11 +9508,11 @@ def _annealed_scf_temperature(
         raise ValueError("frontier gap must be nonnegative")
     if not enabled:
         return target
-    # A gap above 0.01 Eh (~0.27 eV) makes 300 K fractionality negligible.
-    # Use the idempotent zero-temperature density in that regime.  Only
-    # genuinely small-gap systems pay for electronic-temperature homotopy.
+    # Un gap aperto permette di evitare la fase a temperatura elevata,
+    # ma non autorizza a cambiare la temperatura richiesta. Anche piccole
+    # frazioni di occupazione devono essere coerenti fra SCC e gradiente.
     if gap >= 1.0e-2:
-        return 0.0
+        return target
     if cycle <= 4:
         return max(target, 2000.0)
     if cycle <= 8:
@@ -9609,3 +9622,18 @@ def _bond_orders(
 
 
 __all__ = ["GFN2Calculator", "GFN2EnergyGradientResult", "GFN2Result"]
+
+
+# Compatibilità dei vecchi accessi espliciti al modulo del calcolatore.
+_OPTIONAL_NN_RESPONSE_NAMES = frozenset(['analytic_aes_head_adjoint_directional', 'analytic_aes_head_adjoints', 'analytic_aes_parameter_moment_potential_direction', 'analytic_h0_head_adjoints', 'analytic_rcov_coordination_jacobian', 'analytic_rcov_head_adjoints', 'analytic_repulsion_head_adjoints', 'analytic_scc_hardness_head_adjoints', 'analytic_scc_head_adjoint_directional', 'analytic_scc_parameter_fock_direction', 'analytic_third_order_head_adjoints', 'build_nn_parameter_state'])
+
+def __getattr__(name):
+    if name in _OPTIONAL_NN_RESPONSE_NAMES:
+        from . import nn_xtb_parameters
+        value = getattr(nn_xtb_parameters, name)
+        globals()[name] = value
+        return value
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+def __dir__():
+    return sorted(set(globals()) | _OPTIONAL_NN_RESPONSE_NAMES)
